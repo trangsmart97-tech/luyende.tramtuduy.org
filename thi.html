@@ -82,8 +82,8 @@
         <label class="o" for="ma-phong">Mã phòng thi cô đọc trên lớp</label>
         <input type="text" id="ma-phong" autocomplete="off" inputmode="numeric">
       </div>
-      <h3>Luật phòng thi</h3>
-      <ul class="luat">
+      <h3 id="luat-tieu">Luật phòng thi</h3>
+      <ul class="luat" id="luat">
         <li>Bạn làm bài một mình, ở chế độ toàn màn hình.</li>
         <li>Bạn không mở cửa sổ khác, không mở trang khác. Mỗi lần bạn rời trang thi, trang ghi lại và báo cho cô.</li>
         <li>Bạn bật máy quay trên Google Meet trong suốt giờ thi.</li>
@@ -123,7 +123,7 @@
     <h2>Phần máy chấm</h2>
     <p class="diem-lon" id="kq-diem"></p>
     <table class="kq" id="kq-nhom"></table>
-    <h2 style="margin-top:20px">Phần cô chấm</h2>
+    <h2 style="margin-top:20px" id="kq-co-tieu">Phần cô chấm</h2>
     <p id="kq-co"></p>
     <h2 style="margin-top:20px">Đáp án từng câu</h2>
     <p id="kq-cho"></p>
@@ -160,6 +160,8 @@
   var tt = null;              // trạng thái lượt thi
   var lechGio = 0;            // giờ máy chủ trừ giờ máy bạn
   var dangThi = false, dangNop = false, henGio = null, henLuu = null, tep = {}, daNopTruoc = false;
+  // Bài tự kiểm CỐT LÕI TUẦN n (QĐ-063): không bấm giờ, không toàn màn hình, không ghi lần rời trang.
+  var khongBamGio = false;
   var boQua = function () {};
 
   function tao(the, chu, lop) { var e = document.createElement(the); if (chu != null) e.textContent = chu; if (lop) e.className = lop; return e; }
@@ -214,6 +216,15 @@
         ? "Đề mở lúc " + gioPhut(d.mo) + ". Bạn bắt đầu làm bài trước " + gioPhut(d.batDauMuonNhat) + ". Thời gian làm bài của bạn tính từ lúc bạn bấm “Bắt đầu làm bài”."
         : "Đề mở lúc " + gioPhut(d.mo) + ", đóng lúc " + gioPhut(d.dong) + ".";
       $("gio-thi").hidden = false;
+      khongBamGio = d.khongBamGio === true;
+      if (khongBamGio) {
+        $("gio-thi").textContent = "Bài tự kiểm, không bấm giờ. Bài mở đến " + ngayGio(d.dong) + ".";
+        $("luat-tieu").textContent = "Cách làm bài tự kiểm";
+        var luat = $("luat"); luat.textContent = "";
+        ["Bạn cất phiếu đi và làm bằng trí nhớ. Câu nào chưa nhớ, bạn cứ chọn điều bạn nghĩ là đúng.",
+         "Không bấm giờ, không cần toàn màn hình. Bài được lưu liên tục; bạn mở lại đường dẫn này để làm tiếp.",
+         "Nộp xong, bạn xem ngay đáp án từng câu. Câu sai bạn chép vào sổ lỗi ở Phần C."].forEach(function (x) { luat.appendChild(tao("li", x)); });
+      }
       $("khu-ma-phong").hidden = !d.coMaPhong;
       if (d.daNop) { $("nut-vao").textContent = "Xem kết quả"; }
       else if (d.daBatDau) { $("nut-vao").textContent = "Làm tiếp bài của bạn"; }
@@ -228,7 +239,7 @@
       return goi("ketQua").then(function (kq) { tt = { de: kq.de || null }; hienKetQua(kq); }).catch(function (l) { baoLoiVao(l.message); });
     }
     // Có trình duyệt treo yêu cầu toàn màn hình không trả lời: chờ tối đa 1,5 giây rồi vào thi.
-    var toanMan = Promise.race([
+    var toanMan = khongBamGio ? Promise.resolve() : Promise.race([
       document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen().catch(function () {}) : Promise.resolve(),
       new Promise(function (xong) { setTimeout(xong, 1500); })
     ]);
@@ -243,7 +254,7 @@
         }
         lechGio = d.nay - Date.now();
         tt = { de: d.de, dong: d.dong, phan: d.phan, batDauPhan: d.batDauPhan,
-               traLoi: d.traLoi || {}, anh: d.anh || {}, suKien: [], danhDau: {}, khoaLuc: d.khoaLuc || null };
+               traLoi: d.traLoi || {}, anh: d.anh || {}, suKien: [], danhDau: {}, khoaLuc: d.khoaLuc || null, khongBamGio: khongBamGio };
         $("man-vao").hidden = true; $("man-thi").hidden = false; dangThi = true;
         moPhan();
         henLuu = setInterval(luuBai, 45000);
@@ -493,6 +504,7 @@
     veBangCau(); window.scrollTo(0, 0);
     $("nhac").hidden = true; daNhac5 = false;
     if (tt.khoaLuc) cheDoNopAnh();
+    $("dong-ho").hidden = !!tt.khongBamGio;
     henGio = setInterval(nhipGio, 500); nhipGio();
   }
   function nhipGio() {
@@ -603,6 +615,13 @@
       var g = kq.theoNhom[n]; if (!g.toiDa) return;
       var tr = tao("tr"); tr.appendChild(tao("td", n)); tr.appendChild(tao("td", g.diem + " trên " + g.toiDa)); b.appendChild(tr);
     });
+    if (kq.khongBamGio) {
+      $("kq-co-tieu").textContent = "Hồ sơ của bạn";
+      var co = $("kq-co"); co.textContent = "Điểm bài tự kiểm đã vào hồ sơ học tập của bạn. Tối Chủ nhật, bạn nhớ điền ô theo dõi tuần: ";
+      var a = tao("a", "mở ô theo dõi tuần"); a.href = "https://tramtuduy.org/#/tuan?ma=" + encodeURIComponent(maRieng); a.target = "_blank"; a.rel = "noopener";
+      co.appendChild(a); co.appendChild(document.createTextNode("."));
+      veChiTiet(kq); window.scrollTo(0, 0); return;
+    }
     $("kq-co").textContent = kq.soCauChoCham
       ? "Cô sẽ chấm " + kq.soCauChoCham + " câu còn lại, tổng " + kq.toiDaCoCham + " điểm. Kết quả đầy đủ có trong hồ sơ học tập của bạn trên tramtuduy.org khi cô chấm xong."
       : "Đề này không có câu cô chấm.";
@@ -654,7 +673,7 @@
   var lanRoi = 0, roiGanNhat = 0, boQuaDen = 0;
   boQua = function (ms) { boQuaDen = Date.now() + ms; };
   function ghiRoi(loai) {
-    if (!dangThi || dangNop) return;
+    if (!dangThi || dangNop || (tt && tt.khongBamGio)) return;
     var nay = Date.now(); if (loai === "mat-tieu-diem" && nay < boQuaDen) return; if (nay - roiGanNhat < 1500) return; roiGanNhat = nay;
     lanRoi += 1; tt.suKien.push({ loai: loai, luc: nayMayChu(), phan: tt.phan });
     $("che-dem").textContent = "Số lần bạn rời trang thi: " + lanRoi + ".";

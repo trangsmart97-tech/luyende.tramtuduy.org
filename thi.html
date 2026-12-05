@@ -116,7 +116,7 @@
             <li>Máy tính hoặc iPad sạc đầy, cắm sạc; mạng ổn định.</li>
             <li>Giấy nháp, bút, thước. Viết tay phần cần nộp ảnh.</li>
             <li>Điện thoại hoặc iPad để chụp ảnh bài viết tay.</li>
-            <li>Vào Google Meet của lớp, bật máy quay và âm thanh.</li>
+            <li class="chi-meet">Vào Google Meet của lớp, bật máy quay và âm thanh.</li>
           </ul></div>
           <div><h3>Thi bao lâu</h3><ul id="ds-phan"></ul></div>
           <div><h3>Nộp bài thế nào</h3><ul>
@@ -127,7 +127,8 @@
           <div><h3>Gặp sự cố</h3><ul>
             <li>Mất mạng, tắt máy: bài đã lưu. Bạn mở lại đúng đường dẫn này, bấm “Làm tiếp bài của bạn”. Giờ vẫn chạy, nên mở lại ngay.</li>
             <li>Máy hỏng: đổi sang máy khác, mở đường dẫn riêng của bạn, làm tiếp.</li>
-            <li>Trang báo lỗi hoặc không vào được: báo cô ngay trên Google Meet, đọc to dòng chữ trang báo.</li>
+            <li class="chi-meet">Trang báo lỗi hoặc không vào được: báo cô ngay trên Google Meet, đọc to dòng chữ trang báo.</li>
+            <li class="chi-tu-lam" hidden>Trang báo lỗi hoặc không vào được: chụp màn hình, nhờ ba mẹ gửi cô qua Zalo.</li>
           </ul></div>
         </div>
       </section>
@@ -139,7 +140,7 @@
       <ul class="luat" id="luat">
         <li>Bạn làm bài một mình. Máy tính tự bật toàn màn hình; trên iPad bạn không mở ứng dụng khác.</li>
         <li>Bạn không mở cửa sổ khác, không mở trang khác. Mỗi lần bạn rời trang thi, trang ghi lại và báo cho cô.</li>
-        <li>Bạn bật máy quay trên Google Meet trong suốt giờ thi.</li>
+        <li class="chi-meet">Bạn bật máy quay trên Google Meet trong suốt giờ thi.</li>
         <li>Hết giờ của mỗi phần, trang tự chuyển sang phần sau. Bạn không quay lại phần trước được.</li>
         <li>Bài của bạn được lưu liên tục. Nếu máy gặp sự cố, bạn mở lại đúng đường dẫn riêng này để làm tiếp.</li>
       </ul>
@@ -279,6 +280,8 @@
       $("ten-de").textContent = d.tieuDe; document.title = d.tieuDe + " – Trạm Tư Duy";
       $("mo-ta").textContent = "Bạn kiểm tra tên của mình, rồi bấm “Bắt đầu làm bài”.";
       $("chao").textContent = "Chào " + (/^(Cô|Thầy|Bạn)\s/.test(d.hoTen) ? "" : "bạn ") + d.hoTen + "."; $("chao").hidden = false;
+      // Đề bổ sung tự làm (không có buổi Meet chung): ẩn các dòng nhắc Google Meet.
+      if (d.tuLam) { document.querySelectorAll(".chi-meet").forEach(function (e) { e.hidden = true; }); document.querySelectorAll(".chi-tu-lam").forEach(function (e) { e.hidden = false; }); }
       // Đề có giờ bắt đầu muộn nhất (QĐ-018): mỗi bạn có đủ giờ tính từ lúc bạn bắt đầu.
       $("gio-thi").textContent = d.batDauMuonNhat
         ? "Đề mở lúc " + gioPhut(d.mo) + ". Bạn bắt đầu làm bài trước " + gioPhut(d.batDauMuonNhat) + ". Thời gian làm bài của bạn tính từ lúc bạn bấm “Bắt đầu làm bài”."
@@ -737,6 +740,9 @@
     } else if (kq.khongBamGio) {
       $("nop-xong-tieu").textContent = "Bạn đã nộp bài tự kiểm!";
       $("nop-xong-loi").textContent = "Mình đã cất bài lúc " + gioNop + ". Câu nào sai, bạn chép vào sổ lỗi nhé.";
+    } else if (kq.coCham) {
+      $("nop-xong-tieu").textContent = "Bạn đã nộp bài!";
+      $("nop-xong-loi").textContent = "Bài của bạn đã về tới cô lúc " + gioNop + ". Cô chấm xong sẽ báo kết quả cho ba mẹ và ghi vào hồ sơ của bạn trên tramtuduy.org.";
     } else {
       $("nop-xong-tieu").textContent = "Bạn đã nộp bài!";
       $("nop-xong-loi").textContent = "Bài của bạn đã về tới cô lúc " + gioNop + ". Bạn ở lại Google Meet, chờ cô cho phép rồi mới tắt máy. "
@@ -783,6 +789,7 @@
   function veChiTiet(kq) {
     var khu = $("kq-chi-tiet"); khu.textContent = "";
     if (!kq.chiTiet) {
+      if (kq.coCham) { $("kq-cho").textContent = "Cô chấm và trả kết quả từng câu cho bạn sau."; $("nut-xem-lai").hidden = true; return; }
       $("kq-cho").textContent = "Đáp án từng câu mở lúc " + ngayGio(kq.moChiTiet) + ", khi cả lớp đã hết giờ thi.";
       $("nut-xem-lai").hidden = false; return;
     }

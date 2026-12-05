@@ -131,7 +131,8 @@
     (d.deThi || []).forEach(function (x) {
       var o = tao("div", null, "the de-thi"), trai = tao("div");
       trai.appendChild(tao("b", x.tieuDe));
-      var dong = x.loai === "tu_kiem" || x.loai === "bai_viet"
+      var dong = x.tuLam ? "Bạn vào làm lúc nào cũng được, làm một lần, giờ tính từ lúc bạn bấm bắt đầu. Hạn chót " + ngay(x.dong) + "."
+        : x.loai === "tu_kiem" || x.loai === "bai_viet"
         ? (x.mo > d.nay ? "Mở " + gio(x.mo) + " " + ngay(x.mo) : "Đang mở") + ", đến " + gio(x.dong) + " " + ngay(x.dong) + "."
         : "Mở " + gio(x.mo) + " " + ngay(x.mo) + (x.batDauMuonNhat ? ", bắt đầu trước " + gio(x.batDauMuonNhat) : "") + ", đóng " + gio(x.dong) + ".";
       trai.appendChild(tao("span", x.daNop ? "Bạn đã nộp bài." : dong));

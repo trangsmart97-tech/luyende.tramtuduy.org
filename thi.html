@@ -4,24 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Luyện đề – Trạm Tư Duy</title>
+<title>Làm bài – Trạm Tư Duy</title>
+<link rel="icon" href="hinh/bieu-tuong-192.png">
 <style>
   :root { --nen:#f6f4ee; --the:#fff; --chu:#1f2a37; --nhat:#5b6676; --chinh:#0f6e6e; --chinh-nhat:#e2f1f0;
     --vien:#d9d4c7; --dung:#1c7c3c; --dung-nen:#e6f4ea; --sai:#b3401f; --sai-nen:#fbeae4; --vang:#f2b632; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--nen); color:var(--chu); font:17px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif; }
+  body { margin:0; background:var(--nen); color:var(--chu); font:19px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif; }
   [hidden] { display:none !important; }
+  /* Đầu trang: logo Trạm và đường về (ẩn trong lúc làm bài) */
+  .dau-trang { background:#fff; border-bottom:1px solid var(--vien); }
+  .dau-trang .trong { max-width:860px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .logo-tram { display:inline-flex; align-items:center; min-height:48px; } .logo-tram img { height:46px; width:auto; display:block; }
+  .dau-trang nav { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .dau-trang nav a { display:inline-flex; align-items:center; min-height:48px; padding:0 14px; border-radius:12px; color:var(--chinh); text-decoration:none; font-weight:600; font-size:17px; }
+  .dau-trang nav a:hover, .dau-trang nav a:focus-visible { background:var(--chinh-nhat); }
   .khung { max-width: 860px; margin: 0 auto; padding: 16px; }
-  .the { background:var(--the); border:1px solid var(--vien); border-radius:14px; padding:20px; margin-bottom:16px; }
-  h1 { font-size:26px; margin:0 0 6px; color:var(--chinh); } h2 { font-size:20px; margin:0 0 10px; color:var(--chinh); }
-  h3 { font-size:17px; margin:18px 0 6px; }
+  .the { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:22px; margin-bottom:16px; }
+  h1 { font-size:30px; margin:0 0 6px; color:var(--chinh); line-height:1.25; } h2 { font-size:23px; margin:0 0 10px; color:var(--chinh); }
+  h3 { font-size:19px; margin:18px 0 6px; }
   label.o { display:block; margin:12px 0 4px; font-weight:600; }
-  input[type=text], input[type=email], textarea { font:inherit; width:100%; border:2px solid var(--vien); border-radius:10px; padding:10px 12px; background:#fff; }
+  input[type=text], input[type=email], textarea { font:inherit; width:100%; border:2px solid var(--vien); border-radius:10px; padding:12px 14px; background:#fff; }
   input:focus, textarea:focus { outline:3px solid var(--vang); border-color:var(--chinh); }
   textarea { min-height: 220px; resize: vertical; }
-  .nut { border:0; border-radius:12px; background:var(--chinh); color:#fff; font:inherit; font-weight:700; padding:12px 20px; cursor:pointer; }
+  .nut { display:inline-flex; align-items:center; justify-content:center; min-height:52px; border:0; border-radius:14px; background:var(--chinh); color:#fff;
+    font:inherit; font-weight:700; padding:10px 24px; cursor:pointer; text-decoration:none; }
   .nut:disabled { background:#a7a295; cursor:not-allowed; }
-  .nut.phu { background:#fff; color:var(--chinh); border:2px solid var(--chinh); font-weight:600; padding:8px 14px; }
+  .nut:focus-visible { outline:3px solid var(--vang); outline-offset:2px; }
+  .nut.phu { background:#fff; color:var(--chinh); border:2px solid var(--chinh); font-weight:600; min-height:48px; padding:8px 16px; }
+  /* Màn trước giờ thi */
+  .muc-chuan-bi { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:14px 0; }
+  .muc-chuan-bi > div { border:1px solid var(--vien); border-radius:14px; padding:14px 16px; background:#fbfaf6; }
+  .muc-chuan-bi h3 { margin:0 0 6px; color:var(--chinh); } .muc-chuan-bi ul { margin:0; padding-left:22px; } .muc-chuan-bi li { margin:4px 0; }
+  #dem-nguoc { font-size:24px; font-weight:800; color:var(--chinh); font-variant-numeric:tabular-nums; }
+  /* Màn nộp xong: lời ong */
+  .nop-xong { display:flex; gap:16px; align-items:center; background:var(--dung-nen); border:2px solid var(--dung); border-radius:16px; padding:16px 18px; margin-bottom:16px; }
+  .nop-xong img { width:96px; height:96px; flex:none; }
+  .nop-xong .loi-ong { position:relative; background:#fff; border-radius:14px; padding:12px 16px; font-size:19px; }
+  .nop-xong .loi-ong b { display:block; font-size:22px; color:var(--dung); }
+  table.cac-lan { width:100%; border-collapse:collapse; margin:8px 0 4px; } table.cac-lan th, table.cac-lan td { border-top:1px solid var(--vien); padding:10px 8px; text-align:left; }
+  table.cac-lan tr.nay td { background:var(--chinh-nhat); font-weight:700; }
   .loi { background:var(--sai-nen); color:var(--sai); border-radius:10px; padding:10px 12px; margin-top:12px; }
   ul.luat { padding-left:22px; margin:8px 0; } ul.luat li { margin:4px 0; }
 
@@ -32,7 +54,7 @@
   #dong-ho.gap { background:var(--vang); color:#1f2a37; }
   #luu-tt { font-size:13px; opacity:.85; }
   #bang-cau { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
-  #bang-cau button { width:38px; height:38px; border-radius:8px; border:2px solid var(--vien); background:#fff; font:inherit; font-size:14px; cursor:pointer; }
+  #bang-cau button { width:46px; height:46px; border-radius:8px; border:2px solid var(--vien); background:#fff; font:inherit; font-size:14px; cursor:pointer; }
   #bang-cau button.xong { background:var(--chinh-nhat); border-color:var(--chinh); }
   #bang-cau button.danh-dau { box-shadow: inset 0 -5px 0 var(--vang); }
   .cau { border-top:1px dashed var(--vien); padding:18px 0; user-select:none; -webkit-user-select:none; }
@@ -51,7 +73,7 @@
   .anh-nop figure button { font-size:13px; padding:3px 10px; }
   .doan { background:#fbfaf6; border-left:4px solid var(--chinh); border-radius:0 10px 10px 0; padding:14px 16px; margin:14px 0; white-space:pre-wrap; user-select:none; -webkit-user-select:none; }
   .doan h3 { margin-top:0; }
-  label.chon { display:block; border:2px solid var(--vien); border-radius:10px; padding:8px 12px; margin-top:8px; cursor:pointer; }
+  label.chon { display:block; border:2px solid var(--vien); border-radius:12px; padding:12px 14px; margin-top:10px; cursor:pointer; min-height:52px; }
   label.chon:has(input:checked) { border-color:var(--chinh); background:var(--chinh-nhat); }
   label.chon input { margin-right:8px; transform:scale(1.2); }
   input[type=text].dien { display:inline-block; width:auto; min-width:200px; padding:4px 10px; border-width:0 0 2px; border-color:var(--chinh); border-radius:6px 6px 0 0; background:var(--chinh-nhat); }
@@ -70,21 +92,52 @@
 </head>
 <body>
 
-<!-- Màn hình 1: vào phòng thi -->
+<header class="dau-trang" id="dau-trang"><div class="trong">
+  <a class="logo-tram" href="https://tramtuduy.org/"><img src="hinh/logo-tram-tu-duy-ngang.png" alt="Trạm Tư Duy, về trang chủ" width="240" height="98"></a>
+  <nav aria-label="Đường đi">
+    <a href="index.html" id="lien-danh-sach">Bài của bạn</a>
+    <a href="https://tramtuduy.org/">Về Trạm Tư Duy</a>
+  </nav>
+</div></header>
+
+<!-- Màn hình 1: vào phòng thi (đề thi có giờ thì đây là màn “trước giờ thi”) -->
 <div class="khung" id="man-vao">
   <div class="the">
-    <h1 id="ten-de">Luyện đề – Trạm Tư Duy</h1>
+    <h1 id="ten-de">Phòng làm bài</h1>
     <p class="ghichu" id="mo-ta">Cô đang mở phòng thi cho bạn…</p>
     <form id="form-vao" novalidate>
       <p id="chao" class="goi-y" hidden></p>
       <p id="gio-thi" class="ghichu" hidden></p>
+      <section id="man-truoc-gio" hidden aria-labelledby="tieu-truoc-gio">
+        <h2 id="tieu-truoc-gio">Trước giờ thi</h2>
+        <p id="dem-nguoc" role="timer" aria-live="off"></p>
+        <div class="muc-chuan-bi">
+          <div><h3>Bạn chuẩn bị</h3><ul>
+            <li>Máy tính hoặc iPad sạc đầy, cắm sạc; mạng ổn định.</li>
+            <li>Giấy nháp, bút, thước. Viết tay phần cần nộp ảnh.</li>
+            <li>Điện thoại hoặc iPad để chụp ảnh bài viết tay.</li>
+            <li>Vào Google Meet của lớp, bật máy quay và âm thanh.</li>
+          </ul></div>
+          <div><h3>Thi bao lâu</h3><ul id="ds-phan"></ul></div>
+          <div><h3>Nộp bài thế nào</h3><ul>
+            <li>Hết giờ một phần, trang tự sang phần sau; xong sớm thì bạn bấm “Nộp phần này”.</li>
+            <li>Phần viết tay: chụp ảnh và gửi ngay khi viết xong, đừng chờ phút cuối.</li>
+            <li>Bấm “Nộp bài” ở phần cuối. Trang báo “Bạn đã nộp bài” là xong.</li>
+          </ul></div>
+          <div><h3>Gặp sự cố</h3><ul>
+            <li>Mất mạng, tắt máy: bài đã lưu. Bạn mở lại đúng đường dẫn này, bấm “Làm tiếp bài của bạn”. Giờ vẫn chạy, nên mở lại ngay.</li>
+            <li>Máy hỏng: đổi sang máy khác, mở đường dẫn riêng của bạn, làm tiếp.</li>
+            <li>Trang báo lỗi hoặc không vào được: báo cô ngay trên Google Meet, đọc to dòng chữ trang báo.</li>
+          </ul></div>
+        </div>
+      </section>
       <div id="khu-ma-phong" hidden>
         <label class="o" for="ma-phong">Mã phòng thi cô đọc trên lớp</label>
         <input type="text" id="ma-phong" autocomplete="off" inputmode="numeric">
       </div>
       <h3 id="luat-tieu">Luật phòng thi</h3>
       <ul class="luat" id="luat">
-        <li>Bạn làm bài một mình, ở chế độ toàn màn hình.</li>
+        <li>Bạn làm bài một mình. Máy tính tự bật toàn màn hình; trên iPad bạn không mở ứng dụng khác.</li>
         <li>Bạn không mở cửa sổ khác, không mở trang khác. Mỗi lần bạn rời trang thi, trang ghi lại và báo cho cô.</li>
         <li>Bạn bật máy quay trên Google Meet trong suốt giờ thi.</li>
         <li>Hết giờ của mỗi phần, trang tự chuyển sang phần sau. Bạn không quay lại phần trước được.</li>
@@ -117,18 +170,27 @@
 
 <!-- Màn hình 3: kết quả -->
 <div class="khung" id="man-kq" hidden>
+  <div class="nop-xong" id="man-nop-xong" role="status">
+    <img src="hinh/ong-tram-tu-duy-256.webp" alt="" width="96" height="96">
+    <div class="loi-ong"><b id="nop-xong-tieu">Bạn đã nộp bài!</b><span id="nop-xong-loi"></span></div>
+  </div>
   <div class="the">
-    <h1>Bạn đã nộp bài</h1>
+    <h1 id="kq-tieu">Kết quả của bạn</h1>
     <p id="kq-ten"></p>
-    <h2>Phần máy chấm</h2>
+    <section id="kq-khu-lan" hidden aria-labelledby="kq-lan-tieu">
+      <h2 id="kq-lan-tieu">Các lần bạn đã làm</h2>
+      <table class="cac-lan" id="kq-cac-lan"></table>
+      <div class="hang"><button class="nut" type="button" id="nut-lam-lai">Làm lại</button><a class="nut phu" href="index.html" id="nut-ve-ds">Về danh sách bài</a></div>
+    </section>
+    <h2 style="margin-top:20px" id="kq-may-tieu">Phần máy chấm</h2>
     <p class="diem-lon" id="kq-diem"></p>
     <table class="kq" id="kq-nhom"></table>
     <h2 style="margin-top:20px" id="kq-co-tieu">Phần cô chấm</h2>
     <p id="kq-co"></p>
-    <h2 style="margin-top:20px">Đáp án từng câu</h2>
+    <h2 style="margin-top:20px" id="kq-ct-tieu">Đáp án từng câu</h2>
     <p id="kq-cho"></p>
     <div id="kq-chi-tiet"></div>
-    <div class="hang"><button class="nut phu" type="button" id="nut-xem-lai" hidden>Xem đáp án từng câu</button></div>
+    <div class="hang"><button class="nut phu" type="button" id="nut-xem-lai" hidden>Xem đáp án từng câu</button><a class="nut phu" href="index.html">Về danh sách bài</a></div>
   </div>
 </div>
 
@@ -162,6 +224,12 @@
   var dangThi = false, dangNop = false, henGio = null, henLuu = null, tep = {}, daNopTruoc = false;
   // Bài tự kiểm CỐT LÕI TUẦN n (QĐ-063): không bấm giờ, không toàn màn hình, không ghi lần rời trang.
   var khongBamGio = false;
+  // Tầng 3 (cô Trang 05/12): làm ở nhà, làm lại bao nhiêu lần cũng được; vẫn bấm giờ từng phần như đề thật,
+  // nhưng không bật toàn màn hình, không ghi lần rời trang.
+  var lamLai = false, vuaNop = false, henDem = null;
+  // Đề thi có giám sát (đầu vào, Mốc, Thực chiến): màn “trước giờ thi”, nút bắt đầu chờ đến giờ mở.
+  var GIAM_SAT = ["dau_vao", "moc", "thuc_chien"];
+  try { if (/^[a-z0-9]{24,64}$/.test(maRieng)) document.getElementById("lien-danh-sach").href = "index.html?ma=" + maRieng; } catch (e) { /* không sao */ }
   var boQua = function () {};
 
   function tao(the, chu, lop) { var e = document.createElement(the); if (chu != null) e.textContent = chu; if (lop) e.className = lop; return e; }
@@ -210,7 +278,7 @@
     goi("vao").then(function (d) {
       $("ten-de").textContent = d.tieuDe; document.title = d.tieuDe + " – Trạm Tư Duy";
       $("mo-ta").textContent = "Bạn kiểm tra tên của mình, rồi bấm “Bắt đầu làm bài”.";
-      $("chao").textContent = "Chào bạn " + d.hoTen + "."; $("chao").hidden = false;
+      $("chao").textContent = "Chào " + (/^(Cô|Thầy|Bạn)\s/.test(d.hoTen) ? "" : "bạn ") + d.hoTen + "."; $("chao").hidden = false;
       // Đề có giờ bắt đầu muộn nhất (QĐ-018): mỗi bạn có đủ giờ tính từ lúc bạn bắt đầu.
       $("gio-thi").textContent = d.batDauMuonNhat
         ? "Đề mở lúc " + gioPhut(d.mo) + ". Bạn bắt đầu làm bài trước " + gioPhut(d.batDauMuonNhat) + ". Thời gian làm bài của bạn tính từ lúc bạn bấm “Bắt đầu làm bài”."
@@ -225,11 +293,51 @@
          "Không bấm giờ, không cần toàn màn hình. Bài được lưu liên tục; bạn mở lại đường dẫn này để làm tiếp.",
          "Nộp xong, bạn xem ngay đáp án từng câu. Câu sai bạn chép vào sổ lỗi ở Phần C."].forEach(function (x) { luat.appendChild(tao("li", x)); });
       }
+      lamLai = d.lamLai === true;
+      if (lamLai) {
+        $("gio-thi").textContent = "Tầng 3 tuần " + d.tuan + ". Bài mở cả tuần, bạn làm lại bao nhiêu lần cũng được"
+          + (d.soLanDaNop ? "; bạn đã nộp " + d.soLanDaNop + " lần." : ".")
+          + (d.xemTruoc ? " (Cô đang xem trước: tuần này mở cho học sinh từ " + ngayGio(d.mo) + ".)" : "");
+        $("luat-tieu").textContent = "Cách làm bài Tầng 3";
+        var luat3 = $("luat"); luat3.textContent = "";
+        ["Mỗi phần có đồng hồ như đề thi thật. Hết giờ phần nào, trang tự chuyển sang phần sau.",
+         "Lần đầu là lần quan trọng nhất: bạn làm một mình, cẩn thận như khi thi.",
+         "Bài được lưu liên tục. Mất mạng thì bạn mở lại đường dẫn này để làm tiếp.",
+         "Nộp xong, bạn xem ngay điểm và câu nào đúng, câu nào chưa đúng. Mỗi lần làm đều ghi vào hồ sơ của bạn."].forEach(function (x) { luat3.appendChild(tao("li", x)); });
+      }
       $("khu-ma-phong").hidden = !d.coMaPhong;
-      if (d.daNop) { $("nut-vao").textContent = "Xem kết quả"; }
-      else if (d.daBatDau) { $("nut-vao").textContent = "Làm tiếp bài của bạn"; }
+      if (d.daNop) { $("nut-vao").textContent = lamLai ? "Xem kết quả các lần" : "Xem kết quả"; }
+      else if (d.daBatDau) { $("nut-vao").textContent = lamLai && d.soLanDaNop ? "Làm tiếp lần " + (d.soLanDaNop + 1) : "Làm tiếp bài của bạn"; }
       $("nut-vao").disabled = false; daNopTruoc = d.daNop;
+      if (GIAM_SAT.indexOf(d.loai) !== -1 && !d.daNop) manTruocGio(d);
     }).catch(function (l) { $("mo-ta").textContent = ""; baoLoiVao(l.message); $("nut-vao").disabled = true; });
+  }
+
+  // Màn “trước giờ thi”: các phần và số phút; đếm ngược tới giờ mở, nút chỉ bấm được khi đề đã mở.
+  function manTruocGio(d) {
+    $("man-truoc-gio").hidden = false;
+    var ds = $("ds-phan"); ds.textContent = ""; var tong = 0;
+    (d.cacPhan || []).forEach(function (p) {
+      tong += Number(p.phut || 0) + Number(p.phutNopAnh || 0);
+      ds.appendChild(tao("li", p.ten + ": " + p.phut + " phút, " + p.soCau + " câu" + (p.phutNopAnh ? "; thêm " + p.phutNopAnh + " phút chỉ để gửi ảnh." : ".")));
+    });
+    if (tong) ds.appendChild(tao("li", "Tổng " + tong + " phút, tính từ lúc bạn bấm “Bắt đầu làm bài”" + (d.batDauMuonNhat ? ". Bạn bấm trước " + gioPhut(d.batDauMuonNhat) + "." : ".")));
+    lechGio = d.nay - Date.now();
+    if (d.daBatDau) return;
+    var nhan = $("nut-vao").textContent;
+    var dem = function () {
+      var con = d.mo - nayMayChu();
+      if (con > 0) {
+        var s = Math.ceil(con / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+        $("dem-nguoc").textContent = "Còn " + (h ? h + " giờ " : "") + m + " phút " + (s % 60) + " giây nữa đề mở (" + gioPhut(d.mo) + ").";
+        $("nut-vao").disabled = true; $("nut-vao").textContent = "Chờ đến giờ mở đề";
+      } else {
+        clearInterval(henDem);
+        $("dem-nguoc").textContent = "Đề đã mở. Bạn kiểm tra tên của mình rồi bấm “Bắt đầu làm bài”.";
+        $("nut-vao").disabled = false; $("nut-vao").textContent = nhan;
+      }
+    };
+    clearInterval(henDem); henDem = setInterval(dem, 1000); dem();
   }
 
   $("form-vao").addEventListener("submit", function (e) {
@@ -238,8 +346,16 @@
     if (daNopTruoc) {
       return goi("ketQua").then(function (kq) { tt = { de: kq.de || null }; hienKetQua(kq); }).catch(function (l) { baoLoiVao(l.message); });
     }
+    batDauLam();
+  });
+  // Tầng 3: nút “Làm lại” ở màn kết quả mở lần mới (máy chủ tự tạo lần mới khi lần trước đã nộp).
+  $("nut-lam-lai").addEventListener("click", function () {
+    $("nut-lam-lai").disabled = true; daNopTruoc = false; vuaNop = false; dangNop = false; tep = tep || {};
+    batDauLam();
+  });
+  function batDauLam() {
     // Có trình duyệt treo yêu cầu toàn màn hình không trả lời: chờ tối đa 1,5 giây rồi vào thi.
-    var toanMan = khongBamGio ? Promise.resolve() : Promise.race([
+    var toanMan = khongBamGio ? Promise.resolve() : lamLai ? Promise.resolve() : Promise.race([
       document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen().catch(function () {}) : Promise.resolve(),
       new Promise(function (xong) { setTimeout(xong, 1500); })
     ]);
@@ -248,22 +364,25 @@
         if (d.hetGio) {
           // Đã quá giờ đóng: máy chủ đã nộp bài với phần bạn lưu được, không phát lại đề.
           if (document.fullscreenElement) document.exitFullscreen();
-          tt = { de: d.de || null }; hienKetQua(d);
+          tt = { de: d.de || null }; vuaNop = true; hienKetQua(d);
           $("kq-ten").textContent = "Học sinh: " + d.ten + ". Đề đã đóng, nên máy đã nộp bài của bạn với phần bài lưu được trước giờ đóng.";
           return;
         }
         lechGio = d.nay - Date.now();
-        tt = { de: d.de, dong: d.dong, phan: d.phan, batDauPhan: d.batDauPhan,
-               traLoi: d.traLoi || {}, anh: d.anh || {}, suKien: [], danhDau: {}, khoaLuc: d.khoaLuc || null, khongBamGio: khongBamGio };
-        $("man-vao").hidden = true; $("man-thi").hidden = false; dangThi = true;
+        tt = { de: d.de, dong: d.dong, phan: d.phan, batDauPhan: d.batDauPhan, lan: d.lan,
+               traLoi: d.traLoi || {}, anh: d.anh || {}, suKien: [], danhDau: {}, khoaLuc: d.khoaLuc || null, khongBamGio: khongBamGio, lamLai: lamLai };
+        clearInterval(henDem); dangKhoa = false; daNhac5 = false; dangNop = false;
+        $("man-vao").hidden = true; $("man-kq").hidden = true; $("dau-trang").hidden = true; $("man-thi").hidden = false; dangThi = true;
         moPhan();
         henLuu = setInterval(luuBai, 45000);
       })
       .catch(function (loi) {
         if (document.fullscreenElement) document.exitFullscreen();
+        $("nut-lam-lai").disabled = false;
+        if (!$("man-kq").hidden) { $("kq-ten").textContent = loi.message || "Chưa kết nối được. Bạn kiểm tra mạng rồi thử lại."; return; }
         baoLoiVao(loi.message || "Chưa kết nối được. Bạn kiểm tra mạng rồi thử lại.");
       });
-  });
+  }
 
   // ---------- Dựng một phần của đề ----------
   function phanNay() { return tt.de.phan[tt.phan]; }
@@ -597,7 +716,7 @@
     };
     thu(1).then(function (kq) {
       dangThi = false; if (document.fullscreenElement) document.exitFullscreen();
-      hienKetQua(kq);
+      vuaNop = true; hienKetQua(kq);
     }).catch(function () {
       dangNop = false; $("nut-xong-phan").disabled = $("nut-xong-phan-2").disabled = false;
       $("luu-tt").textContent = "Chưa nộp được. Bạn giữ nguyên trang này, kiểm tra mạng rồi bấm “Nộp bài” lần nữa.";
@@ -607,8 +726,40 @@
 
   // ---------- Kết quả ----------
   function hienKetQua(kq) {
-    $("man-vao").hidden = true; $("man-thi").hidden = true; $("che").hidden = true; $("man-kq").hidden = false;
+    $("man-vao").hidden = true; $("man-thi").hidden = true; $("che").hidden = true; $("man-kq").hidden = false; $("dau-trang").hidden = false;
     $("kq-ten").textContent = "Học sinh: " + kq.ten;
+    // Màn nộp xong: lời ong. Chỉ hiện ngay sau khi bạn bấm nộp (hoặc máy nộp giúp lúc hết giờ).
+    var gioNop = kq.luc ? gioPhut(kq.luc) : gioPhut(nayMayChu());
+    $("man-nop-xong").hidden = !vuaNop;
+    if (kq.lamLai) {
+      $("nop-xong-tieu").textContent = "Bạn đã nộp lần " + kq.lan + "!";
+      $("nop-xong-loi").textContent = "Mình đã cất bài lúc " + gioNop + " vào hồ sơ của bạn. Bạn xem câu nào chưa đúng bên dưới, nghĩ lại thật kỹ, rồi làm lại khi bạn sẵn sàng nhé.";
+    } else if (kq.khongBamGio) {
+      $("nop-xong-tieu").textContent = "Bạn đã nộp bài tự kiểm!";
+      $("nop-xong-loi").textContent = "Mình đã cất bài lúc " + gioNop + ". Câu nào sai, bạn chép vào sổ lỗi nhé.";
+    } else {
+      $("nop-xong-tieu").textContent = "Bạn đã nộp bài!";
+      $("nop-xong-loi").textContent = "Bài của bạn đã về tới cô lúc " + gioNop + ". Bạn ở lại Google Meet, chờ cô cho phép rồi mới tắt máy. "
+        + (kq.soCauChoCham ? "Phần cô chấm sẽ có trong hồ sơ của bạn trên tramtuduy.org khi cô chấm xong." : "");
+    }
+    $("kq-tieu").textContent = kq.lamLai ? "Kết quả lần " + kq.lan : "Kết quả của bạn";
+    $("kq-khu-lan").hidden = !kq.lamLai; $("nut-lam-lai").disabled = false;
+    if (kq.lamLai) {
+      var bang = $("kq-cac-lan"); bang.textContent = "";
+      var dau = tao("tr"); ["Lần", "Ngày giờ nộp", "Điểm"].forEach(function (x) { dau.appendChild(tao("th", x)); }); bang.appendChild(dau);
+      var tot = Math.max.apply(null, (kq.cacLan || []).map(function (x) { return Number(x.diem) || 0; }));
+      var lanTot = ((kq.cacLan || []).filter(function (x) { return Number(x.diem) === tot; })[0] || {}).lan;
+      (kq.cacLan || []).forEach(function (x) {
+        var tr = tao("tr"); if (x.lan === kq.lan) tr.className = "nay";
+        tr.appendChild(tao("td", "Lần " + x.lan + (x.lan === 1 ? " (lần đầu)" : "")));
+        tr.appendChild(tao("td", ngayGio(x.luc)));
+        tr.appendChild(tao("td", String(x.diem).replace(".", ",") + " / " + String(x.toiDa).replace(".", ",") + (x.lan === lanTot && (kq.cacLan || []).length > 1 ? "  ★ tốt nhất" : "")));
+        bang.appendChild(tr);
+      });
+      $("nut-lam-lai").textContent = "Làm lại lần " + ((kq.cacLan || []).length + 1);
+      $("kq-may-tieu").textContent = "Điểm lần " + kq.lan;
+      $("kq-ct-tieu").textContent = "Từng câu của lần " + kq.lan;
+    }
     $("kq-diem").textContent = kq.diemMay + " trên " + kq.toiDaMay + " điểm";
     var b = $("kq-nhom"); b.textContent = "";
     Object.keys(kq.theoNhom).forEach(function (n) {
@@ -622,6 +773,7 @@
       co.appendChild(a); co.appendChild(document.createTextNode("."));
       veChiTiet(kq); window.scrollTo(0, 0); return;
     }
+    $("kq-co-tieu").hidden = $("kq-co").hidden = !!kq.lamLai && !kq.soCauChoCham;
     $("kq-co").textContent = kq.soCauChoCham
       ? "Cô sẽ chấm " + kq.soCauChoCham + " câu còn lại, tổng " + kq.toiDaCoCham + " điểm. Kết quả đầy đủ có trong hồ sơ học tập của bạn trên tramtuduy.org khi cô chấm xong."
       : "Đề này không có câu cô chấm.";
@@ -634,7 +786,9 @@
       $("kq-cho").textContent = "Đáp án từng câu mở lúc " + ngayGio(kq.moChiTiet) + ", khi cả lớp đã hết giờ thi.";
       $("nut-xem-lai").hidden = false; return;
     }
-    $("kq-cho").textContent = "Bạn xem lại từng câu máy chấm bên dưới."; $("nut-xem-lai").hidden = true;
+    $("kq-cho").textContent = kq.moLoiGiai === false
+      ? "Bạn xem câu nào đúng, câu nào chưa đúng bên dưới. Đáp án và lời giải mở lúc " + ngayGio(kq.moLoiGiaiLuc) + ", khi hết tuần."
+      : "Bạn xem lại từng câu máy chấm bên dưới."; $("nut-xem-lai").hidden = true;
     (kq.de || tt.de).phan.forEach(function (p) {
       var so = 0; khu.appendChild(tao("h3", p.ten));
       p.muc.forEach(function (m) {
@@ -655,12 +809,17 @@
         so += 1;
         var c = kq.chiTiet[m.id]; if (!c || c.choCham) return;
         var da = c.dapAn;
+        if (da === undefined) {
+          // Chưa mở lời giải (luật 'het_tuan'): chỉ báo đúng hay chưa đúng.
+          khu.appendChild(tao("div", tenCau(m, so) + ". " + (c.dung ? "Đúng rồi." : "Chưa đúng."), "ct " + (c.dung ? "dung" : "sai")));
+          return;
+        }
         if (m.loai === "chon") {
           var vtDung = thuTuPhuongAn(kq.de || tt.de, m).indexOf(Number(c.dapAn));
           da = String.fromCharCode(65 + vtDung) + " (" + (m.luaChon || [])[Number(c.dapAn)] + ")";
         }
         if (m.hinh && kq.de) khu.appendChild(dungHinh(m, "Hình của " + tenCau(m, so)));
-        khu.appendChild(tao("div", tenCau(m, so) + ". " + (c.dung ? "Đúng rồi." : "Chưa đúng.") + " Đáp án: " + da + ". " + (c.giaiThich || "") + (c.meo ? " Mẹo: " + c.meo : ""), "ct " + (c.dung ? "dung" : "sai")));
+        khu.appendChild(tao("div", tenCau(m, so) + ". " + (c.dung ? "Đúng rồi." : "Chưa đúng.") + " Đáp án: " + da + ". " + (c.giaiThich || "") + (c.meo && String(c.giaiThich || "").indexOf(c.meo) === -1 ? " Mẹo: " + c.meo : ""), "ct " + (c.dung ? "dung" : "sai")));
       });
     });
   }
@@ -674,6 +833,7 @@
   boQua = function (ms) { boQuaDen = Date.now() + ms; };
   function ghiRoi(loai) {
     if (!dangThi || dangNop || (tt && tt.khongBamGio)) return;
+    if (tt && tt.lamLai) return;
     var nay = Date.now(); if (loai === "mat-tieu-diem" && nay < boQuaDen) return; if (nay - roiGanNhat < 1500) return; roiGanNhat = nay;
     lanRoi += 1; tt.suKien.push({ loai: loai, luc: nayMayChu(), phan: tt.phan });
     $("che-dem").textContent = "Số lần bạn rời trang thi: " + lanRoi + ".";

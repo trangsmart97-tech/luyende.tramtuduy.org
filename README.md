@@ -1,6 +1,6 @@
 # Luyện đề – Trạm Tư Duy
 
-Web thi thử cho lớp luyện thi lớp 6 Trần Đại Nghĩa. Địa chỉ: https://luyende.tramtuduy.org/
+Trang làm bài của lớp Chinh phục lớp 6 (Trạm Tư Duy): đề thi có giờ và Tầng 3 theo tuần. Địa chỉ: https://luyende.tramtuduy.org/
 
 ## Hai lớp
 

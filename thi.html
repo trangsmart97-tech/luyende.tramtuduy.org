@@ -6,19 +6,16 @@
 <meta name="robots" content="noindex">
 <title>Làm bài – Trạm Tư Duy</title>
 <link rel="icon" href="hinh/bieu-tuong-192.png">
+<link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
 <style>
   :root { --nen:#f6f4ee; --the:#fff; --chu:#1f2a37; --nhat:#5b6676; --chinh:#0f6e6e; --chinh-nhat:#e2f1f0;
     --vien:#d9d4c7; --dung:#1c7c3c; --dung-nen:#e6f4ea; --sai:#b3401f; --sai-nen:#fbeae4; --vang:#f2b632; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--nen); color:var(--chu); font:19px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif; }
   [hidden] { display:none !important; }
-  /* Đầu trang: logo Trạm và đường về (ẩn trong lúc làm bài) */
-  .dau-trang { background:#fff; border-bottom:1px solid var(--vien); }
-  .dau-trang .trong { max-width:860px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .logo-tram { display:inline-flex; align-items:center; min-height:48px; } .logo-tram img { height:46px; width:auto; display:block; }
-  .dau-trang nav { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
-  .dau-trang nav a { display:inline-flex; align-items:center; min-height:48px; padding:0 14px; border-radius:12px; color:var(--chinh); text-decoration:none; font-weight:600; font-size:17px; }
-  .dau-trang nav a:hover, .dau-trang nav a:focus-visible { background:var(--chinh-nhat); }
+  /* Thanh công cụ chung ẩn trong lúc làm bài (#dau-trang). Lối về danh sách bài ở màn vào phòng. */
+  .ve-ds { display:inline-flex; align-items:center; min-height:48px; margin:0 0 6px; color:var(--chinh); font-weight:600; font-size:17px; text-decoration:none; }
+  .ve-ds:hover, .ve-ds:focus-visible { text-decoration:underline; }
   .khung { max-width: 860px; margin: 0 auto; padding: 16px; }
   .the { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:22px; margin-bottom:16px; }
   h1 { font-size:30px; margin:0 0 6px; color:var(--chinh); line-height:1.25; } h2 { font-size:23px; margin:0 0 10px; color:var(--chinh); }
@@ -92,16 +89,13 @@
 </head>
 <body>
 
-<header class="dau-trang" id="dau-trang"><div class="trong">
-  <a class="logo-tram" href="https://tramtuduy.org/"><img src="hinh/logo-tram-tu-duy-ngang.png" alt="Trạm Tư Duy, về trang chủ" width="240" height="98"></a>
-  <nav aria-label="Đường đi">
-    <a href="index.html" id="lien-danh-sach">Bài của bạn</a>
-    <a href="https://tramtuduy.org/">Về Trạm Tư Duy</a>
-  </nav>
-</div></header>
+<!-- Thanh công cụ chung của Trạm Tư Duy; ẩn trong lúc làm bài -->
+<header class="tcc" id="dau-trang" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
+<script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
 
 <!-- Màn hình 1: vào phòng thi (đề thi có giờ thì đây là màn “trước giờ thi”) -->
 <div class="khung" id="man-vao">
+  <a class="ve-ds" href="index.html" id="lien-danh-sach">← Bài của bạn</a>
   <div class="the">
     <h1 id="ten-de">Phòng làm bài</h1>
     <p class="ghichu" id="mo-ta">Cô đang mở phòng thi cho bạn…</p>

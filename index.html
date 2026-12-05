@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Bài của bạn – Trạm Tư Duy</title>
 <link rel="icon" href="hinh/bieu-tuong-192.png">
+<link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
 <style>
   :root { --nen:#f6f4ee; --the:#fff; --chu:#1f2a37; --nhat:#5b6676; --chinh:#0f6e6e; --chinh-nhat:#e2f1f0;
     --vien:#d9d4c7; --dung:#1c7c3c; --dung-nen:#e6f4ea; --sai:#b3401f; --sai-nen:#fbeae4; --vang:#f2b632; --vang-nen:#fff6dc; }
@@ -13,14 +14,6 @@
   body { margin:0; background:var(--nen); color:var(--chu); font:19px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif; }
   [hidden] { display:none !important; }
   a { color:var(--chinh); }
-  /* Đầu trang: logo và đường về Trạm */
-  .dau-trang { background:#fff; border-bottom:1px solid var(--vien); }
-  .dau-trang .trong { max-width:980px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .logo-tram { display:inline-flex; align-items:center; min-height:48px; }
-  .logo-tram img { height:46px; width:auto; display:block; }
-  .dau-trang nav { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
-  .dau-trang nav a { display:inline-flex; align-items:center; min-height:48px; padding:0 14px; border-radius:12px; text-decoration:none; font-weight:600; font-size:17px; }
-  .dau-trang nav a:hover, .dau-trang nav a:focus-visible { background:var(--chinh-nhat); }
   main { max-width:980px; margin:0 auto; padding:18px 16px 48px; }
   h1 { font-size:30px; margin:6px 0 4px; color:var(--chinh); line-height:1.25; }
   h2 { font-size:23px; margin:0; color:var(--chinh); }
@@ -56,17 +49,13 @@
   .phieu.da-lam { border-color:var(--chinh); }
   .rong { color:var(--nhat); padding:0 20px 20px; margin:0; }
   footer { max-width:980px; margin:0 auto; padding:0 16px 32px; color:var(--nhat); font-size:16px; }
-  @media (max-width:560px) { body { font-size:18px; } h1 { font-size:26px; } .logo-tram img { height:38px; } .luoi { padding:0 12px 14px; } }
+  @media (max-width:560px) { body { font-size:18px; } h1 { font-size:26px; } .luoi { padding:0 12px 14px; } }
 </style>
 </head>
 <body>
-<header class="dau-trang"><div class="trong">
-  <a class="logo-tram" href="https://tramtuduy.org/"><img src="hinh/logo-tram-tu-duy-ngang.png" alt="Trạm Tư Duy, về trang chủ" width="240" height="98"></a>
-  <nav aria-label="Đường đi">
-    <a href="index.html" aria-current="page">Bài của bạn</a>
-    <a href="https://tramtuduy.org/">Về Trạm Tư Duy</a>
-  </nav>
-</div></header>
+<!-- Thanh công cụ chung của Trạm Tư Duy (tramtuduy.org/thanh-cong-cu/) -->
+<header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
+<script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
 
 <main>
   <h1 id="chao">Bài của bạn</h1>

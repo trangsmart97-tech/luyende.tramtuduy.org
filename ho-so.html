@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Hồ sơ học tập – Trạm Tư Duy</title>
+<link rel="icon" href="hinh/bieu-tuong-192.png">
+<link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
 <style>
   :root { --nen:#f6f4ee; --the:#fcfcfb; --chu:#1f2a37; --nhat:#5b6676; --mo:#8a8f98; --chinh:#0f6e6e; --vien:#e1e0d9; --truc:#c3c2b7;
     --vung:#0f6e6e; --luyen:#6fb7b2; --moi:#cfe8e6; --on:#fab219; --chua:#eceae3; --vang-nen:#fff6dc; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--nen); color:var(--chu); font:16px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif; }
   [hidden] { display:none !important; }
-  header { background:var(--chinh); color:#fff; padding:22px 16px; }
+  header:not(.tcc) { background:var(--chinh); color:#fff; padding:22px 16px; }
   .trong, main { max-width:980px; margin:0 auto; }
-  header h1 { margin:0; font-size:26px; } header p { margin:4px 0 0; opacity:.9; }
+  header:not(.tcc) h1 { margin:0; font-size:26px; } header:not(.tcc) p { margin:4px 0 0; opacity:.9; }
   main { padding:16px; display:grid; gap:16px; }
   section { background:var(--the); border:1px solid var(--vien); border-radius:14px; padding:20px; }
   h2 { margin:0 0 4px; font-size:19px; color:var(--chinh); } .phu { margin:0 0 14px; color:var(--nhat); font-size:14.5px; }
@@ -62,6 +64,9 @@
 </style>
 </head>
 <body>
+<!-- Thanh công cụ chung của Trạm Tư Duy -->
+<header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
+<script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
 <header><div class="trong">
   <h1 id="ten">Hồ sơ học tập</h1>
   <p id="phu-de"></p>

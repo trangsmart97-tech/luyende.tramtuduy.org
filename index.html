@@ -498,8 +498,11 @@
       var b2 = LICH.buoi.filter(function (b) { return msCua(b.mo) > nayMs; }).sort(function (a, b) { return msCua(a.mo) - msCua(b.mo); })[0];
       if (b2) keTiep = { ma: b2.ma, ten: b2.mon + " · Phiếu " + b2.so, mon: b2.mon, tuan: b2.tuan, mo: msCua(b2.mo), chuaDang: true };
     }
-    var hoTen = String(d.hoTen || "").trim();
-    var ten = /^(Cô|Thầy|Bạn)\s/.test(hoTen) ? hoTen : "bạn " + (hoTen.split(/\s+/).pop() || "");
+    // Tên gọi (cô 07/12): ưu tiên ten_goi (d.ten), bỏ phần trong ngoặc như "(thử)"; không có thì lấy chữ cuối họ tên.
+    var boNgoac = function (s) { return String(s || "").replace(/\s*\([^)]*\)/g, "").trim(); };
+    var hoTen = boNgoac(d.hoTen), goi = boNgoac(d.ten);
+    if (!goi || goi === hoTen) goi = /^(Cô|Thầy|Bạn)\s/.test(hoTen) ? hoTen : (hoTen.split(/\s+/).pop() || "");
+    var ten = /^(Cô|Thầy|Bạn)\s/.test(goi) ? goi : "bạn " + goi;
     var deThi = d.deThi || [];
     var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5); });
     var con = deThi.filter(function (x) { return gan.indexOf(x) < 0; });

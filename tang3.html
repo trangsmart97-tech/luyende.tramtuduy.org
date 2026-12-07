@@ -255,6 +255,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cat);outline-of
   .phong-chan .nut{padding:0 14px;font-size:16px}
   .nut-dau{padding:0 12px;font-size:15px}
   .nut-dau .chu-dai{display:none}
+  .phong-chan .nut,.nut-dau{white-space:nowrap}
   .ra-soat h1,.soi h1{font-size:25px}
   .soi .than{padding:18px 16px 96px}
   .soi .dau .trong{padding:12px 16px}
@@ -283,6 +284,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cat);outline-of
 .dau-kq.c{background:var(--tim-nhat);color:var(--cham)}
 a.nut{text-decoration:none}
 .nguong .dau a,.soi .dau a{display:inline-block}
+@media (max-width:420px){
+  .phong-chan .trong{gap:6px}
+  .phong-chan .nut{padding:0 10px;font-size:15px}
+  .nut-dau{padding:0 8px}
+}
 </style>
 </head>
 <body>
@@ -410,6 +416,8 @@ function conMs(){ return Math.max(0, st.het - nay()); }
 function phutCon(){ return Math.ceil(conMs() / 60000); }
 function gioPhut(ts){ var d = new Date(ts); return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2); }
 function ngay(ts){ var d = new Date(ts); return ('0'+d.getDate()).slice(-2) + '/' + ('0'+(d.getMonth()+1)).slice(-2); }
+// Giờ và thứ mở bài lấy đúng từ v.mo (giờ máy học sinh), ví dụ “17:30 thứ Bảy 19/12”.
+function gioThuNgay(ts){ var d = new Date(ts), thu = ['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'][d.getDay()]; return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ' ' + thu + ' ' + ngay(ts); }
 var ICON = {
   co: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h2v18H5zM8 4h10l-2.5 4L18 12H8z"/></svg>',
   coRong: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 21V3M6 4h11l-2.5 4L17 12H6"/></svg>',
@@ -731,7 +739,8 @@ function loiOng(lanDau){
   if (gachDung) khen = 'Ở câu ' + (gachDung.i+1) + ', bạn gạch bỏ ' + gachDung.t.gach.length + ' phương án sai trước khi chọn, nên bạn tìm ra đáp án đúng. Cách loại trừ này dùng được ở mọi môn.';
   else if (dauQuayLai) khen = 'Bạn đánh dấu câu ' + (dauQuayLai.i+1) + ' rồi quay lại làm. Đó là cách làm hai lượt của người đi thi giỏi.';
   else if (chacDung.length && chacDung.every(function(x){ return x.d; })) khen = 'Những câu bạn chọn “Chắc” đều đúng: bạn biết rõ mình đã hiểu chỗ nào.';
-  else khen = 'Bạn đi hết ' + N + ' câu và cho biết mình chắc tới đâu ở từng câu. ' + (KHACH ? 'Nhờ vậy bạn biết chỗ nào cần soi kỹ.' : 'Nhờ vậy cô biết đúng chỗ cần giúp.');
+  else if (ds.some(function(x){ return x.t.chac; })) khen = 'Bạn đi hết ' + N + ' câu và cho biết mình chắc tới đâu ở từng câu. ' + (KHACH ? 'Nhờ vậy bạn biết chỗ nào cần soi kỹ.' : 'Nhờ vậy cô biết đúng chỗ cần giúp.');
+  else khen = 'Bạn đã đi qua cả ' + N + ' câu. Lần sau bạn thử chọn “Chắc”, “Hơi chắc” hay “Đoán” ở từng câu: ' + (KHACH ? 'nhờ vậy bạn biết chỗ nào cần soi kỹ.' : 'nhờ vậy cô biết đúng chỗ cần giúp.');
   var coGoiMo = sai.some(function(x){ return ct(x.c).goiMo; });
   if (chacSai.length) sua = 'Chỗ sửa trước tiên: câu ' + chacSai.map(function(x){ return x.i+1; }).join(', ') + '. Bạn chọn “Chắc” mà chưa đúng, nghĩa là có một chỗ hiểu nhầm. ' + (coGoiMo ? 'Bạn đọc gợi mở, tự làm lại trên giấy nháp rồi mới xem giải thích.' : 'Bạn đọc giải thích rồi tự làm lại trên giấy nháp.');
   else if (sai.length) sua = 'Bạn soi lại câu ' + sai.map(function(x){ return x.i+1; }).join(', ') + (coGoiMo ? ': đọc gợi mở trước, nghĩ lại, rồi mới xem giải thích.' : ': đọc giải thích, rồi tự làm lại trên giấy nháp.');
@@ -889,7 +898,7 @@ function khoiDong(){
   goi('ld_t3_vao', {}).then(function(v){
     V = v; lechGio = v.nay - Date.now();
     DE = null; datDe({ tieuDe: v.tieuDe, phan: [] }); N = v.soCau;
-    if (!v.daMo) return veBao('Tuần ' + v.tuan + ' chưa mở', 'Bài mở từ thứ Hai ' + ngay(v.mo) + '. Bạn quay lại khi tới tuần này nhé.', false);
+    if (!v.daMo) return veBao('Tuần ' + v.tuan + ' chưa mở', 'Bài mở lúc ' + gioThuNgay(v.mo) + ', đúng giờ học của bạn. Bạn quay lại lúc đó nhé.', false);
     if (v.dangLam) { st = { man:'nguong', lan: v.dangLam }; return ve(); }
     if (!v.soLanDaNop) { st = { man:'nguong', lan: 1 }; return ve(); }
     if (!v.moSoi) return goi('ld_t3_ket_qua', {}).then(function(k){ st = { lan: k.lan }; nhanKetQua(k); });

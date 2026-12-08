@@ -476,7 +476,7 @@ function veNguong(){
   var lam = st.lan, tiep = !!V.dangLam;
   app.innerHTML =
   '<section class="nguong" id="man-nguong">' +
-    '<div class="dau"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang.png" alt="Trạm Tư Duy"></a></div>' +
+    '<div class="dau"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a></div>' +
     '<div class="than">' +
       '<div class="tranh" aria-hidden="true"><img class="kien" src="hinh/kien-vay-tay.webp" alt=""><img class="ong" src="hinh/ong-tram-tu-duy-256.webp" alt=""></div>' +
       '<div>' +
@@ -800,7 +800,7 @@ function veSoi(){
   var lanMoi = KHACH ? st.lan + 1 : cac.length + 1;
   app.innerHTML =
   '<section class="soi" id="man-soi">' +
-    '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang.png" alt="Trạm Tư Duy"></a><span class="nhan tim">' + (KHACH ? 'Làm thử · ' : '') + 'Lần ' + st.lan + (lanDau ? '' : ' · luyện thêm') + '</span></div></div>' +
+    '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a><span class="nhan tim">' + (KHACH ? 'Làm thử · ' : '') + 'Lần ' + st.lan + (lanDau ? '' : ' · luyện thêm') + '</span></div></div>' +
     '<div class="than">' +
       '<span class="nhan">' + esc(MON) + ' · Tầng 3</span><h1>Soi lại: ' + esc(TEN_BAI) + '</h1>' +
       '<div class="ong-vang" id="khoi-ong"><img src="hinh/ong-tram-tu-duy-256.webp" alt="Ong Vàng"><div><div class="ten">Ong Vàng</div>' + loiOng(lanDau) + '</div></div>' +

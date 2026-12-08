@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120d1f">
+<title>Phòng thi – Trạm Tư Duy</title>
+<link rel="icon" href="hinh/bieu-tuong-192.png">
+<link rel="preconnect" href="https://pqildzyhzpudfkjinhyx.supabase.co" crossorigin>
+<link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+  /* Phòng thi (cô Trang duyệt 08/12/2026, mục Phòng học ▾ trên thanh chung).
+     Một nơi cho mọi đề có giờ: Đề đầu vào, 5 Mốc, thi thử chặng 2. Đề lấy từ máy chủ (ld_danh_sach, như Bài của bạn),
+     lịch Mốc lấy từ khung v2 (lich-khung-v2.js) để con thấy cả khoá ngay cả khi đề chưa được giao.
+     Khách chưa có mã: thấy lịch cả khoá, nút vào phòng thay bằng lời mời đăng nhập; không gọi máy chủ. */
+  :root { --nen:#120d1f; --kinh:rgba(255,255,255,.055); --vien:rgba(255,255,255,.11); --chu:#f4eee6; --nhat:#b9aecb;
+    --cat:#d2a06c; --cat-sang:#f0c992; --tim:#2b1c47; --tim-nhat:#c9b6f0; }
+  * { box-sizing:border-box; }
+  html { background:var(--nen); }
+  body { margin:0; min-height:100vh; color:var(--chu); background:var(--nen);
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  a { color:var(--cat-sang); }
+  .serif { font-family:"Fraunces","Times New Roman",serif; font-weight:500; font-variation-settings:"opsz" 72; letter-spacing:-.01em; }
+  main { width:min(980px, 100% - 32px); margin:0 auto; padding:28px 0 64px; }
+  .dau { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; }
+  h1 { font-size:clamp(34px,5vw,48px); line-height:1.08; margin:0 0 10px; }
+  .dau p { margin:0; color:var(--nhat); max-width:56ch; }
+  .dau img { width:220px; height:auto; }
+  .bao { margin:18px 0 0; padding:12px 16px; border-radius:14px; background:var(--kinh); border:1px solid var(--vien); color:var(--nhat); font-size:15.5px; }
+  .bao .nut { margin:8px 8px 0 0; min-height:44px; font-size:15px; }
+  h2 { font-size:24px; margin:34px 0 12px; }
+  .nut { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 22px; border-radius:16px; border:1.5px solid var(--vien);
+    background:var(--kinh); color:var(--chu); font:inherit; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .nut.chinh { background:var(--cat); border-color:var(--cat); color:var(--tim); }
+  .nut:focus-visible { outline:3px solid var(--cat-sang); outline-offset:2px; }
+  .gan { display:flex; gap:18px; align-items:center; padding:20px; border-radius:22px; background:linear-gradient(135deg,rgba(210,160,108,.2),rgba(255,255,255,.04)); border:1.5px solid rgba(210,160,108,.55); }
+  .gan .giua { flex:1; min-width:0; }
+  .gan h3 { font-size:28px; margin:0 0 4px; line-height:1.15; }
+  .gan p { margin:0; color:var(--nhat); }
+  .ngay-o { flex:none; width:72px; text-align:center; border-radius:14px; background:var(--cat); color:var(--tim); padding:7px 0 9px; line-height:1.1; }
+  .ngay-o small { display:block; font-size:12px; } .ngay-o b { display:block; font-size:26px; font-weight:650; }
+  ol.lich { list-style:none; margin:0; padding:0; position:relative; }
+  ol.lich::before { content:""; position:absolute; left:35px; top:12px; bottom:12px; width:2px; background:var(--vien); }
+  ol.lich li { position:relative; display:flex; gap:16px; align-items:center; padding:12px 0; }
+  ol.lich .ngay-o { background:#2a2140; color:var(--chu); position:relative; }
+  ol.lich li.xong .ngay-o { background:rgba(210,160,108,.28); }
+  ol.lich li.mo .ngay-o { background:var(--cat); color:var(--tim); }
+  .giua b { display:block; font-size:19px; }
+  .giua span { display:block; color:var(--nhat); font-size:15px; }
+  .giua span.the { display:inline-block; }
+  .the { font-size:13px; font-weight:600; padding:2px 10px; border-radius:999px; background:rgba(255,255,255,.08); color:var(--nhat); margin-left:6px; vertical-align:2px; }
+  li.xong .the { background:rgba(210,160,108,.2); color:var(--cat-sang); }
+  li.mo .the { background:var(--cat); color:var(--tim); }
+  ol.lich .giua { flex:1; min-width:0; }
+  ol.lich .nut { min-height:48px; font-size:15.5px; padding:0 18px; }
+  .meo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+  .meo li { padding:16px; border-radius:16px; background:var(--kinh); border:1px solid var(--vien); color:var(--nhat); font-size:15.5px; }
+  .meo b { display:block; color:var(--chu); font-size:17px; margin-bottom:2px; }
+  .loi { color:#ffd9b0; }
+  @media (max-width:700px) {
+    .dau { grid-template-columns:minmax(0,1fr); } .dau img { width:170px; justify-self:end; margin-top:-8px; }
+    .gan { flex-wrap:wrap; } .gan .nut { width:100%; }
+    ol.lich li { flex-wrap:wrap; } ol.lich .nut { margin-left:88px; }
+    .meo { grid-template-columns:minmax(0,1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc" data-phong="thi"></header>
+<script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js" defer></script>
+<main>
+  <section class="dau">
+    <div>
+      <h1 class="serif">Phòng thi</h1>
+      <p>Đề ở đây có giờ mở và giờ đóng như thi thật. Đến giờ, bạn vào phòng, làm một mạch rồi nộp bài. Kết quả về hồ sơ của bạn.</p>
+    </div>
+    <img src="hinh/kien-chi-duong-340.webp" alt="Kiên chỉ đường" width="340" height="185">
+  </section>
+  <div class="bao" id="bao" hidden></div>
+
+  <section id="khoi-gan" hidden aria-labelledby="gan-h"><h2 class="serif" id="gan-h">Đề gần nhất</h2><div id="gan"></div></section>
+  <section aria-labelledby="lich-h"><h2 class="serif" id="lich-h">Lịch thi cả khoá</h2><ol class="lich" id="lich"></ol></section>
+  <section aria-labelledby="meo-h"><h2 class="serif" id="meo-h">Trước giờ thi</h2>
+    <ul class="meo">
+      <li><b>Sạc đầy máy</b>iPad hoặc máy tính còn trên một nửa pin, cắm sạc nếu được.</li>
+      <li><b>Tai nghe sẵn sàng</b>Bài nghe cho bạn nghe thử 10 giây, rồi hai lượt chính thức.</li>
+      <li><b>Góc học yên tĩnh</b>Vào phòng sớm 5 phút, đọc kỹ lời dặn trước khi bấm bắt đầu.</li>
+    </ul>
+  </section>
+</main>
+<script src="cau-hinh.js"></script>
+<script src="lich-khung-v2.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var thamSo = new URLSearchParams(location.search);
+  var ma = thamSo.get("ma") || "";
+  try { if (/^[a-z0-9]{24,64}$/.test(ma)) localStorage.setItem("luyende-ma", ma); else ma = localStorage.getItem("luyende-ma") || ""; } catch (e) {}
+  var khach = !/^[a-z0-9]{24,64}$/.test(ma);
+  var THU = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], THU_DAI = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
+  var hai = function (n) { return ("0" + n).slice(-2); };
+  function gio(ms) { var d = new Date(ms); return hai(d.getHours()) + ":" + hai(d.getMinutes()); }
+  function ngay(ms) { var d = new Date(ms); return THU_DAI[d.getDay()] + " " + hai(d.getDate()) + "/" + hai(d.getMonth() + 1); }
+  function oNgay(ms) { var d = new Date(ms); return '<div class="ngay-o" aria-hidden="true"><small>' + THU[d.getDay()] + "</small><b>" + hai(d.getDate()) + "</b><small>Th " + (d.getMonth() + 1) + "</small></div>"; }
+  function h(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var ms = function (s) { return new Date(s).getTime(); };
+  function lienKet(maDe) { return "thi.html?de=" + encodeURIComponent(maDe) + "&ma=" + encodeURIComponent(ma); }
+
+  // Lịch khung v2: Đề đầu vào + 5 Mốc; chặng 2 (tuần 19–26) chưa có giờ cụ thể.
+  var L = window.LICH_KHUNG || { moc: [] };
+  var LICH = [{ ten: "Đề đầu vào", phu: "Đo điểm xuất phát, không tính thắng thua", mo: ms("2026-12-09T19:45:00+07:00") }];
+  (L.moc || []).forEach(function (m) { LICH.push({ ten: m.ten, phu: "Kiểm tra sau tuần " + m.tuan + ", đo bước tiến so với chính bạn", mo: ms(m.mo), dong: ms(m.dong) }); });
+
+  function ve(deThi, nay) {
+    // Chỉ đề có giờ (phiếu tự kiểm, bài viết ở lại Bài của bạn)
+    var de = (deThi || []).filter(function (x) { return x.loai !== "tu_kiem" && x.loai !== "bai_viet"; });
+    var hang = LICH.map(function (r) {
+      var khop = de.filter(function (x) { return Math.abs(x.mo - r.mo) < 12 * 3600e3; })[0];
+      if (khop) de.splice(de.indexOf(khop), 1);
+      return { ten: r.ten, phu: r.phu, mo: khop ? khop.mo : r.mo, dong: khop ? khop.dong : r.dong, x: khop };
+    });
+    de.forEach(function (x) { hang.push({ ten: x.tieuDe, phu: "", mo: x.mo, dong: x.dong, x: x }); });
+    hang.sort(function (a, b) { return a.mo - b.mo; });
+
+    function trangThai(r) {
+      if (r.x && r.x.daNop) return "xong";
+      if (r.x && r.x.mo <= nay && r.x.dong > nay) return "mo";
+      if ((r.dong || r.mo + 3 * 3600e3) < nay) return "qua";
+      return "toi";
+    }
+    function nut(r, tt) {
+      if (khach) return "";
+      if (!r.x) return "";
+      if (tt === "xong") return '<a class="nut" href="' + h(lienKet(r.x.ma)) + '">Xem kết quả</a>';
+      if (tt === "qua") return "";
+      if (tt === "toi" && r.x.mo - nay > 3 * 864e5) return ""; // còn xa: chưa hiện nút, tránh con vào phòng sớm cả tháng
+      return '<a class="nut' + (tt === "mo" ? " chinh" : "") + '" href="' + h(lienKet(r.x.ma)) + '">Vào phòng thi</a>';
+    }
+    var NHAN = { xong: "Đã nộp", mo: "Đang mở", qua: "Đã đóng", toi: "Sắp tới" };
+    var gan = hang.filter(function (r) { var t = trangThai(r); return t === "mo" || t === "toi"; })[0];
+    if (gan) {
+      var t = trangThai(gan);
+      $("gan").innerHTML = '<div class="gan">' + oNgay(gan.mo) + '<div class="giua"><h3 class="serif">' + h(gan.ten) + "</h3><p>" +
+        (t === "mo" ? "Đang mở, đóng lúc " + gio(gan.dong) : "Mở " + gio(gan.mo) + " " + ngay(gan.mo) + (gan.dong ? ", đóng " + gio(gan.dong) : "")) + ".</p>" +
+        (khach ? "<p>Học sinh của Trạm đăng nhập để vào phòng.</p>" : !gan.x ? "<p>Đề sẽ hiện ở đây khi Trạm giao.</p>" : "") + "</div>" + nut(gan, t) + "</div>";
+      $("khoi-gan").hidden = false;
+    }
+    $("lich").innerHTML = hang.map(function (r) {
+      var tt = trangThai(r);
+      return '<li class="' + tt + '">' + oNgay(r.mo) + '<div class="giua"><b>' + h(r.ten) + '<span class="the">' + NHAN[tt] + "</span></b><span>" +
+        gio(r.mo) + " " + ngay(r.mo) + (r.phu ? " · " + h(r.phu) : "") + "</span></div>" + nut(r, tt) + "</li>";
+    }).join("") +
+      '<li class="toi"><div class="ngay-o" aria-hidden="true"><small>Từ</small><b>T5</b><small>2027</small></div><div class="giua"><b>Thi thử chặng 2<span class="the">8 tuần</span></b>' +
+      "<span>Sau Mốc 5, mỗi tuần một đề bấm giờ đúng khung giờ thi thật, tới ngày thi 01/07/2027. Lịch từng đề Trạm báo sau.</span></div></li>";
+  }
+
+  if (khach) {
+    $("bao").innerHTML = 'Bạn đang xem lịch thi mẫu của khoá. Học sinh của Trạm đăng nhập để vào phòng và xem kết quả.<br>' +
+      '<a class="nut" href="https://tramtuduy.org/#/dang-nhap">Đăng nhập</a><a class="nut" href="https://tramtuduy.org/dang-ky/">Đăng ký</a>';
+    $("bao").hidden = false;
+    ve([], Date.now());
+    return;
+  }
+  ve([], Date.now()); // vẽ lịch ngay, cập nhật khi máy chủ trả lời
+  function goi() {
+    return fetch(CAU_HINH.supabase + "/rest/v1/rpc/ld_danh_sach", { method: "POST", body: JSON.stringify({ p_ma: ma }),
+      headers: { "Content-Type": "application/json", apikey: CAU_HINH.khoaCongKhai } });
+  }
+  goi().then(function (r) {
+    if (r.status === 429 || r.status >= 500) return new Promise(function (ok) { setTimeout(ok, 600 + Math.random() * 1400); }).then(goi);
+    return r;
+  }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d && d.message); return d; }); })
+    .then(function (d) { ve(d.deThi, d.nay || Date.now()); })
+    .catch(function () {
+      $("bao").innerHTML = '<span class="loi">Chưa kết nối được với Trạm, nên chưa thấy đề của bạn.</span> Bạn kiểm tra wifi rồi bấm Thử lại. <button class="nut" type="button" id="thu-lai">Thử lại</button>';
+      $("bao").hidden = false; $("thu-lai").addEventListener("click", function () { location.reload(); });
+    });
+})();
+</script>
+</body>
+</html>

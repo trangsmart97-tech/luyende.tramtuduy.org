@@ -9,6 +9,20 @@
   if (window.MAY_HOC) return;
   var TEN = "ttd-may", MAU = /^[A-Za-z0-9]{16,64}$/;
 
+  // Mã học sinh chung cho mọi trang con (cô Trang 08/12, phụ huynh bạn Minh báo luyennghe vẫn "Chào bạn!"):
+  // mỗi trang con nhớ mã trong máy của riêng nó; cookie "ttd-ma" ở *.tramtuduy.org nối chúng lại.
+  // ?ma= hay mã đã nhớ → ghi cookie; trang chưa có mã mà cookie có → nhớ mã ấy trước khi trang đọc (tệp này nạp trước mã của trang).
+  (function () {
+    var HOP = /^[0-9a-z]{24,64}$/, mienMa = /(^|\.)tramtuduy\.org$/.test(location.hostname) ? "; domain=.tramtuduy.org" : "";
+    var tuUrl = new URLSearchParams(location.search).get("ma") || "", nho = "", bk = "";
+    try { nho = localStorage.getItem("luyende-ma") || localStorage.getItem("luyennghe-ma") || ""; } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)ttd-ma=([0-9a-z]{24,64})/); bk = m ? m[1] : "";
+    var ma = HOP.test(tuUrl) ? tuUrl : HOP.test(nho) ? nho : bk;
+    if (!HOP.test(ma)) return;
+    if (!HOP.test(nho) && !HOP.test(tuUrl)) try { localStorage.setItem("luyende-ma", ma); localStorage.setItem("luyennghe-ma", ma); } catch (e) {}
+    if (ma !== bk) document.cookie = "ttd-ma=" + ma + "; path=/; max-age=34560000; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "") + mienMa;
+  })();
+
   function docCookie() { var m = document.cookie.match(/(?:^|;\s*)ttd-may=([A-Za-z0-9]{16,64})/); return m ? m[1] : ""; }
   function docKho() { try { return localStorage.getItem(TEN) || ""; } catch (e) { return ""; } }
   function moi() {

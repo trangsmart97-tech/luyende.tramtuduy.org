@@ -75,3 +75,14 @@ a.lt-diem:hover .lt-hat { border-color:var(--lt-cat-sang); }
   .lt-duong > li + li::before { width:5px; margin-right:2px; }
   .lt-duong { row-gap:22px; }
 }
+
+/* Cô Trang 09/12 (thử khách lần đầu): chữ ≥ 13px mọi khổ, ≥ 14px điện thoại; ô phiếu rộng ≥ 44px trên điện thoại. */
+.lt-dau span, .lt-phieu small, .lt-ghi, .lt-nghi, .lt-o-day, .lt-giai, .lt-o .lt-nhom { font-size:13px; }
+@media (max-width:700px) {
+  .lt-ngay > li { padding:6px 0 8px; }
+  .lt-dau span, .lt-ghi, .lt-nghi, .lt-o-day, .lt-giai, .lt-o .lt-nhom { font-size:14px; }
+  .lt-dau span { line-height:1.1; text-align:center; }
+  .lt-phieu { min-height:56px; padding:4px 1px; }
+  .lt-phieu .lt-chu > span { font-size:14px; white-space:normal; line-height:1.1; overflow-wrap:anywhere; }
+  .lt-ghi { padding:3px 0; line-height:1.15; }
+}

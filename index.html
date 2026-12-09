@@ -266,6 +266,16 @@
     .cau-noi { flex-wrap:wrap; gap:4px; } .cau-noi .tranh-noi { width:120px; margin:0; }
     h2.muc { font-size:22px; }
   }
+  /* Cô Trang 09/12 (thử khách lần đầu): chữ ≥ 13px mọi khổ, ≥ 14px điện thoại; nút và link đứng riêng cao ≥ 44px. */
+  .ray-dau, .ray-gd, .ray-o-day, .ray-tet, .ray-dv, .ray-thi { font-size:13px; }
+  .ve-phong a { display:inline-flex; align-items:center; min-height:44px; padding:0; }
+  footer a { display:inline-flex; align-items:center; min-height:44px; }
+  .ngay-o small, .mon .cho-chu { font-size:13px; }
+  @media (max-width:767px) {
+    .ray-gd, .ray-tet, .ray-dv, .ray-thi { font-size:14px; }
+    .ray-gd { max-width:76px; }
+    .nhan, .tt span.ct, .chu-giai, .mon span.t, .khoa-o, .mon .dau, .mon .cho-chu, .ngay-o small { font-size:14px; }
+  }
 </style>
 </head>
 <body>

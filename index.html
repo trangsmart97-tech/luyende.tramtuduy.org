@@ -288,9 +288,9 @@
 <main>
   <div class="mau-bang" id="mau-bang" hidden>
     <div class="giua"><b>Bạn đang xem bản mẫu của “Bài của bạn”</b>
-      <p>Đây là trang của một bạn mẫu giữa tuần 1 (tên, điểm là minh hoạ). Mỗi học sinh đã đăng ký có một trang riêng như thế này: tám phiếu một tuần, phiếu nào tới giờ buổi học mới mở.</p>
-      <p id="thieu-ma">Bạn là học sinh của lớp? Máy này chưa nhớ mã của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình một lần trên máy này; từ lần sau, bạn chỉ cần vào luyende.tramtuduy.org.</p></div>
-    <div class="nhom-nut"><a class="nut chinh" id="nut-dang-ky" href="https://tramtuduy.org/dang-ky/">Đăng ký tài khoản</a><a class="nut" href="https://tramtuduy.org/phong-hoc/">Xem Phòng học</a></div>
+      <p>Đây là trang của một bạn mẫu giữa tuần 1 (tên, điểm là minh hoạ). Mỗi học sinh của lớp có một trang riêng như thế này: tám phiếu một tuần, phiếu nào tới giờ buổi học mới mở.</p>
+      <p id="thieu-ma">Bạn là học sinh của lớp? Trạm chưa nhận ra máy này. Bạn nhờ ba mẹ mở trang của ba mẹ trên tramtuduy.org, rồi dùng máy này quét mã ở đó. Chỉ một lần thôi.</p></div>
+    <div class="nhom-nut"><a class="nut chinh" id="nut-dang-ky" href="https://tramtuduy.org/#/dang-nhap">Đăng nhập</a><a class="nut" href="https://tramtuduy.org/phong-hoc/?mau=1">Xem Phòng học mẫu</a></div>
   </div>
   <div class="noi">
     <nav class="ray" id="ray" aria-label="Chọn tuần" hidden></nav>
@@ -766,7 +766,7 @@
         '<div class="than"><span class="nhan">' + maHoa(p.ten) + " · Tuần 1</span><h2 class=\"serif\" id=\"to-tieu\">" + maHoa(tieu(p)) + "</h2>" +
         "<p>Buổi học " + maHoa(ngay(p.mo)) + ", " + maHoa(gio(p.mo)) + (b.dong ? "–" + maHoa(gio(msCua(b.dong))) : "") + ". Cuối buổi, cả lớp làm Tầng 3 của phiếu này trên iPad: một bài thi nhỏ khoảng 20–25 phút, một câu một màn, có bấm giờ nhẹ.</p>" +
         "<p><b>Tuần 1 mở tự do:</b> bạn làm thử ngay, không cần tài khoản. Nộp xong bạn xem kết quả và Soi lại từng câu; bài làm thử không ghi vào hồ sơ của ai.</p>" +
-        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(p.ma)) + '">Làm thử ngay →</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng ký tài khoản</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
+        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(p.ma)) + '">Làm thử ngay →</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng nhập</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
       $("dong-to").addEventListener("click", function () { to.close(); });
       if (to.showModal) to.showModal(); else to.setAttribute("open", "");
     });

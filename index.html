@@ -258,7 +258,10 @@
     .mau-bang { padding:12px 14px; } .mau-bang .nhom-nut, .mau-bang .nhom-nut .nut { width:100%; }
     .chao h1 { font-size:27px; }
     .khen { display:block; padding:14px; } .khen .tranh { float:right; width:64px; margin:-4px 0 4px 8px; } .khen .thanh-tich { clear:both; }
-    .dac-biet { display:block; text-align:center; } .dac-biet .dia { width:min(100%, 360px); margin:6px auto 0; }
+    /* Cô duyệt 09/12: điện thoại thấy nút làm bài ngay màn đầu, ảnh món thu nhỏ bên trái */
+    .dac-biet { display:grid; grid-template-columns:112px minmax(0,1fr); gap:8px 14px; align-items:center; text-align:left; }
+    .dac-biet .dia { width:100%; margin:0; border-radius:16px; } .dac-biet .dia .logo { width:30px; height:30px; left:6px; top:6px; } .dac-biet .so { font-size:28px; }
+    .dac-biet h2 { font-size:21px; margin-top:0; } .dac-biet p { font-size:15px; margin-bottom:10px; }
     .dac-biet .nut { width:100%; }
     .luoi { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
     .lai { grid-template-columns:1fr; }
@@ -331,6 +334,9 @@
   function ngay(ms) { var d = new Date(ms); return THU[d.getDay()] + " " + hai(d.getDate()) + "/" + hai(d.getMonth() + 1); }
   function gio(ms) { var d = new Date(ms); return hai(d.getHours()) + ":" + hai(d.getMinutes()); }
   function ngayGio(ms) { return ngay(ms) + " lúc " + gio(ms); }
+  // Hạn làm phiếu (cô duyệt 09/12): hết Chủ nhật của tuần có buổi học, lần đầu làm trước hạn được ghi đúng tuần. Cùng luật với Phòng học (tuan-hoc.js).
+  function hanCua(p) { var w = (window.LICH_KHUNG && LICH_KHUNG.tuan || []).filter(function (x) { return x.tuan === p.tuan; })[0]; if (!w) return "";
+    var d = new Date(Date.parse(w.thuHai + "T12:00:00+07:00") + 6 * 864e5); return "hết Chủ nhật " + hai(d.getDate()) + "/" + hai(d.getMonth() + 1); }
   function diem(x) { return String(x).replace(".", ","); }
   // Tầng 3 mới (cô Trang duyệt 06/12): phòng làm bài một câu một màn, Soi lại khi cả lớp nộp xong.
   function lienKetKhach(maDe) { return "tang3.html?de=" + encodeURIComponent(maDe) + "&khach=1"; } // tuần 1 mở tự do cho khách (cô Trang 07/12)
@@ -546,7 +552,8 @@
         '<div class="dia">' + (MON[g.ma] ? anhMon(g, "anh", true) : g.dangLam ? '<img class="kien" src="hinh/kien-lam-tiep-340.webp" alt="Kiên quay lại bàn học, vở đang mở đúng chỗ đã dừng" width="340" height="370">' : '<img class="kien" src="hinh/kien-buoc-vao-340.webp" alt="Kiên bước qua cánh cửa sáng, rủ bạn vào làm bài" width="340" height="370">') +
         logo(g.mon) + '<span class="so serif">' + soPhieu(g) + "</span></div></div><div>" +
         '<h2 class="serif" id="mon-ngay">' + maHoa(tieu(g)) + "</h2><p>" + maHoa(g.ten) + (laTuanNay(g) ? " · buổi " + maHoa(ngay(g.mo)) : " · Tuần " + maHoa(g.tuan)) +
-        (g.dangLam ? ". Bài đã lưu đúng chỗ bạn dừng." : trongGio ? ". Làm ngay trong giờ học, khoảng 20–25 phút." : "") + "</p>" +
+        (g.dangLam ? ". Bài đã lưu đúng chỗ bạn dừng." : trongGio ? ". Làm ngay trong giờ học, khoảng 20–25 phút." : "") +
+        (!mau && !g.soLan && hanCua(g) ? " Mở tới " + maHoa(hanCua(g)) + "." : "") + "</p>" +
         (mau ? '<a class="nut chinh lon" href="' + maHoa(lienKetKhach(g.ma)) + '">Làm thử ngay →</a>'
           : '<a class="nut chinh lon" href="' + maHoa(lienKet(g.ma)) + '">' + (g.dangLam ? "Vào làm tiếp ngay" : g.soLan ? "Vào làm lại" : "Vào làm ngay") + " →</a>") + "</div></section>";
     } else if (keTiep) {
@@ -589,7 +596,7 @@
       '<div class="luoi" id="luoi"><span class="den" aria-hidden="true"></span>' + phieuXem.map(function (p) {
         var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
         var dau = tt === "xong" ? '<span class="dau" title="Đã làm">✓</span>' : tt === "dang" ? '<span class="dau dang" title="Đang làm dở">…</span>' : tt === "mo" ? '<span class="dau mo">Đang mở</span>' : "";
-        var duoi = tt === "xong" ? (canLai(p) ? "Nên làm lại cho chắc" : "Lần đầu " + diem(p.lanDau) + "/" + diem(p.toiDa) + " · làm lại") : tt === "dang" ? "Đang làm dở · làm tiếp" : p.mon + " · " + ngay(p.mo);
+        var duoi = tt === "xong" ? (canLai(p) ? "Nên làm lại cho chắc" : "Lần đầu " + diem(p.lanDau) + "/" + diem(p.toiDa) + " · làm lại") : tt === "dang" ? "Đang làm dở · làm tiếp" : tt === "mo" && !mau && hanCua(p) ? p.mon + " · mở tới " + hanCua(p) : p.mon + " · " + ngay(p.mo);
         var trong = '<span class="dia">' + (MON[p.ma] ? anhMon(p, "anh") + logo(p.mon) : logo(p.mon, "cho") + (tt === "khoa" ? "" : '<span class="cho-chu">Món đang chuẩn bị</span>')) + dau +
           (tt === "khoa" ? '<span class="khoa-o">' + KHOA_SVG + "Mở " + maHoa(THU_NGAN[new Date(p.mo).getDay()] + " " + hai(new Date(p.mo).getDate()) + "/" + hai(new Date(p.mo).getMonth() + 1) + " · " + gio(p.mo)) + "</span>" : '<span class="so serif">' + soPhieu(p) + "</span>") +
           "</span><b>" + maHoa(p.chuaDang && !TEN_MON[p.ma] ? p.ten : tieu(p)) + '</b><span class="t">' + maHoa(tt === "xong" || tt === "dang" ? p.mon + " · " + duoi : duoi) + "</span>";

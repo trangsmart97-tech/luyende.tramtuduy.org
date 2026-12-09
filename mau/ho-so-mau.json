@@ -8,15 +8,15 @@
  "baViec": [
   {
    "viec": "Ôn lại trạm “Lưới thức ăn”",
-   "viSao": "Con đã vững trạm này, nhưng đã 5 tuần con chưa gặp lại."
+   "viSao": "Bạn đã vững trạm này, nhưng đã 5 tuần bạn chưa gặp lại."
   },
   {
    "viec": "Luyện thêm trạm “Quy luật dãy số”",
-   "viSao": "Con làm đúng 6 trên 10 câu. Thêm một lần luyện nữa là con vững."
+   "viSao": "Bạn làm đúng 6 trên 10 câu. Thêm một lần luyện nữa là bạn vững."
   },
   {
    "viec": "Tập soát bài ba phút cuối",
-   "viSao": "Ở bài mốc gần nhất, con mất 4 điểm vì lỗi tính sai mà con tự tìm ra được."
+   "viSao": "Ở bài mốc gần nhất, bạn mất 4 điểm vì lỗi tính sai mà bạn tự tìm ra được."
   }
  ],
  "nhom": [
@@ -78,7 +78,7 @@
    "soCau": 10,
    "dung": 6,
    "lanCuoi": 9,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Đếm có hệ thống",
@@ -97,7 +97,7 @@
    "soCau": 6,
    "dung": 4,
    "lanCuoi": 9,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Diện tích và ghép hình",
@@ -107,7 +107,7 @@
    "soCau": 4,
    "dung": 1,
    "lanCuoi": 9,
-   "goiY": "Con làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
   },
   {
    "ten": "Giả thiết tạm",
@@ -189,7 +189,7 @@
    "soCau": 7,
    "dung": 4,
    "lanCuoi": 9,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Đọc biển báo",
@@ -208,7 +208,7 @@
    "soCau": 9,
    "dung": 6,
    "lanCuoi": 8,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Tìm chi tiết",
@@ -218,7 +218,7 @@
    "soCau": 3,
    "dung": 3,
    "lanCuoi": 9,
-   "goiY": "Con làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
   },
   {
    "ten": "Đoán nghĩa của từ",
@@ -300,7 +300,7 @@
    "soCau": 8,
    "dung": 5,
    "lanCuoi": 9,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Biện pháp so sánh",
@@ -319,7 +319,7 @@
    "soCau": 3,
    "dung": 2,
    "lanCuoi": 9,
-   "goiY": "Con làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
   },
   {
    "ten": "Tìm thông điệp",
@@ -374,7 +374,7 @@
    "soCau": 6,
    "dung": 5,
    "lanCuoi": 4,
-   "goiY": "Con làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
+   "goiY": "Bạn làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
   },
   {
    "ten": "Phân loại động vật",
@@ -384,7 +384,7 @@
    "soCau": 8,
    "dung": 5,
    "lanCuoi": 8,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Sinh sản của động vật",
@@ -394,7 +394,7 @@
    "soCau": 10,
    "dung": 7,
    "lanCuoi": 9,
-   "goiY": "Con làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
+   "goiY": "Bạn làm tiếp Tầng 2 của phiếu và chép câu sai vào sổ lỗi."
   },
   {
    "ten": "Năng lượng",
@@ -404,7 +404,7 @@
    "soCau": 8,
    "dung": 6,
    "lanCuoi": 7,
-   "goiY": "Con làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
+   "goiY": "Bạn làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
   },
   {
    "ten": "Tính chất của chất",
@@ -414,7 +414,7 @@
    "soCau": 2,
    "dung": 2,
    "lanCuoi": 9,
-   "goiY": "Con làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
   },
   {
    "ten": "Cơ thể người",
@@ -478,7 +478,7 @@
    "soCau": 8,
    "dung": 5,
    "lanCuoi": 4,
-   "goiY": "Con làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
+   "goiY": "Bạn làm lại 5 câu của trạm này trong phiếu “Tự rà soát tuần”."
   },
   {
    "ten": "Đông Nam Á",
@@ -497,7 +497,7 @@
    "soCau": 2,
    "dung": 2,
    "lanCuoi": 8,
-   "goiY": "Con làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
   },
   {
    "ten": "Văn minh thế giới",
@@ -540,12 +540,12 @@
   {
    "ten": "Đọc kỹ đề",
    "trangThai": "vung",
-   "ghiChu": "Ba bài gần nhất con không hiểu sai đề câu nào."
+   "ghiChu": "Ba bài gần nhất bạn không hiểu sai đề câu nào."
   },
   {
    "ten": "Đọc hình và biểu đồ",
    "trangThai": "luyen",
-   "ghiChu": "Con đọc tốt bảng số, còn vướng ở sơ đồ lưới thức ăn."
+   "ghiChu": "Bạn đọc tốt bảng số, còn vướng ở sơ đồ lưới thức ăn."
   },
   {
    "ten": "Loại trừ phương án",
@@ -554,7 +554,7 @@
   {
    "ten": "Kiểm tra lại đáp số",
    "trangThai": "on",
-   "ghiChu": "Hai bài gần nhất con chưa kiểm tra lại."
+   "ghiChu": "Hai bài gần nhất bạn chưa kiểm tra lại."
   },
   {
    "ten": "Trình bày lời giải",
@@ -586,7 +586,7 @@
    "diem": 73
   }
  ],
- "loiNhan": "Con tiến bộ đều qua ba bài, cô rất vui. Tuần này cô mong con tập thói quen kiểm tra lại đáp số ở mọi bài Toán. Mỗi lần kiểm tra chỉ mất nửa phút.",
+ "loiNhan": "Bạn tiến bộ đều qua ba bài, cô rất vui. Tuần này cô mong bạn tập thói quen kiểm tra lại đáp số ở mọi bài Toán. Mỗi lần kiểm tra chỉ mất nửa phút.",
  "nhatKy": [
   {
    "ngay": "21/02",
@@ -610,7 +610,7 @@
    "ngay": "17/02",
    "bai": "Tầng 3, Tiếng Việt tuần 8 phiếu 1",
    "ketQua": "Chưa làm",
-   "ghiChu": "Con nhớ làm trước thứ Sáu"
+   "ghiChu": "Bạn nhớ làm trước thứ Sáu"
   }
  ],
  "barem": [
@@ -642,7 +642,7 @@
      "toiDa": 2
     }
    ],
-   "nhanXet": "Con nêu ý kiến rõ ngay câu đầu. Lần sau con thêm một ví dụ cụ thể cho lý do thứ hai."
+   "nhanXet": "Bạn nêu ý kiến rõ ngay câu đầu. Lần sau bạn thêm một ví dụ cụ thể cho lý do thứ hai."
   }
  ]
 }

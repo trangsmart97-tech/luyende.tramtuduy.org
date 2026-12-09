@@ -8,7 +8,7 @@ function xuLy(d) {
   const de = doc("de-mau.json"), dapAn = doc("de-mau.dapan.json");
   if (d.hanhDong === "batDau") {
     if (!/@/.test(d.email || "")) throw new Error("Địa chỉ thư điện tử chưa đúng.");
-    if (d.maPhong !== "1234") throw new Error("Mã phòng thi chưa đúng. Con nghe lại cô đọc mã nhé.");
+    if (d.maPhong !== "1234") throw new Error("Mã phòng thi chưa đúng. Bạn nghe lại cô đọc mã nhé.");
     const token = "t" + Object.keys(luot).length;
     luot[token] = { ten: d.ten, traLoi: {}, anh: {}, nop: false };
     return { token, de, batDau: Date.now(), nay: Date.now(), dong, phan: 0, batDauPhan: Date.now(), traLoi: {}, anh: {} };

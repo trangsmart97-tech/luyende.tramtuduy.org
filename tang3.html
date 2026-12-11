@@ -326,8 +326,13 @@ else try {
   if (/^[a-z0-9]{24,64}$/.test(MA)) localStorage.setItem(KHOA_MA, MA);
   else MA = localStorage.getItem(KHOA_MA) || '';
 } catch (e) { /* máy chặn lưu: dùng mã trên đường dẫn */ }
-var DS = KHACH ? 'https://tramtuduy.org/' : 'index.html' + (MA ? '?ma=' + encodeURIComponent(MA) : '');
-var NHAN_DS = KHACH ? 'Về Trạm Tư Duy' : 'Về danh sách bài';
+// Khách học thử (Cửa trải nghiệm, QĐ-081, 12/12): đây là chặng 5/6; quay về bản đồ sáu chặng, đánh dấu đã ghé chặng 5.
+if (KHACH) try { var thuDa = ((document.cookie.match(/(?:^|;\s*)ttd-thu-da=([0-9.]*)/) || [])[1] || '').split('.').filter(function(x){ return /^[1-6]$/.test(x); });
+  if (thuDa.indexOf('5') < 0) thuDa.push('5');
+  document.cookie = 'ttd-thu-da=' + thuDa.sort().join('.') + '; path=/; max-age=2592000; SameSite=Lax' + (/(^|\.)tramtuduy\.org$/.test(location.hostname) ? '; Secure; domain=.tramtuduy.org' : '');
+} catch (e) { /* trình duyệt chặn cookie */ }
+var DS = KHACH ? 'https://tramtuduy.org/trai-nghiem/' : 'index.html' + (MA ? '?ma=' + encodeURIComponent(MA) : '');
+var NHAN_DS = KHACH ? 'Về bản đồ học thử' : 'Về danh sách bài';
 var CHU = 'ABCDEFGH';
 var LY_DO = ['Chưa hiểu','Đọc sót','Tính nhầm','Bị bẫy','Hết giờ'];
 var CHAC = [['chac','Chắc'],['hoi','Hơi chắc'],['doan','Đoán']];
@@ -842,7 +847,8 @@ function veSoi(){
       nhomHtml('Đúng', nhom.dung.length + ' câu', nhom.dung, false) +
       '</div>' +
       '<div class="soi-chan" id="khoi-lam-lai"><button class="nut chinh lon" id="lam-lai">Làm lại lần ' + lanMoi + '</button>' + (KHACH ? '' : '<a class="nut" id="ve-ds" href="' + esc(DS) + '">Về danh sách bài</a>') + '</div>' +
-      (KHACH ? '<div class="loi-moi" id="khoi-moi"><p>Phiếu này là một buổi Tầng 3 của lớp luyện thi Trạm Tư Duy: làm trọn trong giờ học, nộp xong cả lớp cùng soi lại từng câu.</p><a class="nut" href="https://tramtuduy.org/">Tìm hiểu lớp học</a></div>' : '') +
+      (KHACH ? '<div class="loi-moi" id="khoi-moi"><p>Phiếu này là một buổi Tầng 3 của lớp Chinh phục lớp 6: làm trọn trong giờ học, nộp xong cả lớp cùng soi lại từng câu. Bài làm thử không được lưu. Bạn đã tới chặng 5 trên 6 của tuần học thử.</p>' +
+        '<a class="nut chinh" href="https://tramtuduy.org/hoc-sinh/ho-so/hanh-trinh/">Chặng 6: Hồ sơ học tập →</a><a class="nut" href="index.html?xem-mau=1">Làm thử phiếu khác</a></div>' : '') +
       '<p class="loi-nho" id="loi-soi" role="alert" hidden></p>' +
     '</div>' +
   '</section>';

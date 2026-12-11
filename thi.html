@@ -1075,7 +1075,8 @@
   function veHuongDan(chu) {
     chu = String(chu || "").replace(/Bài\s+(\d+)\s+Toán/g, function (a, b) { return BAI_TOAN[b] ? "bài Toán " + BAI_TOAN[b] : a; });
     var o = $("huong-dan"); o.textContent = "";
-    var cau = String(chu).split(/(?<=[.!?])\s+(?=[A-ZĐÀ-Ỹ“"])/).filter(function (x) { return x.trim(); });
+    // Không dùng "nhìn lùi" (?<=…) trong biểu thức chữ: iPad trước iPadOS 16.4 báo lỗi cú pháp và cả phòng thi không chạy (review #9).
+    var cau = String(chu).replace(/([.!?])\s+(?=[A-ZĐÀ-Ỹ“"])/g, "$1\u0001").split("\u0001").filter(function (x) { return x.trim(); });
     var ul = tao("ul", null, "hd"); cau.forEach(function (c) { ul.appendChild(tao("li", c)); }); o.appendChild(ul);
   }
   function laTho(m) {

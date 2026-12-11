@@ -278,6 +278,7 @@
   .ngay-o small, .mon .cho-chu { font-size:13px; }
   @media (max-width:767px) {
     .ray-gd, .ray-tet, .ray-dv, .ray-thi { font-size:14px; }
+    .ray-dv b > span { font-size:14px; }
     .ray-gd { max-width:76px; }
     .nhan, .tt span.ct, .chu-giai, .mon span.t, .khoa-o, .mon .dau, .mon .cho-chu, .ngay-o small { font-size:14px; }
   }
@@ -300,7 +301,7 @@
 <main>
   <div class="mau-bang" id="mau-bang" hidden>
     <div class="giua"><b>Bạn đang xem bản mẫu của “Bài của bạn”</b>
-      <p>Đây là trang của một bạn mẫu giữa tuần 1 (tên, điểm là minh hoạ). Mỗi học sinh của lớp có một trang riêng như thế này: tám phiếu một tuần, phiếu nào tới giờ buổi học mới mở.</p>
+      <p>Đây là trang của bạn An ở tuần 6 trên 26, Chủ nhật 24/01/2027 (tên, điểm là minh hoạ). Mỗi học sinh của lớp có một trang riêng như thế này: tám phiếu một tuần, phiếu nào tới giờ buổi học mới mở. Phiếu học in trên giấy, học trên lớp; trên web bạn làm thử được Tầng 3 của tám phiếu tuần 1: bấm một phiếu, hoặc chọn Tuần 1 ở thanh tuần.</p>
       <p id="thieu-ma">Bạn là học sinh của lớp? Trạm chưa nhận ra máy này. Bạn nhờ ba mẹ mở trang của ba mẹ trên tramtuduy.org, rồi dùng máy này quét mã ở đó. Chỉ một lần thôi.</p></div>
     <div class="nhom-nut"><a class="nut chinh" id="nut-dang-ky" href="https://tramtuduy.org/#/dang-nhap">Đăng nhập</a><a class="nut" href="https://tramtuduy.org/phong-hoc/?mau=1">Xem Phòng học mẫu</a></div>
   </div>
@@ -452,7 +453,7 @@
   function vach(p) { // thanh "lần đầu → tốt nhất": so với chính mình, không so với ai
     var t = p.toiDa || 1, w1 = Math.round(p.lanDau / t * 100), w2 = Math.round(p.totNhat / t * 100);
     return '<div class="tien"><span class="vach"><i class="tot" style="width:' + w2 + '%"></i><i class="dau" style="width:' + w1 + '%"></i></span>' +
-      (p.totNhat > p.lanDau ? "Lần đầu " + diem(p.lanDau) + " → " + diem(p.totNhat) + "/" + diem(p.toiDa) + " điểm" : "Lần đầu " + diem(p.lanDau) + "/" + diem(p.toiDa) + " điểm") + "</div>";
+      (p.totNhat > p.lanDau ? "Lần đầu " + diem(p.lanDau) + " → " + diem(p.totNhat) + " trên " + diem(p.toiDa) + " điểm" : "Lần đầu " + diem(p.lanDau) + " trên " + diem(p.toiDa) + " điểm") + "</div>";
   }
   var KHOA_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
@@ -461,11 +462,11 @@
     var ds = [];
     var tang = tat.filter(function (p) { return p.soLan > 1 && p.totNhat > p.lanDau; })
       .sort(function (a, b) { return (b.totNhat - b.lanDau) - (a.totNhat - a.lanDau); })[0];
-    if (tang) ds.push(["Bạn làm lại và được thêm " + diem(tang.totNhat - tang.lanDau) + " điểm", tang.ten + ", tuần " + tang.tuan + ": từ " + diem(tang.lanDau) + " lên " + diem(tang.totNhat) + "/" + diem(tang.toiDa) + ". Làm lại có ích thật."]);
+    if (tang) ds.push(["Bạn làm lại và được thêm " + diem(tang.totNhat - tang.lanDau) + " điểm", tang.ten + ", tuần " + tang.tuan + ": từ " + diem(tang.lanDau) + " lên " + diem(tang.totNhat) + " trên " + diem(tang.toiDa) + ". Làm lại có ích thật."]);
     var du = tuan.filter(function (t) { return (t.phieu || []).length && t.phieu.every(function (p) { return p.soLan > 0; }); }).pop();
     if (du) ds.push(["Bạn làm đủ cả " + du.phieu.length + " phiếu tuần " + du.tuan, "Không bỏ phiếu nào, cả những môn khó."]);
     var vung = nay ? (nay.phieu || []).filter(function (p) { return p.soLan > 0 && p.toiDa && p.lanDau >= p.toiDa * 0.75; })[0] : null;
-    if (vung) ds.push([diem(vung.lanDau) + "/" + diem(vung.toiDa) + " điểm ngay lần đầu", vung.ten + ": bạn đọc kỹ đề trước khi làm."]);
+    if (vung) ds.push([diem(vung.lanDau) + " trên " + diem(vung.toiDa) + " điểm ngay lần đầu", vung.ten + ": bạn đọc kỹ đề trước khi làm."]);
     var xong = nay ? (nay.phieu || []).filter(function (p) { return p.soLan > 0; }).length : 0;
     if (ds.length < 3 && xong && !(du && du === nay)) ds.push(["Tuần này đã xong " + xong + " phiếu", "Mỗi phiếu xong là một chặng đã đi."]);
     var tong = tat.filter(function (p) { return p.soLan > 0; }).length;
@@ -548,14 +549,14 @@
     if (!mo8.length) loiKien = "Tuần " + soTuan + " bắt đầu " + (phieuTuan[0] ? ngayGio(phieuTuan[0].mo) + " với " + phieuTuan[0].mon : "thứ Hai") + ". Kiên dọn sẵn cả thực đơn; Tầng 3 của phiếu nào tới giờ buổi học mới mở, bạn không phải làm trước.";
     else if (xong8.length === phieuTuan.length) loiKien = "Bạn đã đi trọn " + phieuTuan.length + " chặng tuần " + soTuan + ". Muốn chắc hơn, bạn làm lại Tầng 3 của một phiếu bất kỳ.";
     else if (!choBan.length) loiKien = "Bạn đã làm hết Tầng 3 đang mở. " + (keTiep ? "Tầng 3 kế tiếp mở " + ngayGio(keTiep.mo) + ", trong buổi " + keTiep.mon + "." : "");
-    else loiKien = "Tuần này bạn đã đi " + xong8.length + "/" + phieuTuan.length + " chặng. " + (choBan.length === 1 ? "Còn một Tầng 3 đang mở chờ bạn." : "Còn " + choBan.length + " Tầng 3 đang mở chờ bạn.") + " Làm Tầng 3 nào trước cũng được.";
+    else loiKien = "Tuần này bạn đã đi " + xong8.length + " trên " + phieuTuan.length + " chặng. " + (choBan.length === 1 ? "Còn một Tầng 3 đang mở chờ bạn." : "Còn " + choBan.length + " Tầng 3 đang mở chờ bạn.") + " Làm Tầng 3 nào trước cũng được.";
     L += '<div class="chao"><span class="nhan">Tuần ' + maHoa(soTuan) + (tuanKhung.giaiDoan ? " · " + maHoa(String(tuanKhung.giaiDoan).replace(/^\d+\.\s*/, "")) : "") +
       (tuanKhung.loai && tuanKhung.loai !== "Học mới" ? " · " + maHoa(tuanKhung.loai) : "") + '</span><h1 class="serif">Chào ' + maHoa(ten) + "!</h1>" +
       '<p class="loi-kien">' + maHoa(loiKien) + "</p></div>";
     L += '<div class="tien-tuan"><ol class="cham8" aria-label="Tám phiếu tuần ' + maHoa(soTuan) + '">' + phieuTuan.map(function (p) {
       var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
       return '<li class="' + tt + '" title="' + maHoa(p.ten + ": " + { xong: "đã làm", dang: "đang làm dở", mo: "đang mở", khoa: "mở " + ngayGio(p.mo) }[tt]) + '"></li>';
-    }).join("") + "</ol><p><b>" + xong8.length + "/" + phieuTuan.length + " Tầng 3</b> tuần này" + (choBan.length ? " · " + choBan.length + " Tầng 3 đang mở" : "") +
+    }).join("") + "</ol><p><b>" + xong8.length + " trên " + phieuTuan.length + " Tầng 3</b> tuần này" + (choBan.length ? " · " + choBan.length + " Tầng 3 đang mở" : "") +
       (keTiep ? " · Tầng 3 kế tiếp mở " + maHoa(ngayGio(keTiep.mo)) : "") + "</p></div>";
 
     if (g) {
@@ -566,7 +567,7 @@
         '<h2 class="serif" id="mon-ngay">' + maHoa(tieu(g)) + "</h2><p>" + maHoa(g.ten) + (laTuanNay(g) ? " · buổi " + maHoa(ngay(g.mo)) : " · Tuần " + maHoa(g.tuan)) +
         (g.dangLam ? ". Bài đã lưu đúng chỗ bạn dừng." : trongGio ? ". Làm Tầng 3 ngay trong giờ học." : "") +
         (!mau && !g.soLan && hanCua(g) ? " Mở tới " + maHoa(hanCua(g)) + "." : "") + "</p>" +
-        (mau ? '<a class="nut chinh lon" href="' + maHoa(lienKetKhach(g.ma)) + '">Làm thử Tầng 3 →</a>'
+        (mau ? '<a class="nut chinh lon" href="' + maHoa(lienKetKhach(phieuThu(g.ma))) + '">' + (g.tuan !== 1 ? "Làm thử Tầng 3 tuần 1 →" : "Làm thử Tầng 3 →") + "</a>"
           : '<a class="nut chinh lon" href="' + maHoa(lienKet(g.ma)) + '">' + (g.dangLam ? "Làm tiếp Tầng 3" : g.soLan ? "Làm lại Tầng 3" : "Làm Tầng 3 ngay") + " →</a>") + "</div></section>";
     } else if (keTiep) {
       L += '<section class="dac-biet cho-mo" aria-labelledby="mon-ngay"><span class="nhan">Tầng 3 kế tiếp</span><div><div class="dia">' +
@@ -590,7 +591,7 @@
       var xongXem = phieuXem.filter(function (p) { return p.soLan > 0; }).length, t2x = thuHai26(xem);
       R += '<div class="dang-xem-bang"><div><span class="nhan">' + (xem > 18 ? "Chặng luyện đề" : maHoa(String(tkXem.giaiDoan || "").replace(/^\d+\.\s*/, "")) + (tkXem.loai && tkXem.loai !== "Học mới" ? " · " + maHoa(tkXem.loai) : "")) +
         '</span><h2 class="serif">Tuần ' + xem + " · " + hai(new Date(t2x).getDate()) + "/" + hai(new Date(t2x).getMonth() + 1) + " – " + hai(new Date(t2x + 6 * 864e5).getDate()) + "/" + hai(new Date(t2x + 6 * 864e5).getMonth() + 1) + "</h2><p>" +
-        (xem > 18 ? "Tuần luyện đề " + (xem - 18) + "/8 trước ngày thi 01/07/2027." : xem < soTuan ? xongXem + "/" + phieuXem.length + " phiếu đã làm. Bấm phiếu để làm lại hoặc làm nốt." : "Cô xem trước: học sinh chưa thấy tuần này.") +
+        (xem > 18 ? "Tuần luyện đề " + (xem - 18) + " trên 8 trước ngày thi 01/07/2027." : xem < soTuan ? xongXem + " trên " + phieuXem.length + " phiếu đã làm. Bấm phiếu để làm lại hoặc làm nốt." : "Cô xem trước: học sinh chưa thấy tuần này.") +
         '</p></div><a class="nut" href="#tuan-' + soTuan + '">Về tuần này (tuần ' + soTuan + ") →</a></div>";
     }
     // 1. Điều bạn đã làm được (khen trước, bản D cô duyệt); chỉ ở tuần đang học
@@ -608,7 +609,7 @@
       '<div class="luoi" id="luoi"><span class="den" aria-hidden="true"></span>' + phieuXem.map(function (p) {
         var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
         var dau = tt === "xong" ? '<span class="dau" title="Đã làm">✓</span>' : tt === "dang" ? '<span class="dau dang" title="Đang làm dở">…</span>' : tt === "mo" ? '<span class="dau mo">Đang mở</span>' : "";
-        var duoi = tt === "xong" ? (canLai(p) ? "Nên làm lại cho chắc" : "Lần đầu " + diem(p.lanDau) + "/" + diem(p.toiDa) + " · làm lại") : tt === "dang" ? "Đang làm dở · làm tiếp" : tt === "mo" && !mau && hanCua(p) ? p.mon + " · mở tới " + hanCua(p) : p.mon + " · " + ngay(p.mo);
+        var duoi = tt === "xong" ? (canLai(p) ? "Nên làm lại cho chắc" : "Lần đầu " + diem(p.lanDau) + " trên " + diem(p.toiDa) + " · làm lại") : tt === "dang" ? "Đang làm dở · làm tiếp" : tt === "mo" && !mau && hanCua(p) ? p.mon + " · mở tới " + hanCua(p) : p.mon + " · " + ngay(p.mo);
         var trong = '<span class="dia">' + (MON[p.ma] ? anhMon(p, "anh") + logo(p.mon) : logo(p.mon, "cho") + (tt === "khoa" ? "" : '<span class="cho-chu">Món đang chuẩn bị</span>')) + dau +
           (tt === "khoa" ? '<span class="khoa-o">' + KHOA_SVG + "Mở " + maHoa(THU_NGAN[new Date(p.mo).getDay()] + " " + hai(new Date(p.mo).getDate()) + "/" + hai(new Date(p.mo).getMonth() + 1) + " · " + gio(p.mo)) + "</span>" : '<span class="so serif">' + soPhieu(p) + "</span>") +
           "</span>" + (kyNang(p) ? '<span class="kn">' + maHoa(kyNang(p)) + "</span>" : "") + "<b>" + maHoa(p.chuaDang && !TEN_MON[p.ma] ? p.ten : tieu(p)) + '</b><span class="t">Tầng 3 · ' + maHoa(tt === "xong" || tt === "dang" ? p.mon + " · " + duoi : duoi) + "</span>";
@@ -714,8 +715,8 @@
       var t2 = thuHai26(k), khoa = !xt && t2 > nayMs, ps = k <= 18 ? phieuCuaRay(d, k) : [];
       var xong = ps.filter(function (p) { return p.soLan > 0; }).length, tong = ps.length || 8;
       var lop = "ray-tuan" + (k > 18 ? " de" : "") + (k === soTuan ? " nay" : "") + (k === xem ? " dang-xem" : "") + (khoa ? " khoa" : "") + (k <= 18 && xong && xong >= tong ? " du" : "");
-      var goi = "Tuần " + k + " · " + hm(t2) + " – " + hm(t2 + 6 * 864e5) + " · " + (k > 18 ? "luyện đề " + (k - 18) + "/8" : gd) +
-        (khoa ? " · mở thứ Hai " + hm(t2) : k <= 18 ? " · " + xong + "/" + tong + " phiếu đã làm" : "") + (k === soTuan ? " · bạn ở đây" : "");
+      var goi = "Tuần " + k + " · " + hm(t2) + " – " + hm(t2 + 6 * 864e5) + " · " + (k > 18 ? "luyện đề " + (k - 18) + " trên 8" : gd) +
+        (khoa ? " · mở thứ Hai " + hm(t2) : k <= 18 ? " · " + xong + " trên " + tong + " phiếu đã làm" : "") + (k === soTuan ? " · bạn ở đây" : "");
       H += "<li>" + (khoa ? '<span class="' + lop + '" role="img" aria-label="' + maHoa(goi) + '" data-goi="' + maHoa(goi) + '"><span>' + k + "</span></span>"
         : '<a class="' + lop + '" href="#tuan-' + k + '" style="--p:' + (k <= 18 ? (xong / tong).toFixed(3) : 0) + '" aria-label="' + maHoa(goi) + '" data-goi="' + maHoa(goi) + '"' + (k === xem ? ' aria-current="page"' : "") + "><span>" + k + "</span></a>") +
         (k === soTuan ? '<span class="ray-o-day">Bạn ở đây</span>' : "") + "</li>";
@@ -761,17 +762,37 @@
 
   // ===== Bản xem mẫu =====
   function duLieuMau() {
-    var T = { "toan-1": "Dãy số có quy luật", "toan-2": "Vẽ sơ đồ đoạn thẳng để tìm hai số", "tieng-anh-1": "Việc làm hằng ngày và việc đang làm lúc này",
+    // Bạn mẫu An ở tuần 6 trên 26, Chủ nhật 24/01/2027 lúc 16:45 (vừa xong buổi Toán), cùng ngày với hồ sơ mẫu #/ho-so-mau (điều phối D2 12/12).
+    // Điểm là minh hoạ, tính theo câu đúng trên số câu. Tuần 1 giữ tên phiếu thật (Tiếng Việt, Lịch sử lấy TEN_MON của S3); từ tuần 2 chỉ ghi môn và số phiếu.
+    var T1 = { "toan-1": "Dãy số có quy luật", "toan-2": "Vẽ sơ đồ đoạn thẳng để tìm hai số", "tieng-anh-1": "Việc làm hằng ngày và việc đang làm lúc này",
       "tieng-anh-2": "Tìm đúng câu trong bài chứa câu trả lời", "tieng-viet-1": TEN_MON["tang3-tuan-1-tieng-viet-1"], "tieng-viet-2": TEN_MON["tang3-tuan-1-tieng-viet-2"], "khoa-hoc-1": "Chuỗi thức ăn và lưới thức ăn", "lich-su-1": TEN_MON["tang3-tuan-1-lich-su-1"] };
-    var KQ = { "tieng-anh-1": [7, 7, 9, 1], "tieng-viet-1": [9, 9, 12, 1], "tieng-anh-2": [4, 6, 7, 2], "lich-su-1": "dang" };
-    var phieu = LICH.buoi.filter(function (b) { return b.tuan === 1; }).map(function (b) {
-      var k = b.ma.replace("tang3-tuan-1-", ""), q = KQ[k], dang = q === "dang"; if (dang) q = null;
-      return { ma: b.ma, ten: b.mon + " · Phiếu " + b.so, tieuDe: "Tầng 3: " + T[k], soLan: q ? q[3] : 0, lanDau: q ? q[0] : null, totNhat: q ? q[1] : null, toiDa: q ? q[2] : null, dangLam: dang };
-    });
-    // Bạn mẫu: tối thứ Năm 17/12, đang trong buổi Tiếng Việt (18:00–19:30). Ba phiếu cuối tuần còn khoá.
-    return { hoTen: "An", nay: msCua("2026-12-17T19:05:00+07:00"), xemTruoc: false,
-      tuan: [{ tuan: 1, mo: msCua("2026-12-14T00:00:00+07:00"), daMo: true, phieu: phieu }, { tuan: 2, mo: msCua("2026-12-21T00:00:00+07:00"), daMo: false, phieu: [] }],
-      deThi: [] };
+    // Tuần 6 (khớp bảng "Bài Tầng 3 tuần 6" của hồ sơ mẫu): [lần đầu, tốt nhất, số câu, số lần]; phiếu không có ở đây là chưa làm.
+    var KQ6 = { "tieng-anh-1": [6, 6, 7, 1], "tieng-viet-1": [5, 5, 7, 1], "dia-ly-1": [4, 4, 5, 1], "khoa-hoc-1": [5, 5, 6, 1], "toan-2": [5, 5, 7, 1] };
+    // Tuần 5: hai câu vướng mà hồ sơ mẫu nhắc tới (Toán phiếu 2 ngày 17/01, Tiếng Anh phiếu 1 ngày 11/01) đều 5 trên 7.
+    var KQ5 = { "toan-2": [5, 5, 7, 1], "tieng-anh-1": [5, 6, 7, 2] };
+    function kq(b) {
+      var k = b.ma.replace(/^tang3-tuan-\d+-/, "");
+      if (b.tuan === 6) return KQ6[k] || null;
+      if (b.tuan === 5 && KQ5[k]) return KQ5[k];
+      var dau = 5 + ((b.tuan + b.so + b.mon.length) % 2), lai = (b.tuan + b.so) % 3 === 0;
+      return [dau, lai ? 7 : dau, 7, lai ? 2 : 1];
+    }
+    var tuan = [];
+    for (var t = 1; t <= 7; t++) {
+      var thu2 = (LICH.tuan.filter(function (w) { return w.tuan === t; })[0] || {}).thuHai;
+      var phieu = t > 6 ? [] : LICH.buoi.filter(function (b) { return b.tuan === t; }).map(function (b) {
+        var q = kq(b), k = b.ma.replace("tang3-tuan-" + t + "-", "");
+        return { ma: b.ma, ten: b.mon + " · Phiếu " + b.so, tieuDe: t === 1 && T1[k] ? "Tầng 3: " + T1[k] : t === 1 && TEN_MON[b.ma] ? TEN_MON[b.ma] : b.mon + " · Phiếu " + b.so,
+          soLan: q ? q[3] : 0, lanDau: q ? q[0] : null, totNhat: q ? q[1] : null, toiDa: q ? q[2] : null, dangLam: false };
+      });
+      tuan.push({ tuan: t, mo: msCua((thu2 || "2027-01-25") + "T00:00:00+07:00"), daMo: t <= 6, phieu: phieu });
+    }
+    return { hoTen: "An", nay: msCua("2027-01-24T16:45:00+07:00"), xemTruoc: false, tuan: tuan, deThi: [] };
+  }
+  // Bản mẫu: bạn An ở tuần 6, còn khách làm thử phiếu tuần 1 (tuần mở tự do, điều phối 11/12). Phiếu tuần khác → phiếu cùng môn tuần 1.
+  function phieuThu(ma) {
+    var m = String(ma).replace(/^tang3-tuan-\d+-/, "tang3-tuan-1-");
+    return BUOI[m] ? m : "tang3-tuan-1-toan-1";
   }
   var THEO_TO = {}, DA_GAN_TO = false;
   function ganTo(ds) {
@@ -782,10 +803,11 @@
       var p = theo[n.getAttribute("data-to")]; if (!p) return;
       var b = BUOI[p.ma] || {};
       to.innerHTML = (MON[p.ma] ? '<img class="anh-to" src="hinh/mon/' + encodeURIComponent(p.ma) + '.webp" alt="' + maHoa(MO_TA[p.ma] || "") + '">' : "") +
-        '<div class="than"><span class="nhan">' + maHoa(p.ten) + " · Tuần 1</span><h2 class=\"serif\" id=\"to-tieu\">" + maHoa(tieu(p)) + "</h2>" +
+        '<div class="than"><span class="nhan">' + maHoa(p.ten) + " · Tuần " + maHoa(p.tuan || 1) + "</span><h2 class=\"serif\" id=\"to-tieu\">" + maHoa(tieu(p)) + "</h2>" +
         "<p>Buổi học " + maHoa(ngay(p.mo)) + ", " + maHoa(gio(p.mo)) + (b.dong ? "–" + maHoa(gio(msCua(b.dong))) : "") + ". Phiếu in trên giấy, học trên lớp; phần ở nhà bạn làm trên giấy. Cuối buổi, cả lớp làm Tầng 3 của phiếu này trên web: một bài thi nhỏ, một câu một màn, có bấm giờ nhẹ.</p>" +
-        "<p><b>Tuần 1 mở tự do:</b> bạn làm thử ngay, không cần tài khoản. Nộp xong bạn xem kết quả và Soi lại từng câu; bài làm thử không ghi vào hồ sơ của ai.</p>" +
-        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(p.ma)) + '">Làm thử Tầng 3 →</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng nhập</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
+        (p.tuan && p.tuan !== 1 ? "<p>Đây là Tầng 3 tuần " + maHoa(p.tuan) + " của bạn An" + (p.soLan ? ": lần đầu " + diem(p.lanDau) + " trên " + diem(p.toiDa) + " câu (minh hoạ)" : ", bạn ấy chưa làm") + ".</p>" : "") +
+        "<p><b>Tuần 1 mở tự do:</b> bạn làm thử " + (p.tuan && p.tuan !== 1 ? "Tầng 3 " + maHoa(BUOI[phieuThu(p.ma)] ? BUOI[phieuThu(p.ma)].mon + " phiếu " + BUOI[phieuThu(p.ma)].so : "") + " của tuần 1" : "ngay") + ", không cần tài khoản. Nộp xong bạn xem kết quả và Soi lại từng câu; bài làm thử không ghi vào hồ sơ của ai.</p>" +
+        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(phieuThu(p.ma))) + '">' + (p.tuan && p.tuan !== 1 ? "Làm thử Tầng 3 tuần 1 →" : "Làm thử Tầng 3 →") + '</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng nhập</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
       $("dong-to").addEventListener("click", function () { to.close(); });
       if (to.showModal) to.showModal(); else to.setAttribute("open", "");
     });

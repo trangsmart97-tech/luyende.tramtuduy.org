@@ -326,13 +326,13 @@ else try {
   if (/^[a-z0-9]{24,64}$/.test(MA)) localStorage.setItem(KHOA_MA, MA);
   else MA = localStorage.getItem(KHOA_MA) || '';
 } catch (e) { /* máy chặn lưu: dùng mã trên đường dẫn */ }
-// Khách học thử (Cửa trải nghiệm, QĐ-081, 12/12): đây là chặng 5/6; quay về bản đồ sáu chặng, đánh dấu đã ghé chặng 5.
+// Khách học thử (Phòng trải nghiệm, QĐ-081, 12/12): đây là chặng 5/6; quay về bản đồ sáu chặng, đánh dấu đã ghé chặng 5.
 if (KHACH) try { var thuDa = ((document.cookie.match(/(?:^|;\s*)ttd-thu-da=([0-9.]*)/) || [])[1] || '').split('.').filter(function(x){ return /^[1-6]$/.test(x); });
   if (thuDa.indexOf('5') < 0) thuDa.push('5');
   document.cookie = 'ttd-thu-da=' + thuDa.sort().join('.') + '; path=/; max-age=2592000; SameSite=Lax' + (/(^|\.)tramtuduy\.org$/.test(location.hostname) ? '; Secure; domain=.tramtuduy.org' : '');
 } catch (e) { /* trình duyệt chặn cookie */ }
 var DS = KHACH ? 'https://tramtuduy.org/trai-nghiem/' : 'index.html' + (MA ? '?ma=' + encodeURIComponent(MA) : '');
-var NHAN_DS = KHACH ? 'Về bản đồ học thử' : 'Về danh sách bài';
+var NHAN_DS = KHACH ? 'Về Phòng trải nghiệm' : 'Về danh sách bài';
 var CHU = 'ABCDEFGH';
 var LY_DO = ['Chưa hiểu','Đọc sót','Tính nhầm','Bị bẫy','Hết giờ'];
 var CHAC = [['chac','Chắc'],['hoi','Hơi chắc'],['doan','Đoán']];

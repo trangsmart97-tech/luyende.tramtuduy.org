@@ -279,6 +279,13 @@
     .ray-gd { max-width:76px; }
     .nhan, .tt span.ct, .chu-giai, .mon span.t, .khoa-o, .mon .dau, .mon .cho-chu, .ngay-o small { font-size:14px; }
   }
+  /* Sửa lỗi 11/12: điện thoại màn thấp (iPhone SE 375×667) vẫn thấy trọn nút làm bài ở màn đầu. */
+  @media (max-width:700px) and (max-height:740px) {
+    main { padding-top:10px; }
+    .chao h1 { font-size:24px; margin:2px 0 4px; } .chao .loi-kien { font-size:15px; line-height:1.4; }
+    .tien-tuan { margin-top:10px; padding:10px 12px; } .dac-biet { margin-top:12px; }
+    .dac-biet h2 { font-size:19px; } .dac-biet p { font-size:14px; margin-bottom:8px; line-height:1.4; }
+  }
 </style>
 </head>
 <body>

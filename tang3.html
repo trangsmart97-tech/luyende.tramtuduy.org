@@ -346,7 +346,7 @@ function goi(ham, than){
     headers: { 'Content-Type': 'application/json', apikey: CAU_HINH.khoaCongKhai }
   }).catch(function(){ matMang(true); var l = new Error('Chưa kết nối được. Bạn kiểm tra wifi rồi thử lại.'); l.mang = true; throw l; })
   .then(function(r){ matMang(false); return r.json().catch(function(){ return null; }).then(function(d){
-    if (!r.ok) throw new Error(d && d.message ? d.message : 'Chưa kết nối được. Bạn kiểm tra wifi rồi thử lại.');
+    if (!r.ok) { var l = new Error(d && d.message ? d.message : 'Chưa kết nối được. Bạn kiểm tra wifi rồi thử lại.'); l.trangThai = r.status; throw l; }
     return d; }); });
 }
 
@@ -597,7 +597,15 @@ function veCau(){
 function ganChung(){
   app.querySelectorAll('[data-di]').forEach(function(b){ b.onclick = function(){ ra(); st.cau = +b.dataset.di; st.man = 'phong'; ve(); }; });
   var g = document.getElementById('gio'); if (g) g.onclick = function(){ st.anGio = !st.anGio; veGio(); };
-  var tn = document.getElementById('tat-nhac'); if (tn) tn.onclick = function(){ st.dangNhac = false; ve(); };
+  var tn = document.getElementById('tat-nhac'); if (tn) tn.onclick = function(){ st.dangNhac = false; veNhac(); };
+}
+// Sửa lỗi 12/12 (review #13): lời nhắc "Còn 5 phút" chỉ thêm hoặc gỡ một dải trên đầu trang, không vẽ lại câu đang làm
+// (vẽ lại thì mất con trỏ, bàn phím iPad đóng).
+function veNhac(){
+  var h = app.querySelector('header.phong-dau'); if (!h) return;
+  var cu = h.querySelector('.nhac');
+  if (st.dangNhac && !cu) { var tmp = document.createElement('div'); tmp.innerHTML = veDauPhong(''); var moi = tmp.querySelector('.nhac'); if (moi) { h.appendChild(moi); ganChung(); } }
+  else if (!st.dangNhac && cu) cu.remove();
 }
 function veGio(){ var g = document.getElementById('gio'); if (!g) return; var tmp = document.createElement('div'); tmp.innerHTML = veDauPhong(''); g.replaceWith(tmp.querySelector('#gio')); ganChung(); }
 function ganPhong(){
@@ -700,11 +708,20 @@ function nop(tuDong){
       dangNop = false; xoaMay(); ban = {};
       nhanKetQua(k);
     }).catch(function(l){
+      // Sửa lỗi 12/12 (review #5): máy chủ bận (429, 5xx) cũng tự thử lại như mất mạng; lỗi nào cũng có nút "Thử nộp lại", không đứng im ở "Đang nộp bài…".
+      var tamThoi = l.mang || l.trangThai === 429 || l.trangThai >= 500;
       var o = document.getElementById('tin-nop');
-      if (o) o.textContent = l.mang ? 'Chưa nộp được vì mất mạng. Bài vẫn giữ trên máy này; trang tự thử lại sau vài giây.' : l.message;
-      if (l.mang) setTimeout(thu, 5000); else dangNop = false;
+      if (o) o.textContent = tamThoi ? 'Chưa nộp được vì mạng hoặc máy chủ đang bận. Bài vẫn giữ trên máy này; trang tự thử lại sau vài giây.' : l.message;
+      var hop = document.querySelector('#man-dang-nop .hop-cho');
+      if (hop && !document.getElementById('thu-nop-lai')) {
+        var b = document.createElement('button'); b.className = 'nut chinh'; b.id = 'thu-nop-lai'; b.type = 'button'; b.textContent = 'Thử nộp lại';
+        b.onclick = function(){ clearTimeout(henThu); if (o) o.textContent = 'Bạn chờ một chút nhé.'; b.remove(); thu(); };
+        hop.appendChild(b);
+      }
+      if (tamThoi) henThu = setTimeout(function(){ var b = document.getElementById('thu-nop-lai'); if (b) b.remove(); thu(); }, 5000);
     });
   };
+  var henThu = 0;
   thu();
 }
 // Kết quả từ ld_t3_nop / ld_t3_ket_qua: chưa mở thì chờ cả lớp, mở rồi thì Soi lại.
@@ -889,11 +906,13 @@ var phutTruoc = null;
 function nhip(){
   var ms = conMs();
   if (ms <= 0) { clearInterval(hen); nop(true); return; }
-  if (!st.daNhac && ms <= 5*60000) { st.daNhac = true; st.anGio = false; st.dangNhac = true; ve(); clearTimeout(nhacHen); nhacHen = setTimeout(function(){ st.dangNhac = false; if (st.man === 'phong' || st.man === 'ra-soat') ve(); }, 10000); return; }
+  if (!st.daNhac && ms <= 5*60000) { st.daNhac = true; st.anGio = false; st.dangNhac = true; veGio(); veNhac(); clearTimeout(nhacHen); nhacHen = setTimeout(function(){ st.dangNhac = false; if (st.man === 'phong' || st.man === 'ra-soat') veNhac(); }, 10000); return; }
   var p = phutCon(); if (p !== phutTruoc) { phutTruoc = p; veGio(); }
 }
 document.addEventListener('keydown', function(e){
-  if (!st || st.man !== 'phong' || e.target.tagName === 'INPUT') return;
+  // Sửa lỗi 12/12 (review #12): đang gõ trong ô viết (input, textarea, ô soạn) thì ← → là di con trỏ, không đổi câu.
+  var t = e.target, gox = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+  if (!st || st.man !== 'phong' || gox || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key === 'ArrowRight') document.getElementById('sau').click();
   if (e.key === 'ArrowLeft' && st.cau > 0) document.getElementById('truoc').click();
 });

@@ -941,7 +941,7 @@ function khoiDongKhach(){
 function khoiDong(){
   if (!/^[a-z0-9-]+$/.test(MA_DE)) return veBao('Đường dẫn chưa đúng', 'Đường dẫn thiếu mã bài. Bạn mở bài từ danh sách bài nhé.', false);
   if (KHACH) return khoiDongKhach();
-  if (!/^[a-z0-9]{24,64}$/.test(MA)) return veBao('Máy này chưa nhớ mã của bạn', 'Bạn mở đường dẫn riêng cô gửi một lần trên máy này, rồi quét lại mã trên phiếu.', false);
+  if (!/^[a-z0-9]{24,64}$/.test(MA)) return veBao('Trang chưa nhận ra bạn trên máy này', 'Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org trên máy này, rồi mở lại Tầng 3 nhé.', false);
   goi('ld_t3_vao', {}).then(function(v){
     V = v; lechGio = v.nay - Date.now();
     DE = null; datDe({ tieuDe: v.tieuDe, phan: [] }); N = v.soCau;

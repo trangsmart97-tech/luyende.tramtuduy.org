@@ -196,6 +196,8 @@
   a.mon:hover img.anh, .mon:focus-visible img.anh { opacity:1; }
   .mon:focus-visible { outline:none; } .mon:focus-visible .dia { outline:3px solid var(--sao); outline-offset:3px; }
   .mon b { display:block; margin-top:10px; font-size:15.5px; line-height:1.35; text-align:center; font-weight:600; }
+  /* Kỹ năng của buổi (cô Trang 12/12): Tiếng Anh, Tiếng Việt mỗi buổi rèn một kỹ năng riêng */
+  .mon .kn { display:block; margin-top:8px; font-size:14px; line-height:1.3; text-align:center; font-weight:600; color:var(--cat-sang, #E9C58F); }
   .mon span.t { display:block; font-size:13.5px; color:var(--nhat); text-align:center; line-height:1.4; }
   /* 4–5. Làm lại cho chắc, các phiếu đã làm */
   .cau-noi { display:flex; align-items:center; gap:14px; margin:34px 0 14px; }
@@ -420,6 +422,9 @@
   var TEN_MON = { "tang3-tuan-1-lich-su-1": "Từ trống đồng đến Bạch Đằng", "tang3-tuan-1-tieng-viet-1": "Không có việc gì khó", "tang3-tuan-1-tieng-viet-2": "Ngày hội đổi sách cũ",
     "tang3-tuan-2-dia-ly-1": "Hai nửa Trái Đất, hai mùa", "tang3-tuan-2-tieng-viet-1": "Bác bàng sân trường", "tang3-tuan-2-tieng-viet-2": "Dòng sông trên bức tranh",
     "tang3-tuan-3-lich-su-1": "Ba lần thắng quân Nguyên", "tang3-tuan-3-tieng-viet-1": "Chợ hoa ngày cuối năm", "tang3-tuan-3-tieng-viet-2": "Lý lẽ và dẫn chứng" };
+  // Kỹ năng từng buổi, đúng lời cô Trang (12/12): Tiếng Anh thứ Hai, thứ Tư; Tiếng Việt thứ Ba, thứ Năm.
+  var KY_NANG = { "Tiếng Anh|1": "Rèn ngữ pháp và dịch thuật", "Tiếng Anh|3": "Rèn từ vựng và đọc hiểu", "Tiếng Việt|2": "Rèn đọc hiểu", "Tiếng Việt|4": "Rèn viết" };
+  function kyNang(p) { return KY_NANG[(p.mon || monCua(p)) + "|" + new Date(p.mo).getDay()] || ""; }
   var MO_TA = { // lời mô tả ảnh cho trình đọc màn hình
     "tang3-tuan-1-toan-1": "Năm chồng kẹo vuông cao dần đều, mỗi chồng hơn chồng trước một viên", "tang3-tuan-1-toan-2": "Hai thanh sô-cô-la song song, thanh trên dài hơn một khúc màu đỏ",
     "tang3-tuan-1-tieng-anh-1": "Bảy chiếc bánh quy giống nhau xếp hàng và một tách trà đang bốc khói", "tang3-tuan-1-tieng-anh-2": "Lá thư mở, kính lúp soi sáng một dòng chữ",
@@ -438,7 +443,7 @@
   function logo(mon, lop) { var k = LOGO[mon]; return '<img class="' + (lop || "logo") + '" src="hinh/' + (k ? "mon-" + k + ".webp" : "bieu-tuong-192.png") + '" alt="" width="64" height="64">'; }
   function tieu(p) {
     var t = String(p.tieuDe || "").replace(/^.*Tầng 3:\s*/, "").replace(/^Tầng 3,.*?phiếu \d+:\s*/i, "");
-    return TEN_MON[p.ma] || (/^Thực chiến$/i.test(t) || !t ? "Bài thực chiến, giống đề thật" : t);
+    return TEN_MON[p.ma] || (/^Thực chiến$/i.test(t) || !t ? "Tầng 3 · " + (p.ten || "") : t);
   }
   // Ảnh món đúng cỡ: món nên làm ngay 640px, món trong lưới 320px, dòng nhỏ 112px.
   function anhMon(p, lop, lon) { if (!MON[p.ma]) return ""; var co = lon ? "" : lop === "anh" ? "320/" : "112/", w = lon ? 640 : lop === "anh" ? 320 : 112;
@@ -540,18 +545,18 @@
 
     // ---------- NỬA TRÁI: việc của bạn bây giờ ----------
     var loiKien;
-    if (!mo8.length) loiKien = "Tuần " + soTuan + " bắt đầu " + (phieuTuan[0] ? ngayGio(phieuTuan[0].mo) + " với " + phieuTuan[0].mon : "thứ Hai") + ". Kiên dọn sẵn cả thực đơn; phiếu nào tới giờ buổi học mới mở, bạn không phải làm trước.";
-    else if (xong8.length === phieuTuan.length) loiKien = "Bạn đã đi trọn " + phieuTuan.length + " chặng tuần " + soTuan + ". Muốn chắc hơn, bạn làm lại một phiếu bất kỳ.";
-    else if (!choBan.length) loiKien = "Bạn đã làm hết các phiếu đang mở. " + (keTiep ? "Phiếu kế tiếp mở " + ngayGio(keTiep.mo) + ", trong buổi " + keTiep.mon + "." : "");
-    else loiKien = "Tuần này bạn đã đi " + xong8.length + "/" + phieuTuan.length + " chặng. " + (choBan.length === 1 ? "Còn một phiếu đang mở chờ bạn." : "Còn " + choBan.length + " phiếu đang mở chờ bạn.") + " Làm phiếu nào trước cũng được.";
+    if (!mo8.length) loiKien = "Tuần " + soTuan + " bắt đầu " + (phieuTuan[0] ? ngayGio(phieuTuan[0].mo) + " với " + phieuTuan[0].mon : "thứ Hai") + ". Kiên dọn sẵn cả thực đơn; Tầng 3 của phiếu nào tới giờ buổi học mới mở, bạn không phải làm trước.";
+    else if (xong8.length === phieuTuan.length) loiKien = "Bạn đã đi trọn " + phieuTuan.length + " chặng tuần " + soTuan + ". Muốn chắc hơn, bạn làm lại Tầng 3 của một phiếu bất kỳ.";
+    else if (!choBan.length) loiKien = "Bạn đã làm hết Tầng 3 đang mở. " + (keTiep ? "Tầng 3 kế tiếp mở " + ngayGio(keTiep.mo) + ", trong buổi " + keTiep.mon + "." : "");
+    else loiKien = "Tuần này bạn đã đi " + xong8.length + "/" + phieuTuan.length + " chặng. " + (choBan.length === 1 ? "Còn một Tầng 3 đang mở chờ bạn." : "Còn " + choBan.length + " Tầng 3 đang mở chờ bạn.") + " Làm Tầng 3 nào trước cũng được.";
     L += '<div class="chao"><span class="nhan">Tuần ' + maHoa(soTuan) + (tuanKhung.giaiDoan ? " · " + maHoa(String(tuanKhung.giaiDoan).replace(/^\d+\.\s*/, "")) : "") +
       (tuanKhung.loai && tuanKhung.loai !== "Học mới" ? " · " + maHoa(tuanKhung.loai) : "") + '</span><h1 class="serif">Chào ' + maHoa(ten) + "!</h1>" +
       '<p class="loi-kien">' + maHoa(loiKien) + "</p></div>";
     L += '<div class="tien-tuan"><ol class="cham8" aria-label="Tám phiếu tuần ' + maHoa(soTuan) + '">' + phieuTuan.map(function (p) {
       var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
       return '<li class="' + tt + '" title="' + maHoa(p.ten + ": " + { xong: "đã làm", dang: "đang làm dở", mo: "đang mở", khoa: "mở " + ngayGio(p.mo) }[tt]) + '"></li>';
-    }).join("") + "</ol><p><b>" + xong8.length + "/" + phieuTuan.length + " phiếu</b> tuần này" + (choBan.length ? " · " + choBan.length + " phiếu đang mở" : "") +
-      (keTiep ? " · phiếu kế tiếp mở " + maHoa(ngayGio(keTiep.mo)) : "") + "</p></div>";
+    }).join("") + "</ol><p><b>" + xong8.length + "/" + phieuTuan.length + " Tầng 3</b> tuần này" + (choBan.length ? " · " + choBan.length + " Tầng 3 đang mở" : "") +
+      (keTiep ? " · Tầng 3 kế tiếp mở " + maHoa(ngayGio(keTiep.mo)) : "") + "</p></div>";
 
     if (g) {
       var trongGio = g.trongGio;
@@ -559,15 +564,15 @@
         '<div class="dia">' + (MON[g.ma] ? anhMon(g, "anh", true) : g.dangLam ? '<img class="kien" src="hinh/kien-lam-tiep-340.webp" alt="Kiên quay lại bàn học, vở đang mở đúng chỗ đã dừng" width="340" height="370">' : '<img class="kien" src="hinh/kien-buoc-vao-340.webp" alt="Kiên bước qua cánh cửa sáng, rủ bạn vào làm bài" width="340" height="370">') +
         logo(g.mon) + '<span class="so serif">' + soPhieu(g) + "</span></div></div><div>" +
         '<h2 class="serif" id="mon-ngay">' + maHoa(tieu(g)) + "</h2><p>" + maHoa(g.ten) + (laTuanNay(g) ? " · buổi " + maHoa(ngay(g.mo)) : " · Tuần " + maHoa(g.tuan)) +
-        (g.dangLam ? ". Bài đã lưu đúng chỗ bạn dừng." : trongGio ? ". Làm ngay trong giờ học, khoảng 20–25 phút." : "") +
+        (g.dangLam ? ". Bài đã lưu đúng chỗ bạn dừng." : trongGio ? ". Làm Tầng 3 ngay trong giờ học." : "") +
         (!mau && !g.soLan && hanCua(g) ? " Mở tới " + maHoa(hanCua(g)) + "." : "") + "</p>" +
-        (mau ? '<a class="nut chinh lon" href="' + maHoa(lienKetKhach(g.ma)) + '">Làm thử ngay →</a>'
-          : '<a class="nut chinh lon" href="' + maHoa(lienKet(g.ma)) + '">' + (g.dangLam ? "Vào làm tiếp ngay" : g.soLan ? "Vào làm lại" : "Vào làm ngay") + " →</a>") + "</div></section>";
+        (mau ? '<a class="nut chinh lon" href="' + maHoa(lienKetKhach(g.ma)) + '">Làm thử Tầng 3 →</a>'
+          : '<a class="nut chinh lon" href="' + maHoa(lienKet(g.ma)) + '">' + (g.dangLam ? "Làm tiếp Tầng 3" : g.soLan ? "Làm lại Tầng 3" : "Làm Tầng 3 ngay") + " →</a>") + "</div></section>";
     } else if (keTiep) {
-      L += '<section class="dac-biet cho-mo" aria-labelledby="mon-ngay"><span class="nhan">Phiếu kế tiếp</span><div><div class="dia">' +
+      L += '<section class="dac-biet cho-mo" aria-labelledby="mon-ngay"><span class="nhan">Tầng 3 kế tiếp</span><div><div class="dia">' +
         (MON[keTiep.ma] ? anhMon(keTiep, "anh", true) : '<img class="kien" src="hinh/kien-chi-duong-340.webp" alt="Kiên chỉ đường tới những ngôi sao chưa sáng" width="340" height="185">') +
         logo(keTiep.mon) + "</div></div><div>" + '<h2 class="serif" id="mon-ngay">' + maHoa(MON[keTiep.ma] || TEN_MON[keTiep.ma] ? tieu(keTiep) : keTiep.ten) + "</h2>" +
-        "<p>" + maHoa(keTiep.ten) + ". Phiếu mở đầu buổi học, bạn làm cùng cả lớp.</p>" +
+        "<p>" + maHoa(keTiep.ten) + ". Tầng 3 mở đầu buổi học, bạn làm cùng cả lớp.</p>" +
         '<span class="gio-hoc">' + KHOA_SVG.replace("<svg", '<svg width="16" height="16"') + " Mở " + maHoa(ngayGio(keTiep.mo)) + "</span>" +
         (xong8.length || tat.some(function (p) { return p.soLan > 0; }) ? '<p style="margin-top:12px"><a href="#da-lam">Trong lúc chờ, xem lại phiếu đã làm →</a></p>' : "") + "</div></section>";
     }
@@ -599,14 +604,14 @@
     else R += '<section id="tuan-nay"><div class="muc-dau"><div><h2 class="serif muc">' + (laXemNay ? "Tuần này" : "Bảy ngày tuần " + xem) + '</h2><p>Mỗi phiếu mở đúng giờ buổi học của nó. Phiếu sáng viền vàng là đang mở; phiếu mờ có ổ khoá là chưa tới giờ.</p></div></div><div id="lt-tuan"></div></section>';
 
     // 3. Thực đơn tuần: 8 món theo thứ tự buổi học
-    if (xem <= 18) R += '<section id="thuc-don"><div class="muc-dau"><div><h2 class="serif muc">Thực đơn tuần ' + maHoa(xem) + "</h2><p>Mỗi phiếu là một bài thi nhỏ cuối buổi học (Tầng 3): đo điều bạn vừa học, rồi Soi lại cùng cả lớp. Lần đầu ghi vào hồ sơ; sau đó làm lại bao nhiêu lần cũng được.</p></div></div>" +
+    if (xem <= 18) R += '<section id="thuc-don"><div class="muc-dau"><div><h2 class="serif muc">Thực đơn tuần ' + maHoa(xem) + "</h2><p>Phiếu của từng buổi in trên giấy: bạn học trên lớp, phần ở nhà làm trên giấy. Trên web, mỗi phiếu có Tầng 3: bài thi nhỏ cuối buổi học, đo điều bạn vừa học, rồi Soi lại cùng cả lớp. Lần đầu ghi vào hồ sơ; sau đó làm lại bao nhiêu lần cũng được.</p></div></div>" +
       '<div class="luoi" id="luoi"><span class="den" aria-hidden="true"></span>' + phieuXem.map(function (p) {
         var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
         var dau = tt === "xong" ? '<span class="dau" title="Đã làm">✓</span>' : tt === "dang" ? '<span class="dau dang" title="Đang làm dở">…</span>' : tt === "mo" ? '<span class="dau mo">Đang mở</span>' : "";
         var duoi = tt === "xong" ? (canLai(p) ? "Nên làm lại cho chắc" : "Lần đầu " + diem(p.lanDau) + "/" + diem(p.toiDa) + " · làm lại") : tt === "dang" ? "Đang làm dở · làm tiếp" : tt === "mo" && !mau && hanCua(p) ? p.mon + " · mở tới " + hanCua(p) : p.mon + " · " + ngay(p.mo);
         var trong = '<span class="dia">' + (MON[p.ma] ? anhMon(p, "anh") + logo(p.mon) : logo(p.mon, "cho") + (tt === "khoa" ? "" : '<span class="cho-chu">Món đang chuẩn bị</span>')) + dau +
           (tt === "khoa" ? '<span class="khoa-o">' + KHOA_SVG + "Mở " + maHoa(THU_NGAN[new Date(p.mo).getDay()] + " " + hai(new Date(p.mo).getDate()) + "/" + hai(new Date(p.mo).getMonth() + 1) + " · " + gio(p.mo)) + "</span>" : '<span class="so serif">' + soPhieu(p) + "</span>") +
-          "</span><b>" + maHoa(p.chuaDang && !TEN_MON[p.ma] ? p.ten : tieu(p)) + '</b><span class="t">' + maHoa(tt === "xong" || tt === "dang" ? p.mon + " · " + duoi : duoi) + "</span>";
+          "</span>" + (kyNang(p) ? '<span class="kn">' + maHoa(kyNang(p)) + "</span>" : "") + "<b>" + maHoa(p.chuaDang && !TEN_MON[p.ma] ? p.ten : tieu(p)) + '</b><span class="t">Tầng 3 · ' + maHoa(tt === "xong" || tt === "dang" ? p.mon + " · " + duoi : duoi) + "</span>";
         var lop = "mon " + tt + (p === g ? " chon" : ""), id = ' id="mon-' + maHoa(p.ma) + '"';
         if (mau) return '<button type="button" class="' + lop + '"' + id + ' data-to="' + maHoa(p.ma) + '">' + trong + "</button>";
         if (tt === "khoa" || p.chuaDang) return '<span class="' + lop + '"' + id + ' aria-label="' + maHoa(p.ten + ", mở " + ngayGio(p.mo)) + '">' + trong + "</span>";
@@ -778,9 +783,9 @@
       var b = BUOI[p.ma] || {};
       to.innerHTML = (MON[p.ma] ? '<img class="anh-to" src="hinh/mon/' + encodeURIComponent(p.ma) + '.webp" alt="' + maHoa(MO_TA[p.ma] || "") + '">' : "") +
         '<div class="than"><span class="nhan">' + maHoa(p.ten) + " · Tuần 1</span><h2 class=\"serif\" id=\"to-tieu\">" + maHoa(tieu(p)) + "</h2>" +
-        "<p>Buổi học " + maHoa(ngay(p.mo)) + ", " + maHoa(gio(p.mo)) + (b.dong ? "–" + maHoa(gio(msCua(b.dong))) : "") + ". Cuối buổi, cả lớp làm Tầng 3 của phiếu này trên iPad: một bài thi nhỏ khoảng 20–25 phút, một câu một màn, có bấm giờ nhẹ.</p>" +
+        "<p>Buổi học " + maHoa(ngay(p.mo)) + ", " + maHoa(gio(p.mo)) + (b.dong ? "–" + maHoa(gio(msCua(b.dong))) : "") + ". Phiếu in trên giấy, học trên lớp; phần ở nhà bạn làm trên giấy. Cuối buổi, cả lớp làm Tầng 3 của phiếu này trên web: một bài thi nhỏ, một câu một màn, có bấm giờ nhẹ.</p>" +
         "<p><b>Tuần 1 mở tự do:</b> bạn làm thử ngay, không cần tài khoản. Nộp xong bạn xem kết quả và Soi lại từng câu; bài làm thử không ghi vào hồ sơ của ai.</p>" +
-        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(p.ma)) + '">Làm thử ngay →</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng nhập</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
+        '<div class="nhom-nut"><a class="nut chinh" href="' + maHoa(lienKetKhach(p.ma)) + '">Làm thử Tầng 3 →</a><a class="nut" href="' + maHoa($("nut-dang-ky").href) + '">Đăng nhập</a><button type="button" class="nut" id="dong-to">Đóng</button></div></div>';
       $("dong-to").addEventListener("click", function () { to.close(); });
       if (to.showModal) to.showModal(); else to.setAttribute("open", "");
     });

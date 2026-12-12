@@ -235,7 +235,7 @@
           </ul></div>
           <div><h3>Gặp sự cố</h3><ul>
             <li>Mất mạng, tắt máy: bài đã lưu. Bạn mở lại đúng đường dẫn này, bấm “Làm tiếp bài của bạn”. Giờ vẫn chạy, nên mở lại ngay.</li>
-            <li>Máy hỏng: đổi sang máy khác, mở đường dẫn riêng của bạn, làm tiếp.</li>
+            <li>Máy hỏng: đổi sang máy khác, đăng nhập bằng tài khoản của bạn, làm tiếp.</li>
             <li class="chi-meet">Trang báo lỗi hoặc không vào được: báo cô ngay trên Google Meet, đọc to dòng chữ trang báo.</li>
             <li class="chi-tu-lam" hidden>Trang báo lỗi hoặc không vào được: chụp màn hình, nhờ ba mẹ gửi cô qua Zalo.</li>
           </ul></div>
@@ -251,7 +251,7 @@
         <li>Bạn không mở cửa sổ khác, không mở trang khác. Mỗi lần bạn rời trang thi, trang ghi lại và báo cho cô.</li>
         <li class="chi-meet">Bạn bật máy quay trên Google Meet trong suốt giờ thi.</li>
         <li>Hết giờ của mỗi phần, trang tự chuyển sang phần sau. Bạn không quay lại phần trước được.</li>
-        <li>Bài của bạn được lưu liên tục. Nếu máy gặp sự cố, bạn mở lại đúng đường dẫn riêng này để làm tiếp.</li>
+        <li>Bài của bạn được lưu liên tục. Nếu máy gặp sự cố, bạn đăng nhập bằng tài khoản của bạn rồi vào lại để làm tiếp.</li>
       </ul>
       <div class="hang" id="hang-vao"><button class="nut" type="submit" id="nut-vao">Bắt đầu làm bài</button></div>
       <div class="loi" id="loi-vao" hidden></div>
@@ -438,10 +438,10 @@
   $("nut-vao").disabled = true;
   if (!/^[a-z0-9-]+$/.test(maDe)) {
     $("mo-ta").textContent = "";
-    baoLoiVao("Đường dẫn chưa đúng. Bạn mở đúng đường dẫn riêng cô gửi cho gia đình nhé."); $("nut-vao").disabled = true;
+    baoLoiVao("Đường dẫn chưa đúng. Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org rồi vào lại nhé."); $("nut-vao").disabled = true;
   } else if (!/^[a-z0-9]{24,64}$/.test(maRieng)) {
     $("mo-ta").textContent = "";
-    baoLoiVao("Máy này chưa nhớ mã của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình một lần trên máy này, rồi quét lại mã QR trên phiếu nhé."); $("nut-vao").disabled = true;
+    baoLoiVao("Trang chưa nhận ra bạn trên máy này. Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org, rồi quét lại mã QR trên phiếu nhé."); $("nut-vao").disabled = true;
   } else {
     goi("vao").then(function (d) {
       $("ten-de").textContent = d.tieuDe; document.title = d.tieuDe + " – Trạm Tư Duy";

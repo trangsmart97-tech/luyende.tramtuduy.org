@@ -357,6 +357,10 @@ function goi(ham, than){
 // ---------- Trạng thái ----------
 var V = null;            // ld_t3_vao
 var DE = null, CAU = [], N = 0, TONG_PHUT = 0, TEN_BAI = '', MON = '';
+// Tên bài cho các phiếu mà tiêu đề cũ ghi "Thực chiến": lấy từ bài đọc chính của phiếu (giống TEN_MON ở index.html).
+var TEN_MON = { 'tang3-tuan-1-lich-su-1': 'Từ trống đồng đến Bạch Đằng', 'tang3-tuan-1-tieng-viet-1': 'Không có việc gì khó', 'tang3-tuan-1-tieng-viet-2': 'Ngày hội đổi sách cũ',
+  'tang3-tuan-2-dia-ly-1': 'Hai nửa Trái Đất, hai mùa', 'tang3-tuan-2-tieng-viet-1': 'Bác bàng sân trường', 'tang3-tuan-2-tieng-viet-2': 'Dòng sông trên bức tranh',
+  'tang3-tuan-3-lich-su-1': 'Ba lần thắng quân Nguyên', 'tang3-tuan-3-tieng-viet-1': 'Chợ hoa ngày cuối năm', 'tang3-tuan-3-tieng-viet-2': 'Lý lẽ và dẫn chứng' };
 var KQ = null;           // ld_t3_ket_qua (Soi lại)
 var lechGio = 0;         // giờ máy chủ trừ giờ máy này
 var st = null;
@@ -375,6 +379,7 @@ function datDe(de){
   N = CAU.length;
   var tieu = String(DE.tieuDe || V.tieuDe || '').split(':');
   TEN_BAI = (tieu[1] || tieu[0]).trim();
+  if (/^Thực chiến$/i.test(TEN_BAI) && TEN_MON[MA_DE]) TEN_BAI = TEN_MON[MA_DE]; // lịch mới 12/12: không còn chữ "Thực chiến"
   MON = tieu[0].split(/[,·]/).map(function(x){ return x.trim(); }).filter(function(x){ return x && !/^Tầng 3$/i.test(x); }).join(',').split(',').map(function(x){ x = x.trim(); return x.charAt(0).toUpperCase() + x.slice(1); }).join(' · ');
 }
 function tlTrong(){ return { chon:null, dien:'', chac:null, gach:[], dau:false, giay:0 }; }

@@ -418,7 +418,7 @@
     "tang3-tuan-2-tieng-viet-1": 1, "tang3-tuan-2-tieng-viet-2": 1, "tang3-tuan-2-khoa-hoc-1": 1, "tang3-tuan-2-dia-ly-1": 1,
     "tang3-tuan-3-toan-1": 1, "tang3-tuan-3-toan-2": 1, "tang3-tuan-3-tieng-anh-1": 1, "tang3-tuan-3-tieng-anh-2": 1,
     "tang3-tuan-3-tieng-viet-1": 1, "tang3-tuan-3-tieng-viet-2": 1, "tang3-tuan-3-khoa-hoc-1": 1, "tang3-tuan-3-lich-su-1": 1 };
-  // Tên món cho phiếu "Thực chiến" (tên phiếu không nói nội dung): lấy từ bài đọc chính của phiếu.
+  // Tên món cho phiếu có tiêu đề cũ "Thực chiến" (tên phiếu không nói nội dung): lấy từ bài đọc chính của phiếu.
   var TEN_MON = { "tang3-tuan-1-lich-su-1": "Từ trống đồng đến Bạch Đằng", "tang3-tuan-1-tieng-viet-1": "Không có việc gì khó", "tang3-tuan-1-tieng-viet-2": "Ngày hội đổi sách cũ",
     "tang3-tuan-2-dia-ly-1": "Hai nửa Trái Đất, hai mùa", "tang3-tuan-2-tieng-viet-1": "Bác bàng sân trường", "tang3-tuan-2-tieng-viet-2": "Dòng sông trên bức tranh",
     "tang3-tuan-3-lich-su-1": "Ba lần thắng quân Nguyên", "tang3-tuan-3-tieng-viet-1": "Chợ hoa ngày cuối năm", "tang3-tuan-3-tieng-viet-2": "Lý lẽ và dẫn chứng" };
@@ -762,7 +762,7 @@
   // ===== Bản xem mẫu =====
   function duLieuMau() {
     var T = { "toan-1": "Dãy số có quy luật", "toan-2": "Vẽ sơ đồ đoạn thẳng để tìm hai số", "tieng-anh-1": "Việc làm hằng ngày và việc đang làm lúc này",
-      "tieng-anh-2": "Tìm đúng câu trong bài chứa câu trả lời", "tieng-viet-1": "Thực chiến", "tieng-viet-2": "Thực chiến", "khoa-hoc-1": "Chuỗi thức ăn và lưới thức ăn", "lich-su-1": "Thực chiến" };
+      "tieng-anh-2": "Tìm đúng câu trong bài chứa câu trả lời", "tieng-viet-1": TEN_MON["tang3-tuan-1-tieng-viet-1"], "tieng-viet-2": TEN_MON["tang3-tuan-1-tieng-viet-2"], "khoa-hoc-1": "Chuỗi thức ăn và lưới thức ăn", "lich-su-1": TEN_MON["tang3-tuan-1-lich-su-1"] };
     var KQ = { "tieng-anh-1": [7, 7, 9, 1], "tieng-viet-1": [9, 9, 12, 1], "tieng-anh-2": [4, 6, 7, 2], "lich-su-1": "dang" };
     var phieu = LICH.buoi.filter(function (b) { return b.tuan === 1; }).map(function (b) {
       var k = b.ma.replace("tang3-tuan-1-", ""), q = KQ[k], dang = q === "dang"; if (dang) q = null;

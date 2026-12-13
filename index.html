@@ -166,6 +166,10 @@
   .tt span.ct { display:block; font-size:13.5px; color:var(--nhat); line-height:1.4; margin-top:2px; }
   .ong-noi { display:flex; align-items:center; gap:10px; margin:10px 0 0; font-size:15px; color:var(--cat-sang); }
   .ong-noi img { width:36px; height:36px; flex:none; }
+  .kien-noi { display:flex; align-items:center; gap:12px; margin:0 0 16px; padding:10px 16px 10px 10px; border-radius:16px; background:var(--kinh); border:1px solid var(--vien); font-size:16px; line-height:1.45; color:var(--chu); max-width:820px; }
+  .kien-noi img { width:88px; height:48px; flex:none; object-fit:contain; }
+  .kien-noi b { color:var(--cat-sang); font-weight:600; }
+  @media (max-width:700px) { .kien-noi { font-size:15px; align-items:flex-start; } .kien-noi img { width:66px; height:36px; } }
   @media (prefers-reduced-motion:no-preference) { .tt { animation:len .5s ease-out both; } .tt:nth-child(2) { animation-delay:.12s; } .tt:nth-child(3) { animation-delay:.24s; }
     @keyframes len { from { opacity:0; transform:translateY(8px); } } }
   .chu-giai { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13.5px; color:var(--nhat); margin-top:10px; }
@@ -606,6 +610,8 @@
 
     // 3. Thực đơn tuần: 8 món theo thứ tự buổi học
     if (xem <= 18) R += '<section id="thuc-don"><div class="muc-dau"><div><h2 class="serif muc">Thực đơn tuần ' + maHoa(xem) + "</h2><p>Phiếu của từng buổi in trên giấy: bạn học trên lớp, phần ở nhà làm trên giấy. Trên web, mỗi phiếu có Tầng 3: bài thi nhỏ cuối buổi học, đo điều bạn vừa học, rồi Soi lại cùng cả lớp. Lần đầu ghi vào hồ sơ; sau đó làm lại bao nhiêu lần cũng được.</p></div></div>" +
+      // Phản hồi học sinh 13/12 16:30 (4/7 em muốn xem lại bước Thực đơn tuần): một dòng Kiên chỉ đường
+      '<p class="kien-noi"><img src="hinh/kien-chi-duong-340.webp" alt="" width="88" height="48" loading="lazy"><span><b>Kiên:</b> “Bạn bấm vào ô ghi <b>Đang mở</b> để làm Tầng 3 nhé! Ô có ổ khoá là chưa tới giờ học. Ô có dấu ✓ là bạn đã làm rồi, bấm vào để làm lại cho chắc hơn.”</span></p>' +
       '<div class="luoi" id="luoi"><span class="den" aria-hidden="true"></span>' + phieuXem.map(function (p) {
         var tt = p.soLan > 0 ? "xong" : p.dangLam ? "dang" : p.daMo ? "mo" : "khoa";
         var dau = tt === "xong" ? '<span class="dau" title="Đã làm">✓</span>' : tt === "dang" ? '<span class="dau dang" title="Đang làm dở">…</span>' : tt === "mo" ? '<span class="dau mo">Đang mở</span>' : "";

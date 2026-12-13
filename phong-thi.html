@@ -34,6 +34,10 @@
   h1 { font-size:clamp(34px,5vw,48px); line-height:1.08; margin:0 0 10px; }
   .dau p { margin:0; color:var(--nhat); max-width:56ch; }
   .dau img { width:220px; height:auto; }
+  .dau p.dau-nut { margin-top:16px; }
+  #lich-thi { scroll-margin-top:84px; }   /* thanh chung đứng yên ở đầu trang: tiêu đề lịch không bị che */
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   .bao { margin:18px 0 0; padding:12px 16px; border-radius:14px; background:var(--kinh); border:1px solid var(--vien); color:var(--nhat); font-size:15.5px; }
   .bao .nut { margin:8px 8px 0 0; min-height:44px; font-size:15px; }
   h2 { font-size:24px; margin:34px 0 12px; }
@@ -81,13 +85,15 @@
     <div>
       <h1 class="serif">Phòng thi</h1>
       <p>Đề ở đây có giờ mở và giờ đóng như thi thật. Đến giờ, bạn vào phòng, làm một mạch rồi nộp bài. Kết quả về hồ sơ của bạn.</p>
+      <!-- Phản hồi học sinh 13/12 16:30 (2/7 em cần giúp tìm lịch thi): nút Lịch thi cả khoá ngay đầu trang -->
+      <p class="dau-nut"><a class="nut" href="#lich-thi">Xem lịch thi cả khoá <span aria-hidden="true">↓</span></a></p>
     </div>
     <img src="hinh/kien-chi-duong-340.webp" alt="Kiên chỉ đường" width="340" height="185">
   </section>
   <div class="bao" id="bao" hidden></div>
 
   <section id="khoi-gan" hidden aria-labelledby="gan-h"><h2 class="serif" id="gan-h">Đề gần nhất</h2><div id="gan"></div></section>
-  <section aria-labelledby="lich-h"><h2 class="serif" id="lich-h">Lịch thi cả khoá</h2><ol class="lich" id="lich"></ol></section>
+  <section id="lich-thi" aria-labelledby="lich-h"><h2 class="serif" id="lich-h">Lịch thi cả khoá</h2><ol class="lich" id="lich"></ol></section>
   <section aria-labelledby="meo-h"><h2 class="serif" id="meo-h">Trước giờ thi</h2>
     <ul class="meo">
       <li><b>Sạc đầy máy</b>iPad hoặc máy tính còn trên một nửa pin, cắm sạc nếu được.</li>
@@ -159,7 +165,12 @@
     }).join("") +
       '<li class="toi"><div class="ngay-o" aria-hidden="true"><small>Từ</small><b>T5</b><small>2027</small></div><div class="giua"><b>Thi thử chặng 2<span class="the">8 tuần</span></b>' +
       "<span>Sau Mốc 5, mỗi tuần một đề bấm giờ đúng khung giờ thi thật, tới ngày thi 01/07/2027. Lịch từng đề Trạm báo sau.</span></div></li>";
+    // Đến từ nút "Lịch thi cả khoá" (#lich-thi): khối Đề gần nhất hiện sau khi máy chủ trả lời làm lịch tụt xuống, nên cuộn lại
+    // tới lịch, trừ khi bạn đã tự cuộn đi chỗ khác.
+    if (location.hash === "#lich-thi" && !tuCuon) { var l = document.getElementById("lich-thi"); if (l && l.scrollIntoView) l.scrollIntoView(); }
   }
+  var tuCuon = false;
+  ["wheel", "touchmove", "keydown"].forEach(function (t) { window.addEventListener(t, function () { tuCuon = true; }, { once: true, passive: true }); });
 
   if (khach) {
     $("bao").innerHTML = 'Bạn đang xem lịch thi mẫu của khoá. Học sinh của Trạm đăng nhập để vào phòng và xem kết quả.<br>' +

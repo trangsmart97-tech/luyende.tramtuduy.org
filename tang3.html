@@ -85,7 +85,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cat);outline-of
 .khung-cau{max-width:760px;margin:0 auto}
 .khung-cau.hai{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
 .khung-cau.hai .ben{position:sticky;top:110px}
-.doan{background:var(--kem);border:1px solid var(--vien);border-left:4px solid var(--cat);border-radius:4px 16px 16px 4px;padding:18px 22px;font-size:19px;line-height:1.6;margin-bottom:22px}
+.doan{background:var(--kem);border:1px solid var(--vien);border-left:4px solid var(--cat);border-radius:4px 16px 16px 4px;padding:18px 22px;font-size:19px;line-height:1.6;margin-bottom:22px;white-space:pre-line}
 .doan h3{font-size:19px;margin-bottom:6px}
 .hinh{display:block;width:100%;padding:0;border:1px solid var(--vien);border-radius:14px;background:#fff;overflow:hidden;position:relative;margin-bottom:22px}
 .hinh img{display:block;width:100%;height:auto}
@@ -379,7 +379,7 @@ function datDe(de){
     TONG_PHUT += Number(p.phut) || 0;
     var doan = null;
     var k = 0;
-    p.muc.forEach(function(m){ if (m.loai === 'doan') { doan = m; return; } k++; CAU.push({ m: m, phan: p, ip: ip, doan: doan, nhan: m.nhan ? String(m.nhan) : String(k) }); });
+    p.muc.forEach(function(m){ if (m.loai === 'doan') { doan = m; return; } k++; CAU.push({ m: m, phan: p, ip: ip, doan: m.khongDoan ? null : doan, nhan: m.nhan ? String(m.nhan) : String(k) }); });
   });
   N = CAU.length;
   var tieu = String(DE.tieuDe || V.tieuDe || '').split(':');

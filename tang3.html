@@ -389,12 +389,14 @@ function datDe(de){
   if (/^Thực chiến$/i.test(TEN_BAI) && TEN_MON[MA_DE]) TEN_BAI = TEN_MON[MA_DE]; // lịch mới 12/12: không còn chữ "Thực chiến"
   MON = tieu[0].split(/[,·]/).map(function(x){ return x.trim(); }).filter(function(x){ return x && !/^Tầng 3$/i.test(x); }).join(',').split(',').map(function(x){ x = x.trim(); return x.charAt(0).toUpperCase() + x.slice(1); }).join(' · ');
 }
-function tlTrong(){ return { chon:null, dien:'', chac:null, gach:[], dau:false, giay:0 }; }
+// G12 (QĐ-100): ghe = số lần mở câu; doi = số lần đổi đáp án sau khi đã chọn hoặc điền; quaDau = lần ghé đầu rời câu mà chưa trả lời.
+function tlTrong(){ return { chon:null, dien:'', chac:null, gach:[], dau:false, giay:0, ghe:0, doi:0, quaDau:false }; }
 function datTl(cau, traLoi){
   var tl = {};
   CAU.forEach(function(c){
     var x = (cau || {})[c.m.id], t = tlTrong();
-    if (x) { t.chon = typeof x.chon === 'number' ? x.chon : null; t.dien = x.dien || ''; t.chac = x.chac || null; t.gach = x.gach || []; t.dau = !!x.dau; t.giay = x.giay || 0; }
+    if (x) { t.chon = typeof x.chon === 'number' ? x.chon : null; t.dien = x.dien || ''; t.chac = x.chac || null; t.gach = x.gach || []; t.dau = !!x.dau; t.giay = x.giay || 0;
+      t.ghe = x.ghe || 0; t.doi = x.doi || 0; t.quaDau = !!(x.quaDau || x.lan_dau_qua); }
     else if (traLoi && traLoi[c.m.id] !== undefined) { if (laChu(c.m)) t.dien = String(traLoi[c.m.id]); else t.chon = Number(traLoi[c.m.id]); }
     tl[c.m.id] = t;
   });
@@ -475,6 +477,28 @@ function napHinh(goc){
 
 var tVao = 0, hen = null, nhacHen = null;
 function vao(){ tVao = Date.now(); }
+// G12: thao tác phòng thi. cauGhe = câu đang mở (đã đếm ghe); CU = đáp án đã chốt gần nhất của mỗi câu (để đếm doi).
+var cauGhe = null, CU = {}, tRaSoat = 0;
+function dapAnHienTai(id){ var t = st.tl[id], c = CAU.find(function(x){ return x.m.id === id; }); return laChu(c.m) ? chuan(t.dien) : t.chon; }
+// Chốt đáp án: có đáp án cũ khác đáp án mới (cả hai không trống) thì tính một lần đổi.
+function chotDapAn(id){
+  var moi = dapAnHienTai(id); if (moi === null || moi === '') return false;
+  var cu = CU[id], doi1 = cu !== undefined && cu !== moi;
+  if (doi1) st.tl[id].doi = (st.tl[id].doi || 0) + 1;
+  CU[id] = moi; return doi1;
+}
+function moCau(){ var id = CAU[st.cau].m.id; if (cauGhe === id) return; cauGhe = id; st.tl[id].ghe = (st.tl[id].ghe || 0) + 1; ghiMay(); }
+// Rời câu (sang câu khác, sang rà soát, nộp): chốt chữ đã điền; lần ghé đầu mà chưa trả lời thì ghi quaDau.
+function roiCau(nopBai){
+  var id = cauGhe; if (!id || !st.tl[id]) { cauGhe = null; return; }
+  cauGhe = null;
+  var t = st.tl[id], c = CAU.find(function(x){ return x.m.id === id; });
+  if (laChu(c.m)) chotDapAn(id);
+  if (!nopBai && t.ghe === 1 && !daLam(id)) t.quaDau = true;
+  doi(id);
+}
+function khoiThaoTac(){ cauGhe = null; tRaSoat = 0; CU = {}; CAU.forEach(function(c){ var a = dapAnHienTai(c.m.id); if (a !== null && a !== '') CU[c.m.id] = a; }); }
+function demRaSoat(){ if (tRaSoat) { st.raSoat = (st.raSoat || 0) + (Date.now() - tRaSoat) / 1000; tRaSoat = 0; } }
 function ra(){ if (st && st.man === 'phong' && tVao) { var id = CAU[st.cau].m.id; st.tl[id].giay += Math.round((Date.now() - tVao)/1000); tVao = 0; doi(id); } }
 
 // ---------- Màn báo (lỗi, chưa mở) ----------
@@ -519,7 +543,7 @@ function batDauKhach(){
   var may = docMay(), conHan = may && may.het > Date.now() && may.lan === st.lan && may.tl;
   st = { man:'phong', lan: st.lan, cau: 0, tl: conHan ? may.tl : datTl(null, null), het: conHan ? may.het : Date.now() + Number(V.phut) * 60000, daNhac:false, anGio:false, dangNhac:false };
   CAU.forEach(function(c){ if (!st.tl[c.m.id]) st.tl[c.m.id] = tlTrong(); });
-  ghiMay();
+  ghiMay(); khoiThaoTac();
   var dau = CAU.findIndex(function(c){ return !daLam(c.m.id); }); st.cau = dau < 0 ? 0 : dau;
   ve(); scrollTo(0,0);
 }
@@ -533,6 +557,7 @@ function batDau(nut){
     // Phần chưa kịp gửi lên Trạm (mất mạng) thì lấy lại từ máy.
     var may = docMay();
     if (may && may.ban) Object.keys(may.ban).forEach(function(id){ if (may.tl && may.tl[id] && st.tl[id]) { st.tl[id] = may.tl[id]; ban[id] = 1; } });
+    khoiThaoTac();
     if (Object.keys(ban).length) luuLen();
     if (conMs() <= 0) return nop(true);
     var dau = CAU.findIndex(function(c){ return !daLam(c.m.id); }); st.cau = dau < 0 ? 0 : dau;
@@ -636,7 +661,7 @@ function ganPhong(){
       if (daGiu) { daGiu = false; return; }
       t.chon = (t.chon === i) ? null : i;
       var k = t.gach.indexOf(i); if (t.chon === i && k >= 0) t.gach.splice(k,1);
-      doi(m.id); veCau();
+      chotDapAn(m.id); doi(m.id); veCau();
     };
   });
   app.querySelectorAll('[data-gach]').forEach(function(b){ b.onclick = function(){ gach(+b.dataset.gach); }; });
@@ -714,13 +739,18 @@ var dangNop = false;
 function nop(tuDong){
   if (dangNop) return; dangNop = true;
   ra(); clearInterval(hen); clearTimeout(henLuu);
+  if (cauGhe) roiCau(true);
+  demRaSoat();
+  // G12: mức lượt. Gửi kèm trong p_cac (khoá không phải mã câu: ld_t3_luu bỏ qua), ld_t3_nop đọc khi có migration G12.
+  var gui = {}; for (var k0 in st.tl) gui[k0] = st.tl[k0];
+  gui.raSoat = Math.round(st.raSoat || 0); gui.conLai = tuDong ? 0 : Math.round(conMs() / 1000);
   st.man = 'dang-nop';
   app.innerHTML = '<section class="cho" id="man-dang-nop"><div class="hop-cho"><h1>Đang nộp bài…</h1><p id="tin-nop">Bạn chờ một chút nhé.</p></div></section>';
   var traLoiKhach = {};
   if (KHACH) CAU.forEach(function(c){ var t = st.tl[c.m.id]; if (laChu(c.m)) { if (chuan(t.dien)) traLoiKhach[c.m.id] = t.dien; } else if (t.chon !== null) traLoiKhach[c.m.id] = t.chon; });
   var thu = function(){
     (KHACH ? goi('ld_khach_cham', { p_tra_loi: traLoiKhach }).then(function(k){ k.lan = st.lan; k.tuNop = !!tuDong; return k; })
-           : goi('ld_t3_nop', { p_cac: st.tl, p_tu_nop: !!tuDong })).then(function(k){
+           : goi('ld_t3_nop', { p_cac: gui, p_tu_nop: !!tuDong })).then(function(k){
       dangNop = false; xoaMay(); ban = {};
       nhanKetQua(k);
     }).catch(function(l){
@@ -912,8 +942,12 @@ function veCauSoi(i, uu){
 // ========== Điều phối màn + đồng hồ ==========
 function ve(){
   clearInterval(hen);
-  if (st.man === 'phong') { veCau(); vao(); }
-  else if (st.man === 'ra-soat') veRaSoat();
+  if (st && st.tl) {
+    if (cauGhe && (st.man !== 'phong' || CAU[st.cau].m.id !== cauGhe)) roiCau(false);
+    if (st.man !== 'ra-soat') demRaSoat();
+  }
+  if (st.man === 'phong') { moCau(); veCau(); vao(); }
+  else if (st.man === 'ra-soat') { veRaSoat(); if (!tRaSoat) tRaSoat = Date.now(); }
   else if (st.man === 'cho') veCho();
   else if (st.man === 'soi') veSoi();
   else veNguong();

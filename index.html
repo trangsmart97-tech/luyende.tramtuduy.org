@@ -480,12 +480,14 @@
   }
   function theNgay(ms) { var d = new Date(ms); return '<div class="ngay-o"><small>' + THU[d.getDay()] + "</small><b>" + hai(d.getDate()) + "</b><small>Th " + (d.getMonth() + 1) + "</small></div>"; }
   function loiDe(x, nay) {
+    // Bài Cốt lõi (QĐ-103): mở tới 31/07/2027, làm lại bao nhiêu lần cũng được.
+    if (x.daNop && x.loai === "tu_kiem") return "Bạn đã nộp. Bạn làm lại bao nhiêu lần cũng được, bài mở đến " + ngay(x.dong) + ".";
     if (x.daNop) return "Bạn đã nộp bài.";
     if (x.tuLam) return "Bạn vào làm lúc nào cũng được, làm một lần, giờ tính từ lúc bạn bấm bắt đầu. Hạn chót " + ngay(x.dong) + ".";
     if (x.loai === "tu_kiem" || x.loai === "bai_viet") return (x.mo > nay ? "Mở " + gio(x.mo) + " " + ngay(x.mo) : "Đang mở") + ", đến " + gio(x.dong) + " " + ngay(x.dong) + ".";
     return "Mở " + gio(x.mo) + " " + ngay(x.mo) + (x.batDauMuonNhat ? ", bắt đầu trước " + gio(x.batDauMuonNhat) : "") + ", đóng " + gio(x.dong) + ".";
   }
-  function nutDe(x) { return x.daNop ? "Xem kết quả" : (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "Làm bài" : "Vào phòng thi"); }
+  function nutDe(x) { return x.daNop ? (x.loai === "tu_kiem" ? "Làm lại" : "Xem kết quả") : (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "Làm bài" : "Vào phòng thi"); }
 
   function ve(d, mau) {
     DL = d; DL_MAU = !!mau;
@@ -542,7 +544,8 @@
     var ten = /^(Cô|Thầy|Bạn)\s/.test(goi) ? goi : "bạn " + goi;
     var deThi = d.deThi || [];
     var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5); });
-    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0; });
+    // Bài Cốt lõi mở tới 31/07/2027: bài đã nộp của tuần trước không hiện ở tuần này (chọn tuần ấy ở thanh bên trái để làm lại).
+    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !(x.loai === "tu_kiem" && x.daNop && +x.tuan < soTuan); });
     var tuanKhung = LICH.tuan.filter(function (w) { return w.tuan === soTuan; })[0] || {};
     var mo8 = phieuTuan.filter(function (p) { return p.daMo; }), xong8 = phieuTuan.filter(function (p) { return p.soLan > 0; });
     var choBan = mo8.filter(function (p) { return !p.soLan; });

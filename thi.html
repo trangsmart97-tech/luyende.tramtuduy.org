@@ -464,7 +464,17 @@
          "Nộp xong, bạn xem ngay đáp án từng câu. Câu sai bạn chép vào sổ lỗi ở Phần C."].forEach(function (x) { luat.appendChild(tao("li", x)); });
       }
       lamLai = d.lamLai === true;
-      if (lamLai) {
+      if (lamLai && khongBamGio) {
+        // Bài Cốt lõi (QĐ-094, QĐ-103): không bấm giờ, mở tới 31/07/2027, làm lại bao nhiêu lần cũng được; lần đầu là số đo.
+        $("gio-thi").textContent = "Bài Cốt lõi" + (d.tuan ? " tuần " + d.tuan : "") + ", không bấm giờ. Bài mở đến " + ngayGio(d.dong) + ", bạn làm lại bao nhiêu lần cũng được"
+          + (d.soLanDaNop ? "; bạn đã nộp " + d.soLanDaNop + " lần." : ".");
+        $("luat-tieu").textContent = "Cách làm bài Cốt lõi";
+        var luatCl = $("luat"); luatCl.textContent = "";
+        ["Bạn cất phiếu đi và làm bằng trí nhớ. Câu nào chưa chắc, bạn chọn điều bạn nghĩ là đúng.",
+         "Lần đầu là lần quan trọng nhất: bạn làm một mình, không xem lại phiếu.",
+         "Không bấm giờ. Bài được lưu liên tục; bạn mở lại đường dẫn này để làm tiếp.",
+         "Nộp xong, bạn xem ngay câu nào đúng, câu nào chưa đúng và lời giải. Mỗi lần làm đều ghi vào hồ sơ của bạn. Mỗi lần làm lại, các câu đổi chỗ cho nhau."].forEach(function (x) { luatCl.appendChild(tao("li", x)); });
+      } else if (lamLai) {
         $("gio-thi").textContent = "Tầng 3 tuần " + d.tuan + ". Bài mở cả tuần, bạn làm lại bao nhiêu lần cũng được"
           + (d.soLanDaNop ? "; bạn đã nộp " + d.soLanDaNop + " lần." : ".")
           + (d.xemTruoc ? " (Cô đang xem trước: tuần này mở cho học sinh từ " + ngayGio(d.mo) + ".)" : "");
@@ -552,7 +562,7 @@
         }
         lechGio = d.nay - Date.now();
         try { if ($("ma-phong").value.trim()) localStorage.setItem("luyende-phong:" + maDe, $("ma-phong").value.trim()); } catch (e) { /* không sao */ }
-        tt = { de: d.de, dong: d.dong, phan: d.phan, batDauPhan: d.batDauPhan, lan: d.lan,
+        tt = { de: xepCau(d.de, d.lan, !!(d.de && d.de.xaoCau === true)), dong: d.dong, phan: d.phan, batDauPhan: d.batDauPhan, lan: d.lan,
                traLoi: gopBaiMay(d.traLoi || {}, d.lan), anh: d.anh || {}, suKien: [], danhDau: docDanhDau(d.lan), gach: docGach(d.lan), khoaLuc: d.khoaLuc || null, khongBamGio: khongBamGio, lamLai: lamLai };
         clearInterval(henDem); dangKhoa = false; daNhac5 = false; dangNop = false;
         $("man-vao").hidden = true; $("man-kq").hidden = true; $("dau-trang").hidden = true; $("man-thi").hidden = false; dangThi = true;
@@ -583,6 +593,28 @@
     var ngauNhien = function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
     for (var k = ds.length - 1; k > 0; k--) { var t = Math.floor(ngauNhien() * (k + 1)), x = ds[k]; ds[k] = ds[t]; ds[t] = x; }
     return ds;
+  }
+  // Đảo thứ tự câu khi làm lại (bài Cốt lõi, QĐ-103; dang_de.mjs ghi "xaoCau": true). Lần 1 giữ thứ tự gốc. Từ lần 2, mỗi phần
+  // xếp lại câu theo mã riêng của bạn, mã đề và số lần: tải lại trang hay xem kết quả lần ấy vẫn ra đúng thứ tự đó.
+  // Khối bài đọc ("doan") đứng yên, câu chỉ đổi chỗ trong nhóm của nó. Câu trả lời lưu theo mã câu, phương án lưu theo số gốc,
+  // nên máy chấm không đổi. Câu đã đổi chỗ bỏ nhãn "nhan", "muc" ghi sẵn để trang đánh số lại Câu 1, 2, 3… theo thứ tự mới.
+  function xepCau(de, lan, bat) {
+    if (!de || !de.phan || de._daXep || !bat || !(Number(lan) > 1)) return de;
+    var h = 2166136261, chuoi = maRieng + ":" + maDe + ":" + lan;
+    for (var i = 0; i < chuoi.length; i++) { h ^= chuoi.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var ngauNhien = function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    var chep = function (o, bo) { var c = {}; Object.keys(o).forEach(function (k) { if (!bo || bo.indexOf(k) < 0) c[k] = o[k]; }); return c; };
+    var moi = chep(de); moi._daXep = true;
+    moi.phan = de.phan.map(function (p) {
+      var q = chep(p), ra = [], nhom = [];
+      var xa = function () {
+        for (var k = nhom.length - 1; k > 0; k--) { var t = Math.floor(ngauNhien() * (k + 1)), x = nhom[k]; nhom[k] = nhom[t]; nhom[t] = x; }
+        nhom.forEach(function (m) { ra.push(chep(m, ["nhan", "muc"])); }); nhom = [];
+      };
+      (p.muc || []).forEach(function (m) { if (m.loai === "doan") { xa(); ra.push(m); } else nhom.push(m); });
+      xa(); q.muc = ra; return q;
+    });
+    return moi;
   }
   function moLucPhan() { var t = Date.parse(phanNay().moLuc || ""); return isNaN(t) ? 0 : t; }
   // Phần có "dongLuc": phần ấy đóng đúng giờ đó cho mọi bạn, kể cả bạn vào muộn (ví dụ để cả lớp cùng sang phần nghe).
@@ -1375,7 +1407,7 @@
         var tr = tao("tr"); if (x.lan === kq.lan) tr.className = "nay";
         tr.appendChild(tao("td", "Lần " + x.lan + (x.lan === 1 ? " (lần đầu)" : "")));
         tr.appendChild(tao("td", ngayGio(x.luc)));
-        tr.appendChild(tao("td", String(x.diem).replace(".", ",") + " / " + String(x.toiDa).replace(".", ",") + (x.lan === lanTot && (kq.cacLan || []).length > 1 ? "  ★ tốt nhất" : "")));
+        tr.appendChild(tao("td", String(x.diem).replace(".", ",") + " / " + String(x.toiDa).replace(".", ",") + (!kq.khongBamGio && x.lan === lanTot && (kq.cacLan || []).length > 1 ? "  ★ tốt nhất" : "")));
         bang.appendChild(tr);
       });
       $("nut-lam-lai").textContent = "Làm lại lần " + ((kq.cacLan || []).length + 1);
@@ -1390,7 +1422,7 @@
     });
     if (kq.khongBamGio) {
       $("kq-co-tieu").textContent = "Hồ sơ của bạn";
-      var co = $("kq-co"); co.textContent = "Điểm bài tự kiểm đã vào hồ sơ học tập của bạn. Tối Chủ nhật, bạn nhớ điền ô theo dõi tuần: ";
+      var co = $("kq-co"); co.textContent = (kq.lamLai ? "Mỗi lần làm đều đã vào hồ sơ học tập của bạn." : "Điểm bài tự kiểm đã vào hồ sơ học tập của bạn.") + " Tối Chủ nhật, bạn nhớ điền ô theo dõi tuần: ";
       var a = tao("a", "mở ô theo dõi tuần"); a.href = "https://tramtuduy.org/#/tuan?ma=" + encodeURIComponent(maRieng); a.target = "_blank"; a.rel = "noopener";
       co.appendChild(a); co.appendChild(document.createTextNode("."));
       veChiTiet(kq); window.scrollTo(0, 0); return;
@@ -1412,8 +1444,9 @@
     $("kq-cho").textContent = kq.moLoiGiai === false
       ? "Bạn xem câu nào đúng, câu nào chưa đúng bên dưới. Đáp án và lời giải mở lúc " + ngayGio(kq.moLoiGiaiLuc) + ", khi hết tuần."
       : "Bạn xem lại từng câu máy chấm bên dưới."; $("nut-xem-lai").hidden = true;
-    var so = 0; napNhanKetQua(kq.de || tt.de);
-    (kq.de || tt.de).phan.forEach(function (p) {
+    var so = 0, deXem = xepCau(kq.de || tt.de, kq.lan, kq.xaoCau === true);
+    if (deXem && deXem._daXep) lapNhan(deXem, false); else napNhanKetQua(deXem);
+    deXem.phan.forEach(function (p) {
       khu.appendChild(tao("h3", p.ten));
       p.muc.forEach(function (m) {
         if (m.loai === "doan") {
@@ -1434,7 +1467,7 @@
         var c = kq.chiTiet[m.id]; if (!c || c.choCham) return;
         // Mỗi câu một thẻ để bạn tự xem lại (cô Trang duyệt 05/12): đề, bạn chọn gì, đáp án, lời giải.
         // “Chưa đúng” màu cam dịu, không đỏ.
-        var deCuaCau = kq.de || tt.de, the = tao("div", null, "ct " + (c.dung ? "dung" : "sai"));
+        var deCuaCau = deXem, the = tao("div", null, "ct " + (c.dung ? "dung" : "sai"));
         var dau = tao("div", null, "ct-dau"); dau.appendChild(tao("b", tenCau(m, so)));
         dau.appendChild(tao("span", c.dung ? "Đúng rồi" : "Chưa đúng", "ct-nhan")); the.appendChild(dau);
         if (m.cau) the.appendChild(tao("div", String(m.cau).replace(/_{3,}/g, "______"), "ct-de"));

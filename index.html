@@ -548,10 +548,12 @@
     if (!goi || goi === hoTen) goi = /^(Cô|Thầy|Bạn)\s/.test(hoTen) ? hoTen : (hoTen.split(/\s+/).pop() || "");
     var ten = /^(Cô|Thầy|Bạn)\s/.test(goi) ? goi : "bạn " + goi;
     var deThi = d.deThi || [];
-    var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5); });
-    // Bài Cốt lõi mở tới 31/07/2027: bài đã nộp của tuần trước không hiện ở tuần này (chọn tuần ấy ở thanh bên trái để làm lại).
+    // Bài Cốt lõi mở tới 31/07/2027: bài của tuần trước (đã nộp hay chưa) không hiện ở tuần này, kể cả mục “Lịch hẹn quan trọng”,
+    // để danh sách không dài dần (QĐ-098: làm lại tuỳ các bạn). Chọn tuần ấy ở thanh bên trái để làm hoặc làm lại.
+    var cotLoiCu = function (x) { return x.loai === "tu_kiem" && +x.tuan < soTuan; };
+    var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5) && !cotLoiCu(x); });
     // Mốc đã qua giờ thi chính thức hơn 7 ngày cũng vậy (vẫn mở để luyện thêm tới 31/07/2027).
-    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !(x.loai === "tu_kiem" && x.daNop && +x.tuan < soTuan)
+    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !cotLoiCu(x)
       && !(x.lamLaiDen && x.dong < nayMs - 7 * 864e5); });
     var tuanKhung = LICH.tuan.filter(function (w) { return w.tuan === soTuan; })[0] || {};
     var mo8 = phieuTuan.filter(function (p) { return p.daMo; }), xong8 = phieuTuan.filter(function (p) { return p.soLan > 0; });

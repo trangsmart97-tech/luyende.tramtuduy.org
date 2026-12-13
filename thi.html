@@ -474,6 +474,16 @@
          "Lần đầu là lần quan trọng nhất: bạn làm một mình, không xem lại phiếu.",
          "Không bấm giờ. Bài được lưu liên tục; bạn mở lại đường dẫn này để làm tiếp.",
          "Nộp xong, bạn xem ngay câu nào đúng, câu nào chưa đúng và lời giải. Mỗi lần làm đều ghi vào hồ sơ của bạn. Mỗi lần làm lại, các câu đổi chỗ cho nhau."].forEach(function (x) { luatCl.appendChild(tao("li", x)); });
+      } else if (lamLai && d.luyenThem) {
+        // Mốc sau giờ thi chính thức (QĐ-102 G10): làm lại để luyện thêm tới 31/07/2027; lần thi chính thức là số đo.
+        $("gio-thi").textContent = "Giờ thi chính thức đã kết thúc lúc " + ngayGio(d.ketThucChinhThuc) + ". Bạn làm lại để luyện thêm, bài mở đến " + ngayGio(d.dong)
+          + (d.soLanDaNop ? "; bạn đã nộp " + d.soLanDaNop + " lần." : ".");
+        $("luat-tieu").textContent = "Cách làm lại bài Mốc";
+        var luatM = $("luat"); luatM.textContent = "";
+        ["Lần thi trong giờ chính thức là số đo của bạn trong hồ sơ. Các lần làm lại được ghi riêng là luyện thêm.",
+         "Mỗi phần vẫn có đồng hồ như đề thi thật. Bạn không cần mã phòng thi.",
+         "Bài được lưu liên tục. Mất mạng thì bạn mở lại đường dẫn này để làm tiếp.",
+         "Nộp xong, bạn xem ngay câu nào đúng, câu nào chưa đúng và lời giải."].forEach(function (x) { luatM.appendChild(tao("li", x)); });
       } else if (lamLai) {
         $("gio-thi").textContent = "Tầng 3 tuần " + d.tuan + ". Bài mở cả tuần, bạn làm lại bao nhiêu lần cũng được"
           + (d.soLanDaNop ? "; bạn đã nộp " + d.soLanDaNop + " lần." : ".")
@@ -491,7 +501,7 @@
       if (d.daNop) { $("nut-vao").textContent = lamLai ? "Xem kết quả các lần" : "Xem kết quả"; }
       else if (d.daBatDau) { $("nut-vao").textContent = lamLai && d.soLanDaNop ? "Làm tiếp lần " + (d.soLanDaNop + 1) : "Làm tiếp bài của bạn"; }
       $("nut-vao").disabled = false; daNopTruoc = d.daNop;
-      if (GIAM_SAT.indexOf(d.loai) !== -1 && !d.daNop) manTruocGio(d);
+      if (GIAM_SAT.indexOf(d.loai) !== -1 && !d.daNop && !d.luyenThem) manTruocGio(d);
     }).catch(function (l) {
       $("mo-ta").textContent = ""; baoLoiVao(l.message); $("nut-vao").disabled = true;
       var n = tao("button", "Thử lại", "nut nut-thu-lai"); n.type = "button";
@@ -1381,7 +1391,9 @@
       $("nop-xong-tieu").textContent = "Bạn đã nộp lần " + kq.lan + "!";
       // Lời ong nâng đỡ (cô Trang duyệt 05/12): điểm dưới một nửa thì cảm thông, chỉ bước tiếp theo.
       var duoiNua = Number(kq.toiDaMay) > 0 && Number(kq.diemMay) < Number(kq.toiDaMay) / 2;
-      $("nop-xong-loi").textContent = "Mình đã cất bài lúc " + gioNop + " vào hồ sơ của bạn. " + (duoiNua
+      $("nop-xong-loi").textContent = (kq.luyenThem && kq.lan > 1
+        ? "Mình đã cất lần luyện thêm này lúc " + gioNop + ". Điểm lần thi chính thức của bạn vẫn giữ nguyên trong hồ sơ. "
+        : "Mình đã cất bài lúc " + gioNop + " vào hồ sơ của bạn. ") + (duoiNua
         ? "Chỗ này nhiều bạn cũng vấp. Bạn đọc lời giải từng câu, rồi thử lại khi sẵn sàng nhé."
         : "Bạn xem câu nào chưa đúng bên dưới, nghĩ lại thật kỹ, rồi làm lại khi bạn sẵn sàng nhé.");
     } else if (kq.khongBamGio) {
@@ -1405,9 +1417,9 @@
       var lanTot = ((kq.cacLan || []).filter(function (x) { return Number(x.diem) === tot; })[0] || {}).lan;
       (kq.cacLan || []).forEach(function (x) {
         var tr = tao("tr"); if (x.lan === kq.lan) tr.className = "nay";
-        tr.appendChild(tao("td", "Lần " + x.lan + (x.lan === 1 ? " (lần đầu)" : "")));
+        tr.appendChild(tao("td", "Lần " + x.lan + (kq.luyenThem ? (x.lan === 1 ? " (thi chính thức)" : " (luyện thêm)") : x.lan === 1 ? " (lần đầu)" : "")));
         tr.appendChild(tao("td", ngayGio(x.luc)));
-        tr.appendChild(tao("td", String(x.diem).replace(".", ",") + " / " + String(x.toiDa).replace(".", ",") + (!kq.khongBamGio && x.lan === lanTot && (kq.cacLan || []).length > 1 ? "  ★ tốt nhất" : "")));
+        tr.appendChild(tao("td", String(x.diem).replace(".", ",") + " / " + String(x.toiDa).replace(".", ",") + (!kq.khongBamGio && !kq.luyenThem && x.lan === lanTot && (kq.cacLan || []).length > 1 ? "  ★ tốt nhất" : "")));
         bang.appendChild(tr);
       });
       $("nut-lam-lai").textContent = "Làm lại lần " + ((kq.cacLan || []).length + 1);
@@ -1428,7 +1440,9 @@
       veChiTiet(kq); window.scrollTo(0, 0); return;
     }
     $("kq-co-tieu").hidden = $("kq-co").hidden = !!kq.lamLai && !kq.soCauChoCham;
-    $("kq-co").textContent = kq.soCauChoCham
+    $("kq-co").textContent = kq.soCauChoCham && kq.luyenThem && kq.lan > 1
+      ? "Lần này là luyện thêm: cô chỉ chấm câu tự luận của lần thi chính thức. Bạn tự so bài của mình với lời giải nhé."
+      : kq.soCauChoCham
       ? "Cô sẽ chấm " + kq.soCauChoCham + " câu còn lại, tổng " + kq.toiDaCoCham + " điểm. Kết quả đầy đủ có trong hồ sơ học tập của bạn trên tramtuduy.org khi cô chấm xong."
       : "Đề này không có câu cô chấm.";
     veChiTiet(kq);

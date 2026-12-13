@@ -481,13 +481,18 @@
   function theNgay(ms) { var d = new Date(ms); return '<div class="ngay-o"><small>' + THU[d.getDay()] + "</small><b>" + hai(d.getDate()) + "</b><small>Th " + (d.getMonth() + 1) + "</small></div>"; }
   function loiDe(x, nay) {
     // Bài Cốt lõi (QĐ-103): mở tới 31/07/2027, làm lại bao nhiêu lần cũng được.
+    // Mốc sau giờ thi chính thức (QĐ-102 G10): làm lại để luyện thêm tới 31/07/2027 ("lamLaiDen").
+    if (x.lamLaiDen && x.dong <= nay) return (x.daNop ? "Bạn đã thi. Bạn làm lại để luyện thêm" : "Giờ thi chính thức đã qua. Bạn vẫn làm được để luyện thêm") + ", bài mở đến " + ngay(x.lamLaiDen) + ".";
     if (x.daNop && x.loai === "tu_kiem") return "Bạn đã nộp. Bạn làm lại bao nhiêu lần cũng được, bài mở đến " + ngay(x.dong) + ".";
     if (x.daNop) return "Bạn đã nộp bài.";
     if (x.tuLam) return "Bạn vào làm lúc nào cũng được, làm một lần, giờ tính từ lúc bạn bấm bắt đầu. Hạn chót " + ngay(x.dong) + ".";
     if (x.loai === "tu_kiem" || x.loai === "bai_viet") return (x.mo > nay ? "Mở " + gio(x.mo) + " " + ngay(x.mo) : "Đang mở") + ", đến " + gio(x.dong) + " " + ngay(x.dong) + ".";
     return "Mở " + gio(x.mo) + " " + ngay(x.mo) + (x.batDauMuonNhat ? ", bắt đầu trước " + gio(x.batDauMuonNhat) : "") + ", đóng " + gio(x.dong) + ".";
   }
-  function nutDe(x) { return x.daNop ? (x.loai === "tu_kiem" ? "Làm lại" : "Xem kết quả") : (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "Làm bài" : "Vào phòng thi"); }
+  function nutDe(x, nay) {
+    if (x.lamLaiDen && x.dong <= nay) return x.daNop ? "Làm lại" : "Làm bài";
+    return x.daNop ? (x.loai === "tu_kiem" ? "Làm lại" : "Xem kết quả") : (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "Làm bài" : "Vào phòng thi");
+  }
 
   function ve(d, mau) {
     DL = d; DL_MAU = !!mau;
@@ -545,7 +550,9 @@
     var deThi = d.deThi || [];
     var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5); });
     // Bài Cốt lõi mở tới 31/07/2027: bài đã nộp của tuần trước không hiện ở tuần này (chọn tuần ấy ở thanh bên trái để làm lại).
-    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !(x.loai === "tu_kiem" && x.daNop && +x.tuan < soTuan); });
+    // Mốc đã qua giờ thi chính thức hơn 7 ngày cũng vậy (vẫn mở để luyện thêm tới 31/07/2027).
+    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !(x.loai === "tu_kiem" && x.daNop && +x.tuan < soTuan)
+      && !(x.lamLaiDen && x.dong < nayMs - 7 * 864e5); });
     var tuanKhung = LICH.tuan.filter(function (w) { return w.tuan === soTuan; })[0] || {};
     var mo8 = phieuTuan.filter(function (p) { return p.daMo; }), xong8 = phieuTuan.filter(function (p) { return p.soLan > 0; });
     var choBan = mo8.filter(function (p) { return !p.soLan; });
@@ -587,7 +594,7 @@
     if (gan.length) L += '<div class="hen-gan">' + gan.map(function (x) {
       return '<section class="thi-gan" id="de-' + maHoa(x.ma) + '">' + theNgay(x.tuLam ? x.dong : x.mo) + '<div class="giua"><span class="nhan">Lịch hẹn quan trọng</span><h2 class="serif">' + maHoa(x.tieuDe) + "</h2><p>" + maHoa(loiDe(x, nayMs)) +
         (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "" : " Bạn ngủ đủ, mang nháp giấy. Đề thử để biết cần ôn gì, không phải để xếp hạng.") +
-        '</p></div><a class="nut chinh" href="' + maHoa(lienKet(x.ma)) + '">' + nutDe(x) + "</a></section>";
+        '</p></div><a class="nut chinh" href="' + maHoa(lienKet(x.ma)) + '">' + nutDe(x, nayMs) + "</a></section>";
     }).join("") + "</div>";
     L += '<nav class="ve-phong" aria-label="Phòng học"><p><b>Phòng học</b> cho bạn việc của hôm nay: phiếu, luyện nghe, từ vựng. <b>Bài của bạn</b> là cả thực đơn tuần và các phiếu đã làm.</p>' +
       '<a href="https://tramtuduy.org/phong-hoc/">← Về Phòng học</a></nav>';
@@ -632,7 +639,7 @@
     // Đề có hạn khác (đã nộp, hoặc còn xa)
     (laXemNay ? con : deThi.filter(function (x) { return +x.tuan === xem; })).forEach(function (x) {
       R += '<section class="lich" id="de-' + maHoa(x.ma) + '">' + theNgay(x.mo) + '<div class="giua"><span class="nhan">' + (x.daNop ? "Đã nộp" : "Lịch hẹn") + '</span><h3 class="serif">' + maHoa(x.tieuDe) + "</h3><p>" + maHoa(loiDe(x, nayMs)) +
-        '</p></div><a class="nut" href="' + maHoa(lienKet(x.ma)) + '">' + nutDe(x) + "</a></section>";
+        '</p></div><a class="nut" href="' + maHoa(lienKet(x.ma)) + '">' + nutDe(x, nayMs) + "</a></section>";
     });
 
     // 4. Làm lại cho chắc: phiếu tuần trước chưa kịp làm + phiếu tuần trước lần đầu còn vướng

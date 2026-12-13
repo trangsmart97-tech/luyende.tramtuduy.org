@@ -107,7 +107,7 @@
    "soCau": 4,
    "dung": 1,
    "lanCuoi": 9,
-   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm Tầng 3 của phiếu tuần này để có đủ căn cứ."
   },
   {
    "ten": "Giả thiết tạm",
@@ -218,7 +218,7 @@
    "soCau": 3,
    "dung": 3,
    "lanCuoi": 9,
-   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm Tầng 3 của phiếu tuần này để có đủ căn cứ."
   },
   {
    "ten": "Đoán nghĩa của từ",
@@ -319,7 +319,7 @@
    "soCau": 3,
    "dung": 2,
    "lanCuoi": 9,
-   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm Tầng 3 của phiếu tuần này để có đủ căn cứ."
   },
   {
    "ten": "Tìm thông điệp",
@@ -414,7 +414,7 @@
    "soCau": 2,
    "dung": 2,
    "lanCuoi": 9,
-   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm Tầng 3 của phiếu tuần này để có đủ căn cứ."
   },
   {
    "ten": "Cơ thể người",
@@ -497,7 +497,7 @@
    "soCau": 2,
    "dung": 2,
    "lanCuoi": 8,
-   "goiY": "Bạn làm thêm bộ Thực chiến Chủ nhật tuần này để có đủ căn cứ."
+   "goiY": "Bạn làm Tầng 3 của phiếu tuần này để có đủ căn cứ."
   },
   {
    "ten": "Văn minh thế giới",
@@ -590,8 +590,8 @@
  "nhatKy": [
   {
    "ngay": "21/02",
-   "bai": "Thực chiến Chủ nhật tuần 8",
-   "ketQua": "12 trên 15 câu",
+   "bai": "Tầng 3, Toán tuần 8 phiếu 2",
+   "ketQua": "11 trên 12 câu",
    "ghiChu": "Làm trên lớp"
   },
   {

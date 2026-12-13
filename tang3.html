@@ -476,10 +476,10 @@ function vao(){ tVao = Date.now(); }
 function ra(){ if (st && st.man === 'phong' && tVao) { var id = CAU[st.cau].m.id; st.tl[id].giay += Math.round((Date.now() - tVao)/1000); tVao = 0; doi(id); } }
 
 // ---------- Màn báo (lỗi, chưa mở) ----------
-function veBao(tieu, loi, nutThu){
+function veBao(tieu, loi, nutThu, vePhongHoc){
   clearInterval(hen);
   app.innerHTML = '<section class="bao" id="man-bao"><div class="hop-cho"><h1>' + esc(tieu) + '</h1><p>' + esc(loi) + '</p><div class="ra-nut">' +
-    (nutThu ? '<button class="nut chinh" id="thu-lai">Thử lại</button>' : '') + '<a class="nut" href="' + esc(DS) + '">' + NHAN_DS + '</a></div></div></section>';
+    (nutThu ? '<button class="nut chinh" id="thu-lai">Thử lại</button>' : '') + (vePhongHoc ? '<a class="nut chinh" href="https://tramtuduy.org/phong-hoc/">Về Phòng học</a>' : '<a class="nut" href="' + esc(DS) + '">' + NHAN_DS + '</a>') + '</div></div></section>';
   var t = document.getElementById('thu-lai'); if (t) t.onclick = function(){ location.reload(); };
 }
 
@@ -952,7 +952,7 @@ function khoiDongKhach(){
 function khoiDong(){
   if (!/^[a-z0-9-]+$/.test(MA_DE)) return veBao('Đường dẫn chưa đúng', 'Đường dẫn thiếu mã bài. Bạn mở bài từ danh sách bài nhé.', false);
   if (KHACH) return khoiDongKhach();
-  if (!/^[a-z0-9]{24,64}$/.test(MA)) return veBao('Trang chưa nhận ra bạn trên máy này', 'Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org trên máy này, rồi mở lại Tầng 3 nhé.', false);
+  if (!/^[a-z0-9]{24,64}$/.test(MA)) return veBao('Trang chưa nhận ra bạn trên máy này', 'Trạm chưa nhận ra bạn trên máy này. Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org, rồi mở lại trang này nhé.', false, true);
   goi('ld_t3_vao', {}).then(function(v){
     V = v; lechGio = v.nay - Date.now();
     DE = null; datDe({ tieuDe: v.tieuDe, phan: [] }); N = v.soCau;

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://pqildzyhzpudfkjinhyx.supabase.co" crossorigin>
 <link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
 <link rel="stylesheet" href="lo-trinh.css">
+<link rel="stylesheet" href="cot-loi.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
 <style>
@@ -332,6 +333,7 @@
 <script src="may-hoc.js"></script>
 <script src="lich-khung-v2.js"></script>
 <script src="lo-trinh.js"></script>
+<script src="cot-loi.js"></script>
 <script>
 (function () {
   "use strict";
@@ -548,12 +550,12 @@
     if (!goi || goi === hoTen) goi = /^(Cô|Thầy|Bạn)\s/.test(hoTen) ? hoTen : (hoTen.split(/\s+/).pop() || "");
     var ten = /^(Cô|Thầy|Bạn)\s/.test(goi) ? goi : "bạn " + goi;
     var deThi = d.deThi || [];
-    // Bài Cốt lõi mở tới 31/07/2027: bài của tuần trước (đã nộp hay chưa) không hiện ở tuần này, kể cả mục “Lịch hẹn quan trọng”,
-    // để danh sách không dài dần (QĐ-098: làm lại tuỳ các bạn). Chọn tuần ấy ở thanh bên trái để làm hoặc làm lại.
-    var cotLoiCu = function (x) { return x.loai === "tu_kiem" && +x.tuan < soTuan; };
-    var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5) && !cotLoiCu(x); });
+    // Bài Cốt lõi có chỗ riêng ở mục Cốt lõi 18 tuần, nên không xếp vào “Lịch hẹn quan trọng” (QĐ-098).
+    var cotLoi = function (x) { return x.loai === "tu_kiem"; }; // mọi bài Cốt lõi nằm gọn trong mục Cốt lõi 18 tuần (cot-loi.js)
+    var chonCL = { deThi: deThi, nay: nayMs, soTuan: soTuan, xem: xem, mau: mau, moHet: !!xt, lienKet: lienKet };
+    var gan = deThi.filter(function (x) { return !x.daNop && x.dong > nayMs && (x.tuLam || x.mo - nayMs < 3 * 864e5) && !cotLoi(x); });
     // Mốc đã qua giờ thi chính thức hơn 7 ngày cũng vậy (vẫn mở để luyện thêm tới 31/07/2027).
-    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !cotLoiCu(x)
+    var con = deThi.filter(function (x) { return gan.indexOf(x) < 0 && !cotLoi(x)
       && !(x.lamLaiDen && x.dong < nayMs - 7 * 864e5); });
     var tuanKhung = LICH.tuan.filter(function (w) { return w.tuan === soTuan; })[0] || {};
     var mo8 = phieuTuan.filter(function (p) { return p.daMo; }), xong8 = phieuTuan.filter(function (p) { return p.soLan > 0; });
@@ -593,6 +595,7 @@
         '<span class="gio-hoc">' + KHOA_SVG.replace("<svg", '<svg width="16" height="16"') + " Mở " + maHoa(ngayGio(keTiep.mo)) + "</span>" +
         (xong8.length || tat.some(function (p) { return p.soLan > 0; }) ? '<p style="margin-top:12px"><a href="#da-lam">Trong lúc chờ, xem lại phiếu đã làm →</a></p>' : "") + "</div></section>";
     }
+    L += TramCotLoi.theGon(chonCL).replace(/^(.+)$/, '<div class="hen-gan">$1</div>');
     if (gan.length) L += '<div class="hen-gan">' + gan.map(function (x) {
       return '<section class="thi-gan" id="de-' + maHoa(x.ma) + '">' + theNgay(x.tuLam ? x.dong : x.mo) + '<div class="giua"><span class="nhan">Lịch hẹn quan trọng</span><h2 class="serif">' + maHoa(x.tieuDe) + "</h2><p>" + maHoa(loiDe(x, nayMs)) +
         (x.loai === "tu_kiem" || x.loai === "bai_viet" ? "" : " Bạn ngủ đủ, mang nháp giấy. Đề thử để biết cần ôn gì, không phải để xếp hạng.") +
@@ -638,8 +641,11 @@
       }).join("") + "</div>" +
       '<div class="chu-giai" aria-hidden="true"><span><i style="background:var(--cat)"></i>đã làm</span><span><i style="box-shadow:inset 0 0 0 2px var(--cat-sang)"></i>đang mở</span><span><i style="background:rgba(255,255,255,.14)"></i>chưa tới giờ buổi học</span></div></section>';
 
+    // Cốt lõi 18 tuần: một thanh, mỗi tuần gom năm môn (cô Trang 20/12: đặt dưới Thực đơn tuần)
+    R += '<section id="cot-loi" aria-labelledby="cl-h"></section>';
+
     // Đề có hạn khác (đã nộp, hoặc còn xa)
-    (laXemNay ? con : deThi.filter(function (x) { return +x.tuan === xem; })).forEach(function (x) {
+    (laXemNay ? con : deThi.filter(function (x) { return +x.tuan === xem && !cotLoi(x); })).forEach(function (x) {
       R += '<section class="lich" id="de-' + maHoa(x.ma) + '">' + theNgay(x.mo) + '<div class="giua"><span class="nhan">' + (x.daNop ? "Đã nộp" : "Lịch hẹn") + '</span><h3 class="serif">' + maHoa(x.tieuDe) + "</h3><p>" + maHoa(loiDe(x, nayMs)) +
         '</p></div><a class="nut" href="' + maHoa(lienKet(x.ma)) + '">' + nutDe(x, nayMs) + "</a></section>";
     });
@@ -696,6 +702,7 @@
       if (dich.focus) { dich.setAttribute("tabindex", dich.getAttribute("tabindex") || "-1"); dich.focus({ preventScroll: true }); }
     }
     if ($("lt-tuan")) TramLoTrinh.ve($("lt-tuan"), { kieu: "tuan", ngay: cacNgay, khiChon: toiMuc });
+    TramCotLoi.ve($("cot-loi"), chonCL);
     veRay(d, soTuan, xem, xt, nayMs);
     if (location.hash && !/^#tuan-\d+$/.test(location.hash)) toiMuc(decodeURIComponent(location.hash.slice(1)));
 
@@ -805,7 +812,17 @@
       });
       tuan.push({ tuan: t, mo: msCua((thu2 || "2027-01-25") + "T00:00:00+07:00"), daMo: t <= 6, phieu: phieu });
     }
-    return { hoTen: "An", nay: msCua("2027-01-24T16:45:00+07:00"), xemTruoc: false, tuan: tuan, deThi: [] };
+    return { hoTen: "An", nay: msCua("2027-01-24T16:45:00+07:00"), xemTruoc: false, tuan: tuan, deThi: cotLoiMau() };
+  }
+  // Cốt lõi của bạn An (minh hoạ): tuần 2 còn Khoa học, tuần 4 còn Toán; tuần 6 Toán và Khoa học mở 19:45 tối nay.
+  function cotLoiMau() {
+    var ds = [], CHUA = { "2-khoa-hoc": 1, "4-toan": 1, "6-ls-dl": 1 }, dong = msCua("2027-07-31T23:59:00+07:00");
+    for (var t = 1; t <= 6; t++) ["toan", "tieng-anh", "tieng-viet", "khoa-hoc", "ls-dl"].forEach(function (k, i) {
+      var t2 = msCua(LICH.tuan[t - 1].thuHai + "T00:00:00+07:00"), cuoi = k === "toan" || k === "khoa-hoc", n = i < 3 ? 10 : 5, dau = n - 1 - (t + i) % 3, lai = (t + i) % 4 === 0;
+      var mo = t2 + (cuoi || t === 1 ? 6 * 864e5 + 19.75 * 36e5 : 4 * 864e5 + 8 * 36e5), nop = !CHUA[t + "-" + k] && !(t === 6 && cuoi);
+      ds.push({ ma: "cot-loi-tuan-" + t + "-" + k, loai: "tu_kiem", tuan: t, mo: mo, dong: dong, daNop: nop, soLan: nop ? (lai ? 2 : 1) : 0, lanDau: nop ? dau : null, moiNhat: nop ? (lai ? n : dau) : null, toiDa: n });
+    });
+    return ds;
   }
   // Bản mẫu: bạn An ở tuần 6, còn khách làm thử phiếu tuần 1 (tuần mở tự do, điều phối 11/12). Phiếu tuần khác → phiếu cùng môn tuần 1.
   function phieuThu(ma) {

@@ -289,11 +289,9 @@
 
   var ma = new URLSearchParams(location.search).get("ma") || "";
   if (!/^[A-Za-z0-9-]{3,64}$/.test(ma)) { bao("Đường dẫn chưa có mã hồ sơ. Ba mẹ dùng đúng đường dẫn cô Trang đã gửi nhé."); return; }
-  var nguon = /^mau(-[a-z-]+)?$/.test(ma)
-    ? fetch("mau/ho-so-" + ma + ".json", { cache: "no-cache" }).then(function (r) { return r.json(); })
-    : fetch(CAU_HINH.khoKin, { method: "POST", body: JSON.stringify({ hanhDong: "hoSo", ma: ma }) }).then(function (r) { return r.json(); })
-        .then(function (d) { if (d.loi) throw new Error(d.loi); return d; });
-  nguon.then(ve).catch(function () { bao("Chưa mở được hồ sơ. Ba mẹ kiểm tra lại đường dẫn hoặc báo cô Trang giúp."); });
+  // Hồ sơ thật nay nằm trong Phòng học; trang này chỉ còn vẽ bản mẫu. Đường dẫn cũ có mã thật thì đưa sang Phòng học.
+  if (!/^mau(-[a-z-]+)?$/.test(ma)) { location.replace("https://tramtuduy.org/phong-hoc/?ma=" + encodeURIComponent(ma)); return; }
+  fetch("mau/ho-so-" + ma + ".json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(ve).catch(function () { bao("Chưa mở được hồ sơ. Ba mẹ kiểm tra lại đường dẫn hoặc báo cô Trang giúp."); });
 })();
 </script>
 </body>

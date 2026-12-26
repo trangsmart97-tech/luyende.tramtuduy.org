@@ -85,11 +85,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cat);outline-of
 .khung-cau{max-width:760px;margin:0 auto}
 .khung-cau.hai{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
 .khung-cau.hai .ben{position:sticky;top:110px}
-.doan{background:var(--kem);border:1px solid var(--vien);border-left:4px solid var(--cat);border-radius:4px 16px 16px 4px;padding:18px 22px;font-size:19px;line-height:1.6;margin-bottom:22px;white-space:pre-line}
-.doan h3{font-size:19px;margin-bottom:6px}
+.doan{background:var(--kem);border:1px solid var(--vien);border-left:4px solid var(--cat);border-radius:4px 16px 16px 4px;padding:18px 22px;font-size:19px;line-height:1.6;margin-bottom:22px}
+.doan h3{font-size:1em;margin-bottom:6px}
+.doan.nho{font-size:17px}
+.doan .hinh{margin:10px 0 14px}
+.chu-doan{white-space:pre-line}
+.cuon-bang{overflow-x:auto;margin:10px 0 14px}
+.bang-doan{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.45;background:#fff}
+.bang-doan th,.bang-doan td{border:1px solid var(--vien);padding:9px 12px;text-align:left;vertical-align:top}
+.bang-doan th{background:#F3E9D8;font-weight:600}
 .hinh{display:block;width:100%;padding:0;border:1px solid var(--vien);border-radius:14px;background:#fff;overflow:hidden;position:relative;margin-bottom:22px}
 .hinh img{display:block;width:100%;height:auto}
-.hinh .phong-to{position:absolute;right:10px;bottom:10px;background:rgba(43,28,71,.82);color:#fff;font-size:14px;border-radius:99px;padding:6px 12px}
+.hinh .phong-to{display:block;border-top:1px solid var(--vien);background:#fff;color:var(--nhat);font-size:14px;text-align:center;padding:8px 12px}
 .diem-cau{font-size:15px;color:var(--nhat);margin-bottom:8px}
 .de{font-size:var(--de);line-height:1.5;margin:0 0 6px}
 .dich{font-size:calc(var(--de) - 1px);line-height:1.5;color:#4A3D63;margin:0 0 24px;padding-top:8px;border-top:1px dashed var(--vien)}
@@ -363,7 +370,7 @@ function goi(ham, than){
 
 // ---------- Trạng thái ----------
 var V = null;            // ld_t3_vao
-var DE = null, CAU = [], N = 0, TONG_PHUT = 0, TEN_BAI = '', MON = '';
+var DE = null, CAU = [], DOAN = [], N = 0, TONG_PHUT = 0, TEN_BAI = '', MON = '';
 // Tên bài cho các phiếu mà tiêu đề cũ ghi "Thực chiến": lấy từ bài đọc chính của phiếu (giống TEN_MON ở index.html).
 var TEN_MON = { 'tang3-tuan-1-lich-su-1': 'Từ trống đồng đến Bạch Đằng', 'tang3-tuan-1-tieng-viet-1': 'Không có việc gì khó', 'tang3-tuan-1-tieng-viet-2': 'Ngày hội đổi sách cũ',
   'tang3-tuan-2-dia-ly-1': 'Hai nửa Trái Đất, hai mùa', 'tang3-tuan-2-tieng-viet-1': 'Bác bàng sân trường', 'tang3-tuan-2-tieng-viet-2': 'Dòng sông trên bức tranh',
@@ -376,12 +383,12 @@ function nay(){ return Date.now() + lechGio; }
 function nhieuPhan(){ return DE && DE.phan.length > 1; }
 function tenC(c){ return 'câu ' + c.nhan + (nhieuPhan() ? ' (' + c.phan.ten + ')' : ''); }
 function datDe(de){
-  DE = de; CAU = []; TONG_PHUT = 0;
+  DE = de; CAU = []; DOAN = []; TONG_PHUT = 0;
   DE.phan.forEach(function(p, ip){
     TONG_PHUT += Number(p.phut) || 0;
     var doan = null;
     var k = 0;
-    p.muc.forEach(function(m){ if (m.loai === 'doan') { doan = m; return; } k++; CAU.push({ m: m, phan: p, ip: ip, doan: m.khongDoan ? null : doan, nhan: m.nhan ? String(m.nhan) : String(k) }); });
+    p.muc.forEach(function(m){ if (m.loai === 'doan') { doan = m; DOAN.push(m); m.khoaHinh = 'doan-' + DOAN.length; return; } k++; CAU.push({ m: m, phan: p, ip: ip, doan: m.khongDoan ? null : doan, nhan: m.nhan ? String(m.nhan) : String(k) }); });
   });
   N = CAU.length;
   var tieu = String(DE.tieuDe || V.tieuDe || '').split(':');
@@ -585,19 +592,38 @@ function veDauPhong(nhan){
   var p = phutCon();
   var gio = st.anGio
     ? '<button class="gio tat" id="gio" aria-label="Hiện đồng hồ">' + ICON.mat + ' Hiện giờ</button>'
-    : '<button class="gio" id="gio" aria-label="Còn ' + p + ' phút. Chạm để ẩn">' + ICON.gio + ' ' + p + ' phút</button>';
+    : '<button class="gio" id="gio" aria-label="Còn ' + p + ' phút. Bấm để ẩn">' + ICON.gio + ' ' + p + ' phút</button>';
   return '<header class="phong-dau">' + veDai() +
     '<div class="dong-meta"><div class="so-cau">' + nhan + '</div>' + gio + '</div>' +
     (st.dangNhac ? '<div class="nhac" role="status"><span>Còn 5 phút. Bạn xem lại các câu đã đánh dấu nhé.</span><button id="tat-nhac">Đã biết</button></div>' : '') +
   '</header>';
 }
+// Đoạn đọc của câu: hình (bản đồ, sơ đồ) đứng trước chữ; các dòng liền nhau có dấu " | " thành bảng thật.
+function doanHtml(d, nho){
+  var kq = '', chu = [], bang = [];
+  function dayChu(){ var s = chu.join('\n').replace(/^\n+|\n+$/g, ''); if (s) kq += '<div class="chu-doan">' + esc(s) + '</div>'; chu = []; }
+  function dayBang(){
+    if (bang.length < 2) { chu = chu.concat(bang); bang = []; return; }
+    dayChu();
+    var o = bang.map(function(x){ return x.split(' | '); }), khongDau = /^Board \d/.test(bang[0]);
+    kq += '<div class="cuon-bang" tabindex="0"><table class="bang-doan">' + o.map(function(h, i){
+      return '<tr>' + h.map(function(x, j){
+        var dau = !khongDau && i === 0, hang = khongDau && j === 0;
+        return dau ? '<th scope="col">' + esc(x.trim()) + '</th>' : hang ? '<th scope="row">' + esc(x.trim()) + '</th>' : '<td>' + esc(x.trim()) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</table></div>'; bang = [];
+  }
+  String(d.noiDung || '').split('\n').forEach(function(x){ if (x.indexOf(' | ') > 0) bang.push(x); else { dayBang(); chu.push(x); } });
+  dayBang(); dayChu();
+  return '<div class="doan' + (nho ? ' nho' : '') + '"><h3>' + esc(d.tieuDe) + '</h3>' + (d.hinh ? hinhHtml(d, nho ? ' style="max-width:520px"' : '') : '') + kq + '</div>';
+}
 function hinhHtml(m, them){
-  return '<button class="hinh"' + (them || '') + ' data-mo-hinh="' + esc(m.id) + '" aria-label="Phóng to hình: ' + esc(m.moTaHinh || '') + '"><img data-tep="' + esc(m.hinh) + '" alt="' + esc(m.moTaHinh || '') + '"><span class="phong-to">Chạm để phóng to</span></button>';
+  return '<button class="hinh"' + (them || '') + ' data-mo-hinh="' + esc(m.id || m.khoaHinh) + '" aria-label="Phóng to hình: ' + esc(m.moTaHinh || '') + '"><img data-tep="' + esc(m.hinh) + '" alt="' + esc(m.moTaHinh || '') + '"><span class="phong-to">Bấm để phóng to</span></button>';
 }
 function veCau(){
   var c = CAU[st.cau], m = c.m, t = st.tl[m.id], d = tachDe(m.cau);
   var ben = '';
-  if (c.doan) ben += '<div class="doan"><h3>' + esc(c.doan.tieuDe) + '</h3>' + esc(c.doan.noiDung) + '</div>';
+  if (c.doan) ben += doanHtml(c.doan);
   if (m.hinh) ben += hinhHtml(m);
   var hai = !!ben;
   var deHtml = '<p class="de">' + esc(d.chinh) + '</p>' + (d.dich ? '<p class="dich">' + (d.nhan ? '<small>' + d.nhan + '</small>' : '') + esc(d.dich) + '</p>' : '<div style="height:18px"></div>');
@@ -607,7 +633,7 @@ function veCau(){
       var g = t.gach.indexOf(i) >= 0, ch = t.chon === i;
       return '<div class="hang"><button class="pa' + (ch ? ' chon' : '') + (g ? ' gach' : '') + '" role="radio" aria-checked="' + ch + '" data-pa="' + i + '"><span class="chu">' + CHU[i] + '</span><span class="noi">' + esc(lc) + '</span></button>' +
         '<button class="nut-gach" data-gach="' + i + '" aria-pressed="' + g + '" aria-label="' + (g ? 'Bỏ gạch' : 'Gạch bỏ') + ' phương án ' + CHU[i] + '">' + iconGach(CHU[i]) + '</button></div>';
-    }).join('') + '</div><p class="goi-gach">Phương án chắc chắn sai: chạm nút gạch bên phải, hoặc giữ lâu trên phương án.</p>';
+    }).join('') + '</div><p class="goi-gach">Phương án chắc chắn sai: bấm nút gạch bên phải, hoặc giữ lâu trên phương án.</p>';
   } else if (m.loai === 'viet') {
     traLoi = (m.tuGoiY ? '<p class="goi-y">' + esc(m.tuGoiY) + '</p>' : '') +
       '<div class="dien viet"><label for="o-dien">Câu của bạn</label><textarea id="o-dien" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="400">' + esc(t.dien) + '</textarea>' +
@@ -687,7 +713,8 @@ function ganPhong(){
 }
 document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('[data-mo-hinh]'); if (!b) return;
-  var c = CAU.find(function(x){ return x.m.id === b.dataset.moHinh; }); if (c) moHinh(c.m);
+  var ma = b.dataset.moHinh, c = CAU.find(function(x){ return x.m.id === ma; });
+  var m = c ? c.m : DOAN.find(function(d){ return d.khoaHinh === ma; }); if (m) moHinh(m);
 });
 function moHinh(m){
   var d = document.createElement('div'); d.className = 'xem-hinh'; d.id = 'xem-hinh';
@@ -707,7 +734,7 @@ function veRaSoat(){
   app.innerHTML =
   '<section class="phong" id="man-ra-soat">' + veDauPhong('<b>Rà soát</b>') +
     '<div class="phong-than"><div class="ra-soat">' +
-      '<h1>Rà soát trước khi nộp</h1><p class="tom">' + tom + '. Chạm một ô để mở lại câu đó.</p>' +
+      '<h1>Rà soát trước khi nộp</h1><p class="tom">' + tom + '. Bấm một ô để mở lại câu đó.</p>' +
       '<div class="luoi">' + CAU.map(function(c, i){
         var dl = daLam(c.m.id), t = st.tl[c.m.id];
         return '<button class="o' + (dl ? '' : ' trong') + '" data-di="' + i + '" aria-label="' + esc(tenC(c)) + (dl ? ', đã làm' : ', còn trống') + (t.dau ? ', đã đánh dấu' : '') + '">' +
@@ -912,7 +939,7 @@ function veCauSoi(i, uu){
   if (mo) {
     var g = tachGiai(x.giaiThich || ''), xem = d || cc || !x.goiMo || st.xemGiai[m.id];
     h += '<div class="mo-cau">' +
-      (c.doan ? '<div class="doan" style="font-size:17px"><h3 style="font-size:17px">' + esc(c.doan.tieuDe) + '</h3>' + esc(c.doan.noiDung) + '</div>' : '') +
+      (c.doan ? doanHtml(c.doan, true) : '') +
       '<p class="de">' + esc(de.chinh) + '</p>' + (de.dich ? '<p class="dich">' + esc(de.dich) + '</p>' : '') +
       (m.hinh ? hinhHtml(m, ' style="max-width:520px"') : '') + (m.tuGoiY ? '<p class="goi-y">' + esc(m.tuGoiY) + '</p>' : '') +
       '<div class="so"><div class="ban' + (d || cc ? ' dung' : '') + '"><small>' + (laChu(m) ? 'Bạn viết' : 'Bạn chọn') + '</small>' + esc(banChonChu(c)) + '</div><div class="da"><small>' + (m.loai === 'viet' ? 'Câu mẫu' : 'Đáp án') + '</small>' + esc(dapAnChu(c)) + '</div></div>';

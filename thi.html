@@ -264,7 +264,7 @@
   <div id="thanh"><div class="trong">
     <div class="ten-phan" id="ten-phan"></div>
     <span id="luu-tt"></span>
-    <button type="button" id="dong-ho" aria-live="off" title="Chạm để ẩn hoặc hiện giờ">00:00</button>
+    <button type="button" id="dong-ho" aria-live="off" title="Bấm để ẩn hoặc hiện giờ">00:00</button>
     <button class="nut phu" type="button" id="nut-xong-phan">Nộp phần này</button>
   </div>
   <div id="dai-vach" aria-label="Các câu của phần này" hidden></div>
@@ -785,7 +785,7 @@
       k.hidden = false; k.scrollTop = 0; k.scrollLeft = Math.max(0, (lon.offsetWidth - window.innerWidth) / 2);
     });
     var bo = document.createDocumentFragment(); bo.appendChild(i);
-    bo.appendChild(tao("div", "Chạm vào hình để phóng to.", "chu-hinh"));
+    bo.appendChild(tao("div", "Bấm vào hình để phóng to.", "chu-hinh"));
     return bo;
   }
 
@@ -933,7 +933,7 @@
         });
         hang.appendChild(nhan); hang.appendChild(ng); o.appendChild(hang); cacHang.push({ j: j, nhan: nhan, nut: ng, chu: chu });
       });
-      o.appendChild(tao("p", "Phương án bạn chắc chắn sai: chạm nút gạch bên phải để loại trừ. Chạm lại để bỏ gạch.", "goi-gach"));
+      o.appendChild(tao("p", "Phương án bạn chắc chắn sai: bấm nút gạch bên phải để loại trừ. Bấm lại để bỏ gạch.", "goi-gach"));
       veGach();
     } else if (m.loai === "dien" && !CHO_TRONG.test(String(m.cau))) {
       var o1 = tao("input"); o1.type = "text"; o1.autocomplete = "off"; o1.spellcheck = false; o1.placeholder = "Bạn viết câu trả lời vào đây";
@@ -1202,7 +1202,7 @@
       var lam = dsMan.filter(function (y) { return daLam({ id: y.id }); }).length, dau = dsMan.filter(function (y) { return tt.danhDau[y.id]; }).length;
       tieu.textContent = "Rà soát " + phanNay().ten.toLowerCase();
       tom.hidden = false;
-      tom.textContent = "Bạn đã làm " + lam + " trên " + dsMan.length + " câu" + (dau ? ", đánh dấu " + dau + " câu" : "") + ". Ô tím là câu đã làm, chấm vàng ở góc là câu bạn đánh dấu. Chạm vào ô để quay lại câu ấy.";
+      tom.textContent = "Bạn đã làm " + lam + " trên " + dsMan.length + " câu" + (dau ? ", đánh dấu " + dau + " câu" : "") + ". Ô tím là câu đã làm, chấm vàng ở góc là câu bạn đánh dấu. Bấm vào ô để quay lại câu ấy.";
       vao.hidden = false; vao.firstChild.textContent = "← Quay lại câu cuối";
       vao.firstChild.onclick = function () { diMan(dsMan.length - 1); };
       $("nut-xong-phan-2").textContent = cuoi ? "Nộp bài" : "Nộp phần này";
@@ -1255,7 +1255,7 @@
     // Đã khoá bài: đồng hồ đếm giờ gửi ảnh. Chưa khoá: đồng hồ đếm giờ làm bài của phần.
     var het = tt.khoaLuc ? Math.min(tt.khoaLuc + phutNopAnh() * 60000, tt.dong) : hetGioPhan();
     var con = Math.max(0, Math.round((het - nayMayChu()) / 1000)), o = $("dong-ho");
-    // Chỉ báo phút, không đếm giây (âm hưởng Trạm, như phòng Tầng 3 cô duyệt 06/12). Chạm để ẩn; còn 5 phút thì tự hiện.
+    // Chỉ báo phút, không đếm giây (âm hưởng Trạm, như phòng Tầng 3 cô duyệt 06/12). Bấm để ẩn; còn 5 phút thì tự hiện.
     if (con <= 300) anGio = false;
     var chuGio = anGio ? "Hiện giờ" : (con >= 60 ? "Còn " + Math.ceil(con / 60) + " phút" : "Còn dưới 1 phút");
     if (o.textContent !== chuGio) o.textContent = chuGio;

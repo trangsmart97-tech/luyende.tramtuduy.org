@@ -221,7 +221,7 @@
         <div id="tren-truoc-gio"></div>
         <h3 class="doc-ky">Bạn đọc kỹ trước khi bắt đầu</h3>
         <div class="muc-chuan-bi">
-          <div><h3>Bạn chuẩn bị</h3><ul>
+          <div><h3>Bạn chuẩn bị</h3><ul id="ds-chuan-bi">
             <li>Máy tính hoặc iPad sạc đầy, cắm sạc; mạng ổn định.</li>
             <li>Giấy nháp, bút, thước. Viết tay phần cần nộp ảnh.</li>
             <li>Điện thoại hoặc iPad để chụp ảnh bài viết tay.</li>
@@ -501,13 +501,27 @@
       if (d.daNop) { $("nut-vao").textContent = lamLai ? "Xem kết quả các lần" : "Xem kết quả"; }
       else if (d.daBatDau) { $("nut-vao").textContent = lamLai && d.soLanDaNop ? "Làm tiếp lần " + (d.soLanDaNop + 1) : "Làm tiếp bài của bạn"; }
       $("nut-vao").disabled = false; daNopTruoc = d.daNop;
-      if (GIAM_SAT.indexOf(d.loai) !== -1 && !d.daNop && !d.luyenThem) manTruocGio(d);
+      var coTruocGio = GIAM_SAT.indexOf(d.loai) !== -1 && !d.daNop && !d.luyenThem;
+      if (coTruocGio) manTruocGio(d);
+      // Đề có bài nghe: nhắc ở ô “Bạn chuẩn bị”; màn không có ô ấy (làm lại, Tầng 3) thì nhắc trong danh sách cách làm.
+      if (!d.daNop || lamLai) nhacNghe(d, $(coTruocGio ? "ds-chuan-bi" : "luat"));
     }).catch(function (l) {
       $("mo-ta").textContent = ""; baoLoiVao(l.message); $("nut-vao").disabled = true;
       var n = tao("button", "Thử lại", "nut nut-thu-lai"); n.type = "button";
       n.addEventListener("click", function () { location.reload(); });
       $("loi-vao").appendChild(tao("br")); $("loi-vao").appendChild(n);
     });
+  }
+
+  // Đề có bài nghe: nhắc tai nghe và số lượt. Số lượt lấy như khung nghe (soLanNghe, mặc định 2).
+  function nhacNghe(d, ds) {
+    var luot = [];
+    (d.cacPhan || []).forEach(function (p) { (p.nghe || []).forEach(function (n) { n = n || 2; if (luot.indexOf(n) === -1) luot.push(n); }); });
+    if (!luot.length) return;
+    var truoc = ds.id === "ds-chuan-bi" ? ds.children[2] : null;
+    ["Tai nghe: đề này có bài nghe, bạn cắm sẵn để nghe cho rõ nhé.",
+     "Bài nghe chỉ được nghe " + luot.join(" hoặc ") + " lượt. Bạn đọc câu hỏi trước rồi hãy bấm nghe nhé."]
+      .forEach(function (x) { ds.insertBefore(tao("li", x, "nhac-nghe"), truoc); });
   }
 
   // Màn “trước giờ thi”: các phần và số phút; đếm ngược tới giờ mở, nút chỉ bấm được khi đề đã mở.

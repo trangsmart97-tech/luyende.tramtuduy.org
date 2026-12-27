@@ -425,12 +425,13 @@
     "tang3-tuan-2-tieng-viet-1": 1, "tang3-tuan-2-tieng-viet-2": 1, "tang3-tuan-2-khoa-hoc-1": 1, "tang3-tuan-2-dia-ly-1": 1,
     "tang3-tuan-3-toan-1": 1, "tang3-tuan-3-toan-2": 1, "tang3-tuan-3-tieng-anh-1": 1, "tang3-tuan-3-tieng-anh-2": 1,
     "tang3-tuan-3-tieng-viet-1": 1, "tang3-tuan-3-tieng-viet-2": 1, "tang3-tuan-3-khoa-hoc-1": 1, "tang3-tuan-3-lich-su-1": 1,
-    "tang3-tuan-5-tieng-anh-1": 1, "tang3-tuan-5-tieng-anh-2": 1, "tang3-tuan-5-tieng-viet-1": 1, "tang3-tuan-5-tieng-viet-2": 1 };
+    "tang3-tuan-5-tieng-anh-1": 1, "tang3-tuan-5-tieng-anh-2": 1, "tang3-tuan-5-tieng-viet-1": 1, "tang3-tuan-5-tieng-viet-2": 1,
+    "tang3-tuan-5-toan-1": 1, "tang3-tuan-5-toan-2": 1, "tang3-tuan-5-khoa-hoc-1": 1, "tang3-tuan-5-lich-su-1": 1 };
   // Tên món cho phiếu có tiêu đề cũ "Thực chiến" (tên phiếu không nói nội dung): lấy từ bài đọc chính của phiếu.
   var TEN_MON = { "tang3-tuan-1-lich-su-1": "Từ trống đồng đến Bạch Đằng", "tang3-tuan-1-tieng-viet-1": "Không có việc gì khó", "tang3-tuan-1-tieng-viet-2": "Ngày hội đổi sách cũ",
     "tang3-tuan-2-dia-ly-1": "Hai nửa Trái Đất, hai mùa", "tang3-tuan-2-tieng-viet-1": "Bác bàng sân trường", "tang3-tuan-2-tieng-viet-2": "Dòng sông trên bức tranh",
     "tang3-tuan-3-lich-su-1": "Ba lần thắng quân Nguyên", "tang3-tuan-3-tieng-viet-1": "Chợ hoa ngày cuối năm", "tang3-tuan-3-tieng-viet-2": "Lý lẽ và dẫn chứng",
-    "tang3-tuan-5-tieng-viet-1": "Con dốc đá", "tang3-tuan-5-tieng-viet-2": "Hàng ghế cuối xe buýt" };
+    "tang3-tuan-5-tieng-viet-1": "Con dốc đá", "tang3-tuan-5-tieng-viet-2": "Hàng ghế cuối xe buýt", "tang3-tuan-5-lich-su-1": "Từ thời Trần đến Lam Sơn" };
   // Kỹ năng từng buổi, đúng lời cô Trang (12/12): Tiếng Anh thứ Hai, thứ Tư; Tiếng Việt thứ Ba, thứ Năm.
   var KY_NANG = { "Tiếng Anh|1": "Rèn ngữ pháp và dịch thuật", "Tiếng Anh|3": "Rèn từ vựng và đọc hiểu", "Tiếng Việt|2": "Rèn đọc hiểu", "Tiếng Việt|4": "Rèn viết" };
   function kyNang(p) { return KY_NANG[(p.mon || monCua(p)) + "|" + new Date(p.mo).getDay()] || ""; }
@@ -450,7 +451,11 @@
     "tang3-tuan-5-tieng-anh-1": "Đôi ủng nhỏ dính bùn, vài dấu chân bùn và chiếc đồng hồ quả quýt",
     "tang3-tuan-5-tieng-anh-2": "Chiếc phà gỗ nhỏ buộc vào cầu tàu, bên cạnh cốc trà nóng",
     "tang3-tuan-5-tieng-viet-1": "Con dốc nhỏ phủ rêu, bờ đá thấp bên đường và một hòn đá dưới chân dốc",
-    "tang3-tuan-5-tieng-viet-2": "Hàng ghế cuối xe buýt bọc nệm xanh, cửa kính đọng mưa, chiếc ba lô có bình nước vàng" };
+    "tang3-tuan-5-tieng-viet-2": "Hàng ghế cuối xe buýt bọc nệm xanh, cửa kính đọng mưa, chiếc ba lô có bình nước vàng",
+    "tang3-tuan-5-toan-1": "Năm ngôi nhà bánh gừng xếp vòng cung quanh cuốn sách mở giấy trắng",
+    "tang3-tuan-5-toan-2": "Thanh sô-cô-la hình chữ nhật, một dải tách rời bên phải, dải caramel ở cạnh dưới",
+    "tang3-tuan-5-khoa-hoc-1": "Chuông thuỷ tinh đọng giọt nước úp trên bát nước",
+    "tang3-tuan-5-lich-su-1": "Núi đá phủ rêu trong sương, đống lửa nhỏ và bó cọc tre dưới chân núi" };
   function monCua(p) { return String(p.ten || "").split(" · ")[0].trim(); }
   function soPhieu(p) { var m = /Phiếu\s*(\d+)/i.exec(p.ten || ""); return m ? hai(+m[1]) : ""; }
   function logo(mon, lop) { var k = LOGO[mon]; return '<img class="' + (lop || "logo") + '" src="hinh/' + (k ? "mon-" + k + ".webp" : "bieu-tuong-192.png") + '" alt="" width="64" height="64">'; }

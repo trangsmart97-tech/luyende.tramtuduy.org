@@ -339,7 +339,7 @@ var HO_SO = 'https://tramtuduy.org/hoc-sinh/ho-so/' + (BA_ME ? '?ai=ba-me' : '')
 if (KHACH) MA = '';
 else try {
   if (/^[a-z0-9]{24,64}$/.test(MA)) { if (!BA_ME) localStorage.setItem(KHOA_MA, MA); }
-  else MA = localStorage.getItem(KHOA_MA) || '';
+  else MA = BA_ME ? '' : localStorage.getItem(KHOA_MA) || ''; // ba mẹ thiếu mã thì báo, không lấy mã của bạn khác trên cùng thiết bị
 } catch (e) { /* máy chặn lưu: dùng mã trên đường dẫn */ }
 // Khách học thử (Phòng trải nghiệm, QĐ-081, 12/12): đây là chặng 5/6; quay về bản đồ sáu chặng, đánh dấu đã ghé chặng 5.
 if (KHACH) try { var thuDa = ((document.cookie.match(/(?:^|;\s*)ttd-thu-da=([0-9.]*)/) || [])[1] || '').split('.').filter(function(x){ return /^[1-6]$/.test(x); });
@@ -881,12 +881,12 @@ function veGo(){
   var dg = ds.filter(function(i){ return dung(CAU[i]); });
   if (!st.goMo) { st.goMo = true; st.mo = sai.length ? sai[0] : cho.length ? cho[0] : ds.length ? ds[0] : null; }
   var ten = diem ? diem.ten : '';
-  var tieu = !theoDiem ? (ds.length ? 'Những câu con làm chưa đúng' : 'Con đã làm đúng cả phiếu') : (sai.length ? 'Gỡ điểm' : 'Xem lại') + (ten ? ': ' + ten : '');
+  var tieu = !theoDiem ? (sai.length ? 'Những câu con làm chưa đúng' : cho.length ? 'Những câu cô sẽ chấm' : 'Con đã làm đúng cả phiếu') : (sai.length ? 'Gỡ điểm' : 'Xem lại') + (ten ? ': ' + ten : '');
   var dem = 'Phiếu này có ' + ds.length + ' câu về điểm này. ';
   var ketQua = !sai.length ? (cho.length ? '' : (BA_ME ? 'Con làm đúng cả.' : 'Bạn làm đúng cả.')) : (BA_ME ? 'Con' : 'Bạn') + (dg.length ? ' đúng ' + dg.length + ' câu, còn ' + sai.length + ' câu chưa đúng.' : ' chưa đúng ' + sai.length + ' câu.');
   var coGoiMo = sai.some(function(i){ return ct(CAU[i]).goiMo; });
   var loi = BA_ME
-    ? (theoDiem ? '<p>' + dem + ketQua + '</p>' : '') + (sai.length ? '<p>Ba mẹ có thể hỏi con: “Câu này hỏi gì? Con tìm ra đáp án bằng cách nào?” Con nói được thành lời là con đã hiểu.</p>' : '<p>Ba mẹ khen con giúp cô nhé.</p>')
+    ? (theoDiem ? '<p>' + dem + ketQua + '</p>' : '') + (sai.length ? '<p>Ba mẹ có thể hỏi con: “Câu này hỏi gì? Con tìm ra đáp án bằng cách nào?” Con nói được thành lời là con đã hiểu.</p>' : cho.length ? '<p>Câu viết của con chưa khớp câu mẫu. Cô sẽ đọc và chấm; viết đúng ý, đúng ngữ pháp vẫn được điểm.</p>' : '<p>Ba mẹ khen con giúp cô nhé.</p>') + (ds.length ? '<p>Phần giải thích ở mỗi câu viết cho con đọc, nên gọi con là “bạn”.</p>' : '')
     : '<p>' + dem + ketQua + '</p><p>' + (sai.length ? (coGoiMo ? 'Bạn đọc gợi mở, tự làm lại trên giấy nháp, rồi mới xem giải thích nhé.' : 'Bạn đọc giải thích, rồi tự làm lại trên giấy nháp nhé.') : 'Bạn thử nói lại cách làm bằng lời của bạn. Nói được là bạn đã hiểu.') + '</p>';
   function nhom(ten, phu, x){ return x.length ? '<div class="nhom-cau"><h2>' + ten + '<small>' + phu + '</small></h2>' + x.map(function(i){ return veCauSoi(i, false); }).join('') + '</div>' : ''; }
   app.innerHTML =

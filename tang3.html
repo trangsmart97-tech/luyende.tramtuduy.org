@@ -636,7 +636,7 @@ function veCau(){
     }).join('') + '</div><p class="goi-gach">Phương án chắc chắn sai: bấm nút gạch bên phải, hoặc giữ lâu trên phương án.</p>';
   } else if (m.loai === 'viet') {
     traLoi = (m.tuGoiY ? '<p class="goi-y">' + esc(m.tuGoiY) + '</p>' : '') +
-      '<div class="dien viet"><label for="o-dien">Câu của bạn</label><textarea id="o-dien" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="400">' + esc(t.dien) + '</textarea>' +
+      '<div class="dien viet"><label for="o-dien">Câu của bạn</label><textarea id="o-dien" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="1500">' + esc(t.dien) + '</textarea>' +
       (m.toiDaTu ? '<span class="dem-tu" id="dem-tu">' + demTu(t.dien) + ' / ' + m.toiDaTu + ' từ</span>' : '') + '</div>';
   } else {
     traLoi = '<div class="dien"><label for="o-dien">Đáp số của bạn</label><input id="o-dien" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="' + esc(t.dien) + '"></div>';

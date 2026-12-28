@@ -1102,11 +1102,13 @@ function ganGoMoi(lay, bam){
     if (GT.gui) return; G.nm[khoa] = +b.dataset.moiPa; luuGo(); GT.nhac = ''; nhac.hidden = true;
     app.querySelectorAll('[data-moi-pa]').forEach(function(x){ var co = x === b; x.classList.toggle('chon', co); x.setAttribute('aria-pressed', co); }); }; });
   if (o) { o.oninput = function(){ G.nm[khoa] = o.value; luuGo(); GT.nhac = ''; nhac.hidden = true; };
-    o.onkeydown = function(e){ if (e.key === 'Enter' && !e.isComposing) { var b = lay('moi-tra-loi') || lay('moi-tiep'); if (b) { e.preventDefault(); b.click(); } } }; }
+    o.onkeydown = function(e){ if (e.key === 'Enter' && !e.isComposing) { if (e.repeat) { e.preventDefault(); return; } var b = lay('moi-tra-loi') || lay('moi-tiep'); if (b) { e.preventDefault(); b.click(); } } }; }
   bam('moi-tra-loi', function(){
     var t = G.nm[khoa];
     if (GT.gui) return;
     if (c.loai === 'chon' ? typeof t !== 'number' : chuanTram(t) === '') { nhac.textContent = c.loai === 'chon' ? 'Bạn chọn một phương án rồi bấm Trả lời nhé.' : 'Bạn viết câu trả lời vào ô trước nhé.'; nhac.hidden = false; if (o) o.focus(); return; }
+    // Câu điền: gửi lại đúng chữ vừa sai thì không tính là lần hai, để bạn không mất lượt vì bấm nhầm.
+    if (c.loai !== 'chon' && c.lan && chuanTram(t) === chuanTram(c.tra[c.tra.length - 1])) { nhac.textContent = 'Câu trả lời này bạn vừa thử rồi. Bạn sửa lại rồi bấm Trả lời nhé.'; nhac.hidden = false; if (o) o.focus(); return; }
     GT.gui = true; GT.nhac = ''; var nut = lay('moi-tra-loi'); nut.disabled = true; nut.textContent = 'Đang chấm…'; if (o) o.readOnly = true;
     goi('ld_go_tra_loi', { p_kt: DIEM, p_dot: dot, p_cau: id, p_lan: (c.lan || 0) + 1, p_tra: String(t) }).then(function(r){
       GT.gui = false;

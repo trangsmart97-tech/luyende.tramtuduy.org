@@ -312,6 +312,74 @@ a.nut{text-decoration:none}
 /* ô số câu trên thanh ≥ 44px rộng ở điện thoại nhỏ (trước 43px): thu khe giữa các ô */
 .nut-ve{font-weight:600;font-size:16px;color:var(--cham);text-decoration:none}
 @media (max-width:420px){.dai{gap:8px}.cac-vach{gap:3px}}
+
+/* ---------- Gỡ một điểm: ba bước Xem lại · Làm lại · Mở rộng (QĐ-119, cô duyệt 27/12/2026) ---------- */
+.ba-buoc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.ba-buoc button{width:100%;height:100%;min-height:60px;padding:10px 16px;text-align:left;border-radius:14px;border:1.5px solid var(--cham);background:#fff;color:var(--cham);line-height:1.35}
+.ba-buoc b{display:block}
+.ba-buoc .xong button{background:var(--tim-nhat);border-color:#A795C9}
+.ba-buoc .nay button{background:var(--tim);border-color:var(--tim);color:#fff}
+.go-kien{display:flex;align-items:center;gap:16px;margin-top:20px}
+.go-kien img{width:auto;height:84px;flex:none}
+.go-kien p{margin:0;background:var(--tim-nhat);border-radius:16px;padding:12px 16px}
+.go-tom{display:flex;align-items:center;gap:20px;margin-top:18px;background:#fff;border:1px solid var(--vien);border-radius:20px;padding:18px 24px}
+.go-tom img{width:auto;height:92px;flex:none}
+.go-tom dl{margin:0;flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
+.go-tom dt{font-weight:600;color:var(--cham)}
+.go-tom dd{margin:0}
+.go-khoi{background:#fff;border:1px solid var(--vien);border-radius:20px;padding:22px 24px;margin-top:18px}
+.go-khoi h2{margin:0 0 10px}
+.go-khoi h2:focus,#go-bao:focus{outline:none}
+.go-khoi .de{margin:0 0 6px}
+.go-khoi .dich{margin:0 0 14px}
+.go-khoi .cac-pa{margin-top:16px}
+.go-khoi .hang{grid-template-columns:minmax(0,1fr)}
+.go-khoi .dien{margin-top:16px}
+.go-khoi .so{margin-top:16px}
+.go-khoi .pa:disabled{cursor:default;color:var(--chu)}
+.go-khoi .pa.sai{border-color:var(--cat);background:var(--sai-nen)}
+.go-khoi .pa.dung{border-color:var(--dung);background:var(--dung-nen)}
+.go-chon{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.go-chon button{min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--vien);background:#fff;color:var(--cham);font-weight:600}
+.go-chon button[aria-pressed="true"]{border-color:var(--cham);background:var(--tim-nhat)}
+.go-bao{border-radius:16px;padding:14px 18px;margin-top:18px}
+.go-bao b{display:block}
+.go-bao+.giai{margin-top:16px}
+.go-bao p{margin:6px 0 0}
+.go-bao.d{background:var(--dung-nen)}
+.go-bao.s{background:var(--sai-nen)}
+.go-bao.g{background:var(--kem);border:1px solid var(--cat)}
+.go-cham{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--nhat)}
+.go-cham i{width:26px;height:10px;border-radius:5px;background:#E4DCCF}
+.go-cham i.d{background:#4E9A66}.go-cham i.s{background:var(--cat)}.go-cham i.n{background:var(--tim)}
+.go-nuts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.go-khoi details.ly{margin-top:16px;border-top:1px dashed var(--vien);padding-top:8px}
+.go-khoi details.ly summary{cursor:pointer;color:var(--cham);font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.go-khoi details.ly summary::-webkit-details-marker{display:none}
+.go-khoi details.ly summary::before{content:"+"}
+.go-khoi details.ly[open] summary::before{content:"–"}
+.go-khoi details.ly .ly-do{margin-top:4px;padding-top:0;border-top:0}
+.go-bai{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--vien)}
+.go-bai:first-of-type{border-top:0;padding-top:4px}
+.go-bai>div{flex:1 1 280px;min-width:0}
+.go-bai b{display:block}
+.go-hien{animation:go-hien .35s ease-out}
+@keyframes go-hien{from{transform:translateY(6px)}to{transform:none}}
+/* Cả trang Gỡ điểm chỉ dùng BỐN cỡ chữ, hai độ đậm 400 và 600 (cô Trang 28/12/2026), giống khung "Cần gỡ" ở Hồ sơ:
+   c1 tên trang · c2 đề bài, phương án, tên khối · c3 lời đọc, nút · c4 chú thích. Thêm chữ mới thì chọn một trong bốn cỡ này. */
+.soi.go{--c1:26px;--c2:20px;--c3:17px;--c4:15px}
+.soi.go .nut-ve,.soi.go .than,.soi.go .than *:not(sup):not(sub){font-size:var(--c3)}
+.soi.go .than{line-height:1.55}
+.soi.go .than :is(h1,h2,h3,b,strong,summary){font-weight:600}
+.soi.go .than h1:not(sup):not(sub){font-size:var(--c1);line-height:1.3;margin:2px 0 0}
+.soi.go .than :is(h2,.de,.pa,.pa .noi,.dien input,.dien textarea):not(sup):not(sub){font-size:var(--c2)}
+.soi.go .than :is(.de,.pa .noi,.dien textarea){line-height:1.45}
+.soi.go .than .de *:not(sup):not(sub),.soi.go .than .pa .noi *:not(sup):not(sub){font-size:inherit}
+.soi.go .than :is(small,.nhan,.go-cham,.go-cham *,.go-chu):not(sup):not(sub){font-size:var(--c4)}
+.soi.go .than .nhan{font-weight:400;background:none;padding:0;color:var(--nhat)}
+.soi.go .than .go-chu{color:var(--nhat);margin:10px 0 0}
+@media (max-width:600px){.soi.go{--c1:22px;--c2:18px;--c3:16px;--c4:14px}.go-tom{padding:16px;gap:14px;align-items:flex-start}.go-tom img{height:60px}.go-tom dl{grid-template-columns:minmax(0,1fr);gap:0}.go-tom dd+dt{margin-top:8px}.ba-buoc button{padding:8px 4px;text-align:center}.ba-buoc small{display:none}.go-khoi{padding:18px 16px}.go-kien img{height:60px}.go-nuts .nut,.go-bai .nut{width:100%}.go-bai>div{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.go-hien{animation:none}}
 </style>
 <!-- Nút "Cần giúp? Nhắn cô Trang" chung (phản hồi học sinh 13/12): chỉ lấy nút, không lấy thanh công cụ -->
 <link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
@@ -321,6 +389,7 @@ a.nut{text-decoration:none}
 <main id="app" aria-live="polite"><section class="bao" id="man-tai"><div class="hop-cho"><p>Đang mở bài…</p></div></section></main>
 <script src="cau-hinh.js"></script>
 <script src="may-hoc.js"></script>
+<script src="cot-loi-diem.js"></script>
 <script>
 (function(){
 'use strict';
@@ -813,8 +882,9 @@ function nhanKetQua(k){
   Object.keys(k.soLoi || {}).forEach(function(id){ st.lyDo[id] = k.soLoi[id].lyDo; st.soLoi[id] = k.soLoi[id].daChep; });
   ve(); scrollTo(0,0);
 }
-function docUi(loai){ try { return JSON.parse(localStorage.getItem('luyende-t3-' + loai + ':' + MA_DE + ':' + (KQ ? KQ.lan : 0)) || '{}'); } catch (e) { return {}; } }
-function ghiUi(loai, gt){ try { localStorage.setItem('luyende-t3-' + loai + ':' + MA_DE + ':' + (KQ ? KQ.lan : 0), JSON.stringify(gt)); } catch (e) {} }
+function khoaUi(loai){ return 'luyende-t3-' + loai + ':' + MA_DE + ':' + MA.slice(0,8) + ':' + (KQ ? KQ.lan : 0); }   // tách từng bạn: anh chị em dùng chung một máy
+function docUi(loai){ try { return JSON.parse(localStorage.getItem(khoaUi(loai)) || '{}'); } catch (e) { return {}; } }
+function ghiUi(loai, gt){ try { localStorage.setItem(khoaUi(loai), JSON.stringify(gt)); } catch (e) {} }
 
 // ========== 4. CHỜ CẢ LỚP ==========
 var henCho = null;
@@ -869,39 +939,241 @@ function loiOng(lanDau){
   var moi = sai.length ? (lanDau ? 'Khi đã hiểu, bạn làm lại lần 2 để luyện thêm nhé.' : 'Bạn làm thêm một lần nữa khi sẵn sàng.') : '';
   return '<p>' + khen + '</p><p>' + sua + '</p>' + (moi ? '<p>' + moi + '</p>' : '');
 }
-// ---------- Gỡ một điểm (QĐ-119): chỉ những câu của điểm ấy, câu chưa đúng lên trước ----------
+// ---------- Gỡ một điểm (QĐ-119): ba bước Xem lại · Làm lại · Mở rộng, bước nào cũng bấm được ----------
 // Trả false khi không có gì để lọc (điểm lạ, kho chưa gửi mã điểm): bạn thấy Soi lại cả phiếu như cũ.
+// "Đã gỡ" do Trạm tính (noi_bo.ld_diem_kt), trang này không tự ghi: Làm lại ở đây chỉ để luyện, kết quả giữ trên trình duyệt.
+var goHien = false;                            // chỉ chuyển động nhẹ lúc sang bước khác
+var G = null;                                  // bước đang mở, bài làm dở
+var CL = { ds:null, loi:false, dang:false };   // các bài Cốt lõi đang mở của bạn (ld_danh_sach)
+var TEN_MON_CL = { 'toan':'Toán', 'tieng-viet':'Tiếng Việt', 'tieng-anh':'Tiếng Anh', 'khoa-hoc':'Khoa học', 'ls-dl':'Lịch sử và Địa lý' };
+function ai(ban, con){ return BA_ME ? con : ban; }
+// Lần đang làm dở (đã nộp rồi thì thôi) và lần kế tiếp: đang dở lần nào thì làm tiếp lần ấy.
+function lanDo(){ var l = V.dangLam; return l && !(KQ.cacLan || []).some(function(x){ return x.lan === l; }) ? l : null; }
+function lanSau(){ return lanDo() || (KQ.cacLan || []).length + 1; }
+function khoaGo(){ return 'go-' + DIEM + (BA_ME ? '-ba-me' : ''); }   // ba mẹ bấm thử không đè lên bài của con trên cùng một máy
+function luuGo(){ ghiUi(khoaGo(), G); }
+function cauTheoId(id){ return CAU.filter(function(c){ return c.m.id === id; })[0]; }
+function tuSo(c){ return c.m.loai === 'viet' || choCham(c); }          // câu viết: bạn tự so với câu mẫu, không ghi đúng sai
+// So chữ giống Trạm (noi_bo.ld_chuan, ld_chuan_cau).
+function chuanTram(s, viet){
+  var x = String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[‘’]/g, "'").replace(/^[\s.,;:!?"'“”()]+|[\s.,;:!?"'“”()]+$/g, '').replace(/\s+/g, ' ');
+  if (viet) x = x.replace(/[,;:!?"“”]/g, ' ').replace(/(^|[^0-9])\./g, '$1 ').replace(/\.(?![0-9])/g, ' ').replace(/ +/g, ' ').trim();
+  return /^-?[0-9]+,[0-9]+$/.test(x) ? x.replace(',', '.') : x;
+}
+function khopTram(c, t){
+  if (c.m.loai === 'chon') return Number(t) === ct(c).dapAn;
+  var v = c.m.loai === 'viet', x = chuanTram(t, v);
+  return x !== '' && [].concat(ct(c).dapAn || []).some(function(d){ return chuanTram(d, v) === x; });
+}
+function gomGo(){
+  var ds = CAU.filter(function(c){ return (ct(c).diemKT || []).indexOf(DIEM) >= 0; });
+  return { ds: ds, sai: ds.filter(function(c){ return !dung(c) && !choCham(c); }), cho: ds.filter(function(c){ return !dung(c) && choCham(c); }), dg: ds.filter(dung) };
+}
+// Câu để làm lại: hết các câu chưa đúng; chưa đủ 3 thì thêm câu đã đúng của cùng điểm này.
+function cauLamLai(n){
+  var them = n.cho.concat(n.dg.filter(function(c){ return c.m.loai !== 'viet'; })), ds = n.sai.slice();
+  while (ds.length < 3 && them.length) ds.push(them.shift());
+  if (!ds.length) ds = n.dg;
+  return ds.map(function(c){ return c.m.id; });
+}
+function docGo(n){
+  var g = docUi(khoaGo()) || {}, l = g.l, hop = {};
+  n.ds.forEach(function(c){ hop[c.m.id] = 1; });
+  if (!l || !Array.isArray(l.ds) || !l.ds.length || !l.ds.every(function(id){ return hop[id]; }) || !l.kq || !l.nhap || !(l.i >= 0)) l = { ds: cauLamLai(n), i: 0, kq: {}, nhap: {}, vong: 1 };
+  return { buoc: [1,2,3].indexOf(g.buoc) >= 0 ? g.buoc : 1, xem: 0, xong1: !!g.xong1, xong2: !!g.xong2, l: l, ly: {} };
+}
+function tenCauGo(c){ return 'Câu ' + esc(c.nhan) + (nhieuPhan() ? ' · ' + esc(c.phan.ten) : ''); }
+function deGo(c){
+  var de = tachDe(c.m.cau);
+  return (c.doan ? doanHtml(c.doan, true) : '') + '<p class="de">' + esc(de.chinh) + '</p>' + (de.dich ? '<p class="dich">' + esc(de.dich) + '</p>' : '') +
+    (c.m.hinh ? hinhHtml(c.m, ' style="max-width:520px"') : '') + (c.m.tuGoiY ? '<p class="goi-y">' + esc(c.m.tuGoiY) + '</p>' : '');
+}
+function kienGo(anh, loi){ return '<div class="go-kien"><img src="hinh/' + anh + '-340.webp" alt="Nhà thám hiểm nhí Kiên"><p>' + loi + '</p></div>'; }
+// Khung tóm tắt: đang vướng ở đâu, cần làm gì. Mỗi dòng một ý ngắn.
+function tomGo(anh, alt, dong){ return '<div class="go-tom"><img src="hinh/' + anh + '" alt="' + alt + '"><dl>' + dong.map(function(d){ return '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'; }).join('') + '</dl></div>'; }
+function tomBuocMot(n){
+  var t = n.ds.length, ai1 = ai('Bạn', 'Con'), dong;
+  if (n.sai.length) dong = [
+    [ai('Đang vướng', 'Con đang vướng'), ai1 + ' làm chưa đúng ' + n.sai.length + (t > n.sai.length ? ' trên ' + t : '') + ' câu về điểm này.'],
+    [ai('Cần làm', 'Con cần làm'), ai('Đọc lời giải từng câu, rồi tự làm lại.', 'Đọc lời giải, tự làm lại, rồi thử bài mới.')]];
+  else if (n.cho.length) dong = [['Kết quả', 'Câu viết của ' + ai('bạn', 'con') + ' đang chờ cô chấm.'], [ai('Cần làm', 'Con cần làm'), 'Đọc câu mẫu và lời giải trong lúc chờ.']];
+  else dong = [['Kết quả', ai1 + ' làm đúng cả ' + t + ' câu về điểm này.'], [ai('Cần làm', 'Con cần làm'), 'Nói lại cách làm bằng lời của ' + ai('bạn', 'con') + '.']];
+  if (BA_ME) dong.push(['Ba mẹ giúp con', 'Hỏi con: “Câu này hỏi gì? Con làm thế nào để ra đáp án?”']);
+  return BA_ME ? tomGo('ong-tram-tu-duy-256.webp', 'Ong Vàng', dong) : tomGo('kien-vay-tay.webp', 'Nhà thám hiểm nhí Kiên', dong);
+}
+function giaiGo(c, chuBan){
+  var x = ct(c), g = tachGiai(x.giaiThich || ''), khac = Object.keys(g.pa).filter(function(k){ return k !== chuBan; });
+  return '<div class="giai">' + (g.chinh ? '<p><b>Lời giải:</b> ' + esc(g.chinh) + '</p>' : '') +
+    (chuBan && g.pa[chuBan] ? '<p class="pa-ban"><b>Vì sao ' + chuBan + ' chưa đúng?</b> ' + esc(g.pa[chuBan]) + '</p>' : '') +
+    (khac.length ? '<details><summary>Vì sao các phương án khác chưa đúng</summary>' + khac.map(function(k){ return '<p><b>' + k + '.</b> ' + esc(g.pa[k]) + '</p>'; }).join('') + '</details>' : '') +
+    (x.meo ? '<p class="meo"><b>Mẹo:</b> ' + esc(x.meo) + '</p>' : '') + '</div>';
+}
 function veGo(){
-  var diem = DIEM && (DE.diemKT || []).filter(function(x){ return x.ma === DIEM; })[0];
-  var ds = DIEM ? CAU.map(function(c, i){ return i; }).filter(function(i){ return (ct(CAU[i]).diemKT || []).indexOf(DIEM) >= 0; }) : [];
-  var theoDiem = ds.length > 0;
-  if (!theoDiem) { if (!BA_ME) return false; ds = CAU.map(function(c, i){ return i; }).filter(function(i){ return !dung(CAU[i]); }); }
-  var sai = ds.filter(function(i){ return !dung(CAU[i]) && !choCham(CAU[i]); });
-  var cho = ds.filter(function(i){ return !dung(CAU[i]) && choCham(CAU[i]); });
-  var dg = ds.filter(function(i){ return dung(CAU[i]); });
-  if (!st.goMo) { st.goMo = true; st.mo = sai.length ? sai[0] : cho.length ? cho[0] : ds.length ? ds[0] : null; }
-  var ten = diem ? diem.ten : '';
-  var tieu = !theoDiem ? (sai.length ? 'Những câu con làm chưa đúng' : cho.length ? 'Những câu cô sẽ chấm' : 'Con đã làm đúng cả phiếu') : (sai.length ? 'Gỡ điểm' : 'Xem lại') + (ten ? ': ' + ten : '');
-  var dem = 'Phiếu này có ' + ds.length + ' câu về điểm này. ';
-  var ketQua = !sai.length ? (cho.length ? '' : (BA_ME ? 'Con làm đúng cả.' : 'Bạn làm đúng cả.')) : (BA_ME ? 'Con' : 'Bạn') + (dg.length ? ' đúng ' + dg.length + ' câu, còn ' + sai.length + ' câu chưa đúng.' : ' chưa đúng ' + sai.length + ' câu.');
-  var coGoiMo = sai.some(function(i){ return ct(CAU[i]).goiMo; });
-  var loi = BA_ME
-    ? (theoDiem ? '<p>' + dem + ketQua + '</p>' : '') + (sai.length ? '<p>Ba mẹ có thể hỏi con: “Câu này hỏi gì? Con tìm ra đáp án bằng cách nào?” Con nói được thành lời là con đã hiểu.</p>' : cho.length ? '<p>Câu viết của con chưa khớp câu mẫu. Cô sẽ đọc và chấm; viết đúng ý, đúng ngữ pháp vẫn được điểm.</p>' : '<p>Ba mẹ khen con giúp cô nhé.</p>') + (ds.length ? '<p>Phần giải thích ở mỗi câu viết cho con đọc, nên gọi con là “bạn”.</p>' : '')
-    : '<p>' + dem + ketQua + '</p><p>' + (sai.length ? (coGoiMo ? 'Bạn đọc gợi mở, tự làm lại trên giấy nháp, rồi mới xem giải thích nhé.' : 'Bạn đọc giải thích, rồi tự làm lại trên giấy nháp nhé.') : 'Bạn thử nói lại cách làm bằng lời của bạn. Nói được là bạn đã hiểu.') + '</p>';
+  var n = gomGo();
+  if (!DIEM || !n.ds.length) return BA_ME ? veGoBaMe() : false;
+  if (!G) G = docGo(n);
+  var diem = (DE.diemKT || []).filter(function(x){ return x.ma === DIEM; })[0], ten = diem ? diem.ten : '';
+  var soLam = G.l.ds.length;
+  var buoc = [['Xem lại', n.sai.length ? 'Câu đã sai và lời giải' : 'Câu đã làm và lời giải', G.xong1], ['Làm lại', 'Tự làm ' + soLam + ' câu', G.xong2], ['Mở rộng', 'Câu thử thách', false]];
+  app.innerHTML =
+  '<section class="soi go" id="man-go">' +
+    '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a><a class="nut-ve" href="' + HO_SO + '">← ' + ai('Hồ sơ của bạn', 'Hồ sơ của con') + '</a></div></div>' +
+    '<div class="than">' +
+      '<span class="nhan">' + esc(MON) + ' · ' + esc(TEN_BAI) + '</span><h1>' + (n.sai.length ? 'Gỡ điểm' : 'Xem lại') + (ten ? ': ' + esc(ten) : '') + '</h1>' +
+      '<ol class="ba-buoc" aria-label="Ba bước">' + buoc.map(function(b, i){ var nayDay = G.buoc === i + 1;
+        return '<li class="' + (nayDay ? 'nay' : b[2] ? 'xong' : '') + '"><button data-buoc="' + (i + 1) + '"' + (nayDay ? ' aria-current="step"' : '') + '><b>' + (i + 1) + '. ' + b[0] + (b[2] ? ' ✓' : '') + '</b><small>' + b[1] + '</small></button></li>'; }).join('') + '</ol>' +
+      '<div id="go-than"' + (goHien ? ' class="go-hien"' : '') + '>' + (G.buoc === 1 ? goXem(n) : G.buoc === 2 ? goLam(n) : goMoRong(n)) + '</div>' +
+      '<div class="soi-chan"><a class="nut" id="ve-ho-so" href="' + HO_SO + '">' + ai('Về Hồ sơ', 'Về Hồ sơ của con') + '</a>' + ai('<button class="nut" id="ca-phieu">Xem cả phiếu</button>', '') + '</div>' +
+      '<p class="loi-nho" id="loi-soi" role="alert" hidden></p>' +
+    '</div>' +
+  '</section>';
+  goHien = false;
+  ganCauSoi();
+  ganGo(n);
+  return true;
+}
+function sangBuoc(b){ G.buoc = b; goHien = true; luuGo(); veSoi(); scrollTo(0,0); var h = document.querySelector('#go-than h2'); if (h) h.focus({ preventScroll:true }); }
+
+// Bước 1: từng câu một, câu chưa đúng lên trước.
+function goXem(n){
+  var ds = n.sai.length ? n.sai.concat(n.cho) : n.cho.concat(n.dg), i = Math.min(G.xem, ds.length - 1), c = ds[i], m = c.m, t = st.tl[m.id], d = dung(c), cc = choCham(c);
+  var chuBan = m.loai === 'chon' && t.chon !== null && !d ? CHU[t.chon] : null;
+  var h = tomBuocMot(n);
+  h += '<div class="go-khoi"><h2 tabindex="-1">' + 'Câu ' + (cc && !d ? 'cô sẽ chấm' : ai('bạn', 'con') + (d ? ' đã làm đúng' : ' làm chưa đúng')) + '</h2>' +
+    (ds.length > 1 ? '<div class="go-chon" role="group" aria-label="Chọn câu để xem">' + ds.map(function(x, k){ return '<button data-xem="' + k + '" aria-pressed="' + (k === i) + '">' + tenCauGo(x) + '</button>'; }).join('') + '</div>' : '<div class="go-cham">' + tenCauGo(c) + '</div>') +
+    deGo(c) +
+    '<div class="so"><div class="ban' + (d || cc ? ' dung' : '') + '"><small>' + ai('Bạn', 'Con') + ' trả lời</small>' + esc(banChonChu(c)) + '</div><div class="da"><small>' + (m.loai === 'viet' ? 'Câu mẫu' : 'Đáp án') + '</small>' + esc(dapAnChu(c)) + '</div></div>' +
+    (cc ? '<p class="ghi">Câu của ' + ai('bạn', 'con') + ' chưa khớp câu mẫu nào. Cô sẽ đọc và chấm; viết đúng ý, đúng ngữ pháp vẫn được điểm.</p>' : '') +
+    giaiGo(c, chuBan);
+  if (!d && !cc && !BA_ME) h += '<details class="ly" data-ly-mo="' + m.id + '"' + (G.ly[m.id] || st.lyDo[m.id] ? ' open' : '') + '><summary>' + (st.soLoi[m.id] ? '✓ Đã chép vào sổ lỗi' : 'Ghi câu này vào sổ lỗi') + '</summary><div class="ly-do"><p>Vì sao câu này bạn chưa đúng? Bạn chọn một lý do.</p><div class="cac-ly-do">' +
+    LY_DO.map(function(l){ return '<button data-ly="' + l + '" data-id="' + m.id + '" aria-pressed="' + (st.lyDo[m.id] === l) + '">' + l + '</button>'; }).join('') + '</div>' +
+    (st.soLoi[m.id] ? '<span class="da-chep">✓ Đã chép vào sổ lỗi</span>' : '<button class="nut" data-chep="' + m.id + '"' + (st.lyDo[m.id] ? '' : ' disabled') + '>Chép vào sổ lỗi</button>') + '</div></details>';
+  var con = i < ds.length - 1;
+  return h + '<div class="go-nuts">' + (con ? '<button class="nut chinh" data-xem="' + (i + 1) + '">Xem câu tiếp theo</button>' : '') + '<button class="nut' + (con ? '' : ' chinh') + '" id="go-hieu">' + ai('Mình hiểu rồi, tự làm lại', 'Xem bước Làm lại') + '</button></div>' + ai('', '<p class="go-chu">Lời giải viết cho con đọc, nên gọi con là “bạn”.</p>') + '</div>';
+}
+
+// Bước 2: tự làm lại, mỗi câu hai lượt thử.
+function goLam(n){
+  var l = G.l, tong = l.ds.length;
+  if (l.i >= tong) return goLamXong(n);
+  var id = l.ds[l.i], c = cauTheoId(id), m = c.m, k = l.kq[id] || { n: 0 }, x = ct(c), xong = !!k.r, nhap = l.nhap[id], viet = tuSo(c);
+  var cham = '<div class="go-cham"><span>Câu ' + (l.i + 1) + ' trên ' + tong + '</span>' + l.ds.map(function(y, j){ var r = (l.kq[y] || {}).r; return '<i class="' + (r === 'd' || r === 'v' ? 'd' : r === 's' ? 's' : j === l.i ? 'n' : '') + '"></i>'; }).join('') + '</div>';
+  var o = '';
+  if (m.loai === 'chon') {
+    o = '<div class="cac-pa" role="group" aria-label="Các phương án">' + m.luaChon.map(function(p, j){
+      var daThu = (k.t || []).indexOf(j) >= 0, lop = xong && j === x.dapAn ? ' dung' : daThu ? ' sai' : nhap === j ? ' chon' : '';
+      return '<div class="hang"><button class="pa' + lop + '" aria-pressed="' + (xong ? (k.r === 'd' ? j === x.dapAn : daThu) : nhap === j) + '" data-go-pa="' + j + '"' + (xong || daThu ? ' disabled' : '') + '><span class="chu">' + CHU[j] + '</span><span class="noi">' + esc(p) + '</span></button></div>'; }).join('') + '</div>';
+  } else if (m.loai === 'viet') {
+    o = '<div class="dien viet"><label for="go-o">Câu của ' + ai('bạn', 'con') + '</label><textarea id="go-o" rows="3" autocomplete="off" spellcheck="false" maxlength="1500"' + (xong ? ' readonly' : '') + '>' + esc(nhap || '') + '</textarea></div>' + (m.toiDaTu ? '<p class="goi-y">' + ai('Bạn', 'Con') + ' viết nhiều nhất ' + Number(m.toiDaTu) + ' từ.</p>' : '');
+  } else {
+    o = '<div class="dien"><label for="go-o">Đáp số của ' + ai('bạn', 'con') + '</label><input id="go-o" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="' + esc(nhap || '') + '"' + (xong ? ' readonly' : '') + '></div>';
+  }
+  var bao = '', chuBan = m.loai === 'chon' && k.t && k.t.length ? CHU[k.t[k.t.length - 1]] : null;
+  if (k.r === 'd') bao = '<div class="go-bao d"><b>' + ai('Đúng rồi, bạn giỏi lắm!', 'Đúng rồi!') + '</b></div>' + giaiGo(c, null);
+  else if (k.r === 'v') bao = '<div class="go-bao g"><b>' + ai('Bạn', 'Con') + ' so câu của mình với câu mẫu nhé.</b><p>Câu mẫu: ' + esc(dapAnChu(c)) + '</p><p>Viết khác câu mẫu mà đúng ý, đúng ngữ pháp vẫn được.</p></div>' + giaiGo(c, null);
+  else if (k.r === 's') bao = '<div class="go-bao g"><b>Mình cùng xem lời giải nhé.</b><p>Đáp án: ' + esc(dapAnChu(c)) + '</p></div>' + giaiGo(c, chuBan);
+  else if (k.n === 1) bao = '<div class="go-bao s"><b>Chưa đúng, ' + ai('bạn', 'con') + ' còn một lần thử nữa.</b><p>' + (x.goiMo ? 'Gợi ý: ' + esc(x.goiMo) : ai('Bạn', 'Con') + ' đọc lại đề thật chậm, gạch chân điều đề hỏi, rồi làm lại nhé.') + '</p></div>';
+  else if (k.gy && x.goiMo) bao = '<div class="go-bao g"><b>Gợi ý</b><p>' + esc(x.goiMo) + '</p></div>';
+  var nut = xong ? '<button class="nut chinh" id="go-tiep">' + (l.i < tong - 1 ? 'Câu tiếp theo' : 'Xem kết quả') + '</button>'
+    : '<button class="nut chinh" id="go-tra-loi">' + (viet ? 'So với câu mẫu' : 'Trả lời') + '</button>' + (!k.n && !k.gy && x.goiMo ? '<button class="nut" id="go-goi-y">Xem gợi ý</button>' : '');
+  return (l.i === 0 && !k.n && !xong ? (BA_ME ? '<div class="go-bao g"><b>Con tự làm lại, mỗi câu được thử hai lần.</b><p>Ba mẹ bấm thử được, không ghi vào hồ sơ của con.</p></div>'
+      : kienGo('kien-lam-tiep', 'Bạn làm ra giấy nháp nhé! Mỗi câu được thử hai lần, không tính điểm.')) : '') +
+    '<div class="go-khoi"><h2 tabindex="-1">Tự làm lại</h2>' + cham + deGo(c) + o + '<div role="status" id="go-bao" tabindex="-1">' + bao + '</div><p class="loi-nho" id="go-nhac" role="alert" hidden></p><div class="go-nuts">' + nut + '</div></div>';
+}
+function goLamXong(){
+  var l = G.l, sai = l.ds.filter(function(id){ return (l.kq[id] || {}).r === 's'; }), viet = l.ds.filter(function(id){ return (l.kq[id] || {}).r === 'v'; }).length, dg = l.ds.length - sai.length - viet, B = ai('Bạn', 'Con');
+  var kq = [dg ? B + ' tự làm đúng ' + dg + ' câu.' : '', viet ? B + ' đã viết lại và so ' + viet + ' câu với câu mẫu.' : '', sai.length ? 'Còn ' + sai.length + ' câu cần làm lại.' : ''].filter(Boolean).join(' ');
+  if (!sai.length) return kienGo('kien-khen', dg ? 'Tuyệt vời, ' + ai('bạn', 'con') + ' làm được rồi!' : ai('Bạn', 'Con') + ' đã chịu khó viết lại, hay lắm!') +
+    '<div class="go-khoi"><h2 tabindex="-1">' + B + ' đã làm lại xong</h2><p>' + kq + '</p><p>Bước cuối: thử điểm này trong một bài mới.</p><div class="go-nuts"><button class="nut chinh" data-buoc="3">Nhận thử thách</button><button class="nut" id="go-tu-dau">Làm lại từ đầu</button></div></div>';
+  return kienGo('kien-tuoi-cay', 'Hiểu thêm từng câu là tiến bộ rồi!') +
+    '<div class="go-khoi"><h2 tabindex="-1">' + B + ' đang tiến gần hơn</h2><p>' + kq + '</p>' + (l.vong > 1 ? '<p>Buổi học tới, ' + ai('bạn', 'con') + ' hỏi cô Nguyên câu này nhé.</p>' : '<p>' + B + ' xem lại lời giải, rồi thử lần nữa nhé.</p>') +
+    '<div class="go-nuts"><button class="nut chinh" id="go-lai-sai">Làm lại ' + sai.length + ' câu này</button><button class="nut" data-buoc="1">Xem lại lời giải</button></div></div>';
+}
+
+// Bước 3: bài Cốt lõi có câu về điểm này; luôn có thêm đường làm lại cả phiếu.
+function baiMoRong(){
+  var map = window.COT_LOI_DIEM || {}, gio = nay();
+  return (CL.ds || []).filter(function(d){ return d && map[d.ma] && map[d.ma][DIEM] && !(d.dong <= gio); }).map(function(d){
+    var p = d.ma.match(/^cot-loi-tuan-(\d+)-(.+)$/) || [];
+    return { ma: d.ma, ten: 'Cốt lõi tuần ' + p[1] + ' · ' + (TEN_MON_CL[p[2]] || ''), so: map[d.ma][DIEM], mo: d.mo, daMo: d.mo <= gio, daNop: !!d.daNop };
+  }).sort(function(a, b){ return (b.daMo - a.daMo) || (a.daNop - b.daNop) || (b.so - a.so) || (a.mo - b.mo); });
+}
+function goMoRong(n){
+  var coMap = Object.keys(window.COT_LOI_DIEM || {}).some(function(k){ return window.COT_LOI_DIEM[k][DIEM]; });
+  if (!CL.ds && !CL.loi && coMap) { taiCotLoi(); return '<div class="go-khoi"><h2 tabindex="-1">Thử thách mở rộng</h2><p role="status">Kiên đang tìm bài có điểm này cho ' + ai('bạn', 'con') + '…</p></div>'; }
+  var bai = baiMoRong(), coMo = bai.some(function(b){ return b.daMo; }), lan = lanSau(), doLan = !!lanDo();
+  var h = BA_ME ? '<div class="go-bao g"><b>Con thử điểm này trong một bài mới.</b><p>Con vào bài bằng tài khoản của con. Trong một bài, con làm đúng hết các câu về điểm này là “Đã gỡ”.</p></div>'
+    : kienGo('kien-buoc-vao', 'Bạn chọn một bài. Làm đúng hết các câu về điểm này là “Đã gỡ”!');
+  h += '<div class="go-khoi"><h2 tabindex="-1">Thử thách mở rộng</h2>' +
+    (CL.loi ? '<p>Trang chưa lấy được danh sách bài Cốt lõi. <button class="nut" id="go-tai-lai">Thử lại</button></p>' : '');
+  var chinh = false;
+  h += bai.map(function(b){
+    var nut = '';
+    if (b.daMo && !BA_ME) { nut = '<a class="nut' + (chinh ? '' : ' chinh') + '" data-cot-loi="' + b.ma + '" href="thi.html?de=' + encodeURIComponent(b.ma) + '&ma=' + encodeURIComponent(MA) + '">' + (b.daNop ? 'Làm thêm lần nữa' : 'Vào làm') + '</a>'; chinh = true; }
+    return '<div class="go-bai"><div><b>' + esc(b.ten) + '</b>' + b.so + ' câu về điểm này.' + (!b.daMo ? ' Mở lúc ' + gioThuNgay(b.mo) + '.' : b.daNop ? ai(' Bạn đã nộp, vẫn làm lại được.', ' Con đã nộp, vẫn làm lại được.') : '') + '</div>' + nut + '</div>'; }).join('');
+  h += '<div class="go-bai"><div><b>' + (doLan ? 'Làm tiếp phiếu này, lần ' : 'Làm lại cả phiếu, lần ') + lan + '</b>' + (doLan ? ai('Bạn đang làm dở. ', 'Con đang làm dở. ') : '') + n.ds.length + ' câu về điểm này, trong ' + N + ' câu của phiếu. Kết quả lần 1 giữ nguyên.</div>' + (BA_ME ? '' : '<button class="nut' + (coMo ? '' : ' chinh') + '" id="go-lan-moi">' + (doLan ? 'Làm tiếp' : 'Làm lại cả phiếu') + '</button>') + '</div>';
+  return h + '</div>';
+}
+function taiCotLoi(){
+  if (CL.dang) return; CL.dang = true; CL.loi = false;
+  goi('ld_danh_sach', { p_de: undefined }).then(function(d){ CL.ds = (d && d.deThi) || []; }, function(){ CL.loi = true; })
+  .then(function(){ CL.dang = false; if (G && G.buoc === 3 && document.getElementById('man-go')) veSoi(); });
+}
+
+function ganGo(n){
+  var l = G.l, lay = function(id){ return document.getElementById(id); };
+  function bam(id, f){ var b = lay(id); if (b) b.onclick = f; }
+  // Vẽ lại xong đưa con trỏ bàn phím về đúng chỗ, để bạn dùng bàn phím hay trình đọc màn hình làm tiếp được ngay.
+  function veLai(len){ luuGo(); veSoi(); var h = len ? document.querySelector('#go-than h2') : lay('go-tiep') || lay('go-o') || lay('go-bao'); if (h) h.focus({ preventScroll:true }); if (len) scrollTo(0,0); }
+  function lam(ds, vong){ var nhap = {}; G.l = { ds: ds, i: 0, kq: {}, nhap: nhap, vong: vong }; G.buoc = 2; veLai(true); }
+  bam('ca-phieu', function(){ GO = false; st.mo = null; veSoi(); scrollTo(0,0); });
+  app.querySelectorAll('[data-buoc]').forEach(function(b){ b.onclick = function(){ sangBuoc(+b.dataset.buoc); }; });
+  app.querySelectorAll('[data-xem]').forEach(function(b){ b.onclick = function(){ G.xem = +b.dataset.xem; veSoi(); var k = document.querySelector('.go-khoi'), h = k && k.querySelector('h2'); if (h) h.focus({ preventScroll:true }); if (k) k.scrollIntoView({ block:'start' }); }; });
+  app.querySelectorAll('[data-ly-mo]').forEach(function(d){ d.ontoggle = function(){ G.ly[d.dataset.lyMo] = d.open; }; });
+  bam('go-hieu', function(){ G.xong1 = true; sangBuoc(2); });
+  var id = l.ds[l.i], c = id && cauTheoId(id), o = lay('go-o');
+  app.querySelectorAll('[data-go-pa]').forEach(function(b){ b.onclick = function(){
+    l.nhap[id] = +b.dataset.goPa; luuGo(); lay('go-nhac').hidden = true;
+    app.querySelectorAll('[data-go-pa]').forEach(function(x){ var co = x === b; x.classList.toggle('chon', co); x.setAttribute('aria-pressed', co); }); }; });
+  if (o) { o.oninput = function(){ l.nhap[id] = o.value; luuGo(); lay('go-nhac').hidden = true; };
+    o.onkeydown = function(e){ if (e.key === 'Enter' && o.tagName === 'INPUT' && !e.isComposing) { var b = lay('go-tra-loi') || lay('go-tiep'); if (b) { e.preventDefault(); b.click(); } } }; }
+  bam('go-goi-y', function(){ l.kq[id] = { n: 0, gy: 1 }; veLai(); });
+  bam('go-tra-loi', function(){
+    var t = l.nhap[id], k = l.kq[id] || { n: 0 }, nhac = lay('go-nhac');
+    if (c.m.loai === 'chon' ? typeof t !== 'number' : chuanTram(t) === '') { nhac.textContent = c.m.loai === 'chon' ? ai('Bạn', 'Con') + ' chọn một phương án rồi bấm Trả lời nhé.' : ai('Bạn', 'Con') + ' viết câu trả lời vào ô trước nhé.'; nhac.hidden = false; if (o) o.focus(); return; }
+    if (khopTram(c, t)) k.r = 'd';
+    else if (tuSo(c)) k.r = 'v';
+    else { k.n++; if (c.m.loai === 'chon') { k.t = (k.t || []).concat(t); delete l.nhap[id]; } if (k.n >= 2) k.r = 's'; }
+    l.kq[id] = k; veLai();
+    var bao = lay('go-bao');
+    if (bao && bao.scrollIntoView) bao.scrollIntoView({ block:'nearest' });
+  });
+  bam('go-tiep', function(){ l.i++; if (l.i >= l.ds.length && l.ds.every(function(x){ return (l.kq[x] || {}).r !== 's'; })) G.xong2 = true; veLai(true); });
+  bam('go-tu-dau', function(){ lam(cauLamLai(n), 1); });
+  bam('go-lai-sai', function(){ lam(l.ds.filter(function(x){ return (l.kq[x] || {}).r === 's'; }), l.vong + 1); });
+  bam('go-tai-lai', function(){ CL.loi = false; veSoi(); });
+  bam('go-lan-moi', function(){ var lan = lanSau(); GO = false; V.dangLam = lanDo(); st = { man:'nguong', lan: lan }; ve(); scrollTo(0,0); });
+}
+// Ba mẹ mở một phiếu mà không có điểm để lọc: danh sách câu con làm chưa đúng.
+function veGoBaMe(){
+  var ds = CAU.map(function(c, i){ return i; }).filter(function(i){ return !dung(CAU[i]); });
+  var sai = ds.filter(function(i){ return !choCham(CAU[i]); }), cho = ds.filter(function(i){ return choCham(CAU[i]); });
+  if (!st.goMo) { st.goMo = true; st.mo = ds.length ? (sai.length ? sai[0] : cho[0]) : null; }
+  var dong = sai.length ? [['Con đang vướng', 'Con làm chưa đúng ' + sai.length + ' câu trong phiếu này.'], ['Con cần làm', 'Đọc lời giải từng câu, rồi tự làm lại.'], ['Ba mẹ giúp con', 'Hỏi con: “Câu này hỏi gì? Con làm thế nào để ra đáp án?”']]
+    : cho.length ? [['Kết quả', 'Câu viết của con đang chờ cô chấm. Viết đúng ý, đúng ngữ pháp vẫn được điểm.']] : [['Kết quả', 'Con làm đúng cả phiếu.'], ['Ba mẹ giúp con', 'Khen con giúp cô nhé.']];
   function nhom(ten, phu, x){ return x.length ? '<div class="nhom-cau"><h2>' + ten + '<small>' + phu + '</small></h2>' + x.map(function(i){ return veCauSoi(i, false); }).join('') + '</div>' : ''; }
   app.innerHTML =
   '<section class="soi go" id="man-go">' +
-    '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a><a class="nut-ve" href="' + HO_SO + '">← ' + (BA_ME ? 'Hồ sơ của con' : 'Hồ sơ của bạn') + '</a></div></div>' +
+    '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a><a class="nut-ve" href="' + HO_SO + '">← Hồ sơ của con</a></div></div>' +
     '<div class="than">' +
-      '<span class="nhan">' + esc(MON) + ' · ' + esc(TEN_BAI) + '</span><h1>' + esc(tieu) + '</h1>' +
-      '<div class="ong-vang"><img src="hinh/ong-tram-tu-duy-256.webp" alt="Ong Vàng"><div><div class="ten">Ong Vàng</div>' + loi + '</div></div>' +
-      '<div id="khoi-cau">' + nhom('Chưa đúng', sai.length + ' câu', sai) + nhom('Cô chấm', 'câu viết chưa khớp câu mẫu, cô đọc và chấm', cho) + nhom('Đúng', dg.length + ' câu', dg) + '</div>' +
-      '<div class="soi-chan"><a class="nut chinh" id="ve-ho-so" href="' + HO_SO + '">' + (BA_ME ? 'Về Hồ sơ của con' : 'Về Hồ sơ') + '</a>' + (BA_ME ? '' : '<button class="nut" id="ca-phieu">Xem cả phiếu</button>') + '</div>' +
+      '<span class="nhan">' + esc(MON) + ' · ' + esc(TEN_BAI) + '</span><h1>' + (sai.length ? 'Những câu con làm chưa đúng' : cho.length ? 'Những câu cô sẽ chấm' : 'Con đã làm đúng cả phiếu') + '</h1>' +
+      tomGo('ong-tram-tu-duy-256.webp', 'Ong Vàng', dong) + (ds.length ? '<p class="go-chu">Lời giải viết cho con đọc, nên gọi con là “bạn”.</p>' : '') +
+      '<div id="khoi-cau">' + nhom('Chưa đúng', sai.length + ' câu', sai) + nhom('Cô chấm', 'câu viết chưa khớp câu mẫu, cô đọc và chấm', cho) + '</div>' +
+      '<div class="soi-chan"><a class="nut chinh" id="ve-ho-so" href="' + HO_SO + '">Về Hồ sơ của con</a></div>' +
       '<p class="loi-nho" id="loi-soi" role="alert" hidden></p>' +
     '</div>' +
   '</section>';
   ganCauSoi();
-  var cp = document.getElementById('ca-phieu'); if (cp) cp.onclick = function(){ GO = false; st.mo = null; veSoi(); scrollTo(0,0); };
   return true;
 }
 // Mở câu, xem giải thích, chọn lý do, chép sổ lỗi: dùng chung cho Soi lại và Gỡ điểm.
@@ -939,7 +1211,7 @@ function veSoi(){
   function nhomHtml(ten, phu, ds, uu){ if (!ds.length) return ''; return '<div class="nhom-cau"><h2>' + ten + (phu ? '<small>' + phu + '</small>' : '') + '</h2>' + ds.map(function(i){ return veCauSoi(i, uu); }).join('') + '</div>'; }
   var cac = KQ.cacLan || [];
   var soSanh = cac.length > 1 ? '<div class="so-sanh">' + cac.map(function(x){ return '<button class="chip' + (x.lan === st.lan ? ' sai' : '') + '" data-xem-lan="' + x.lan + '">Lần ' + x.lan + (x.lan > 1 ? ' (luyện thêm)' : '') + ': ' + x.dung + '/' + x.tong + '</button>'; }).join('') + '</div>' : '';
-  var lanMoi = KHACH ? st.lan + 1 : cac.length + 1;
+  var lanMoi = KHACH ? st.lan + 1 : lanSau(), doLan = !KHACH && !!lanDo();
   app.innerHTML =
   '<section class="soi" id="man-soi">' +
     '<div class="dau"><div class="trong"><a href="' + esc(DS) + '" aria-label="' + NHAN_DS + '"><img src="hinh/logo-tram-tu-duy-ngang-480.webp" alt="Trạm Tư Duy"></a><span class="nhan tim">' + (KHACH ? 'Làm thử · ' : '') + 'Lần ' + st.lan + (lanDau ? '' : ' · luyện thêm') + '</span></div></div>' +
@@ -957,7 +1229,7 @@ function veSoi(){
       nhomHtml(KHACH ? 'So với câu mẫu' : 'Cô chấm', KHACH ? 'câu viết chưa khớp câu mẫu, bạn tự so' : 'câu viết chưa khớp câu mẫu, cô đọc và chấm', nhom.cho, false) +
       nhomHtml('Đúng', nhom.dung.length + ' câu', nhom.dung, false) +
       '</div>' +
-      '<div class="soi-chan" id="khoi-lam-lai"><button class="nut chinh lon" id="lam-lai">Làm lại lần ' + lanMoi + '</button>' + (KHACH ? '' : '<a class="nut" id="ve-ds" href="' + esc(DS) + '">Về danh sách bài</a>') + '</div>' +
+      '<div class="soi-chan" id="khoi-lam-lai"><button class="nut chinh lon" id="lam-lai">' + (doLan ? 'Làm tiếp lần ' : 'Làm lại lần ') + lanMoi + '</button>' + (KHACH ? '' : '<a class="nut" id="ve-ds" href="' + esc(DS) + '">Về danh sách bài</a>') + '</div>' +
       (KHACH ? '<div class="loi-moi" id="khoi-moi"><p>Phiếu này là một buổi Tầng 3 của lớp Chinh phục lớp 6: làm trọn trong giờ học, nộp xong cả lớp cùng soi lại từng câu. Bài làm thử không được lưu. Bạn đã tới chặng 5 trên 6 của tuần học thử.</p>' +
         '<a class="nut chinh" href="https://tramtuduy.org/hoc-sinh/ho-so/hanh-trinh/">Chặng 6: Hồ sơ học tập →</a><a class="nut" href="index.html?xem-mau=1">Làm thử phiếu khác</a></div>' : '') +
       '<p class="loi-nho" id="loi-soi" role="alert" hidden></p>' +
@@ -967,7 +1239,8 @@ function veSoi(){
   app.querySelectorAll('[data-xem-lan]').forEach(function(b){ b.onclick = function(){ taiSoi(+b.dataset.xemLan); }; });
   document.getElementById('lam-lai').onclick = function(){
     if (KHACH) xoaMay();
-    V.dangLam = null; st = { man:'nguong', lan: lanMoi }; ve(); scrollTo(0,0);
+    V.dangLam = KHACH ? null : lanDo();
+    st = { man:'nguong', lan: lanMoi }; ve(); scrollTo(0,0);
   };
 }
 function guiLyDo(id, lyDo, chep, cu){

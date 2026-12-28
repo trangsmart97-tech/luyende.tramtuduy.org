@@ -1079,7 +1079,7 @@ function goMoiLam(n){
 function goMoiBaMe(so){
   var g = GM, daXong = g.cau.filter(function(c){ return c.xong; }).length, dong;
   if (g.buoc === 'xong') dong = [['Kết quả', 'Con làm đúng cả ' + so + ' câu mới ngày ' + ngayVn(g.ngayXong) + '.'], g.ngayHoi ? ['Sắp tới', 'Từ ' + ngayVn(g.ngayHoi) + ', Kiên hỏi lại con 1 câu.'] : ['Sau một tuần', 'Con vẫn nhớ cách làm.'], ['Ba mẹ giúp con', 'Nhờ con giảng lại cách làm cho ba mẹ nghe.']];
-  else if (g.buoc === 'gapCo') dong = [['Kết quả', 'Con đã làm hai lượt, điểm này vẫn còn khó với con.'], ['Sắp tới', 'Buổi học tới, cô Nguyên giải cùng con.'], ['Ba mẹ giúp con', 'Nhắc con ghi lại chỗ chưa hiểu để hỏi cô.']];
+  else if (g.buoc === 'gapCo') dong = [['Kết quả', (g.vong > 1 ? 'Con đã làm hai lượt, điểm này vẫn còn khó với con.' : 'Con đã làm ' + so + ' câu mới, còn câu chưa đúng.')], ['Sắp tới', 'Buổi học tới, cô Nguyên giải cùng con.'], ['Ba mẹ giúp con', 'Nhắc con ghi lại chỗ chưa hiểu để hỏi cô.']];
   else if (g.buoc === 'hoiLai') dong = [['Con cần làm', 'Đến hẹn hỏi lại, con trả lời 1 câu.'], ['Ba mẹ giúp con', 'Nhắc con vào Hồ sơ, bấm điểm này.']];
   else dong = [['Con cần làm', 'Tự làm ' + so + ' câu mới, mỗi câu được thử hai lần. Đúng cả ' + so + ' câu là “Đã gỡ”.'], ['Con đang ở đâu', daXong ? 'Con đã làm ' + daXong + ' trên ' + so + ' câu' + (g.vong > 1 ? ' của lượt hai.' : '.') : g.vong > 1 ? 'Lượt đầu còn câu chưa đúng. Con có ' + so + ' câu khác để thử lại.' : 'Con chưa bắt đầu.'], ['Ba mẹ giúp con', 'Để con tự làm. Con làm bằng tài khoản của con.']];
   return tomGo('ong-tram-tu-duy-256.webp', 'Ong Vàng', dong) + (daXong && g.buoc !== 'hoiLai' ? '<div class="go-khoi"><h2 tabindex="-1">Những câu con đã làm</h2>' + docLaiMoi(g.cau) + '</div>' : '');
@@ -1089,9 +1089,9 @@ function goMoiThuThach(){
   var ds = GM.thuThach, xong = ds.length && ds.every(function(c){ return c.xong; }), dg = ds.filter(function(c){ return c.dung; }).length;
   if (!ds.length) return '';
   if (BA_ME) return tomGo('ong-tram-tu-duy-256.webp', 'Ong Vàng', [['Con cần làm', ds.length + ' câu thử thách, khó hơn một chút.'], ['Con đang ở đâu', xong ? 'Con đã làm xong, đúng ' + dg + ' trên ' + ds.length + ' câu.' : 'Con đã làm ' + ds.filter(function(c){ return c.xong; }).length + ' trên ' + ds.length + ' câu.'], ['Ba mẹ giúp con', 'Khen con đã dám thử sức với câu khó.']]);
-  if (xong && !GT.hien) return kienGo('kien-khen', dg === ds.length ? 'Bạn chinh phục cả ' + ds.length + ' câu thử thách, tuyệt vời!' : 'Bạn đã dám thử sức với câu khó, hay lắm!') +
+  if (xong && !GT.hien) return kienGo('kien-khen', dg === ds.length ? 'Bạn chinh phục ' + (ds.length > 1 ? 'cả ' + ds.length + ' câu' : 'câu') + ' thử thách, tuyệt vời!' : 'Bạn đã dám thử sức với câu khó, hay lắm!') +
     '<div class="go-khoi"><h2 tabindex="-1">Bạn đã làm xong thử thách</h2>' + docLaiMoi(ds) + '</div>';
-  return (ds.every(function(c){ return !c.lan; }) ? kienGo('kien-buoc-vao', 'Hai câu này khó hơn một chút. Bạn thử sức nhé!'.replace('Hai câu', ds.length === 2 ? 'Hai câu' : 'Các câu')) : '') + cauMoi(ds, 0, 'Thử thách mở rộng', 'Xem kết quả');
+  return (ds.every(function(c){ return !c.lan; }) ? kienGo('kien-buoc-vao', (ds.length === 1 ? 'Câu này' : ds.length === 2 ? 'Hai câu này' : 'Các câu này') + ' khó hơn một chút. Bạn thử sức nhé!') : '') + cauMoi(ds, 0, 'Thử thách mở rộng', 'Xem kết quả');
 }
 function ganGoMoi(lay, bam){
   bam('go-tai-moi', function(){ GT.loi = ''; veSoi(); });
